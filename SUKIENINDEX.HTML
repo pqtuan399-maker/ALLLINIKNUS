@@ -1729,13 +1729,14 @@ html,body{width:100%;min-width:0;max-width:100%}
 
     function isLiturgicalSpecialText(value) {
       const text = String(value || '').replace(/\s+/g, ' ').trim();
-      if (!text || text.length > 260) return false;
-      const excluded = /^(?:ca vịnh\b|đọc\b|không cử hành\b|không đọc\b|lưu ý\b|hướng dẫn\b|mùa (?:vọng|chay|giáng sinh|thường niên)\b|ngày đại lễ\b|thánh lễ\b|xứ\s|họ\s|cùng nhau\b|\d+\s*\/\s*h\.|t\.)/i;
-      if (excluded.test(text)) return false;
-      if (/(?:chầu mình thánh|học giáo lý|bản hỏi thưa giáo lý|các giờ kinh phụng vụ|thánh lễ và các giờ kinh)/i.test(text)) return false;
-      const startsWithSpecial = /^(?:(?:\(tr\)|\(đ\))\s*)?(?:thánh\b|các thánh\b|đức\b|chúa\b|lễ\b|đại lễ\b|dâng chúa\b|kính nhớ\b|ngày thế giới\b|ngày cầu cho\b|ngày mồng\b|thứ\s+(?:hai|ba|tư|năm|sáu|bảy)\s+đầu tháng\b)/i;
-      const specialPhrase = /kỷ niệm|cung hiến|ngày truyền giáo|ngày đền tạ|ngày các linh mục|ngày cầu cho đời thánh hiến|lễ bổn mạng|bổn mạng giáo phận/i;
-      return startsWithSpecial.test(text) || specialPhrase.test(text);
+      const normalized = text.toLocaleLowerCase('vi');
+      if (!normalized || normalized.length > 260) return false;
+      const excluded = /^(?:ca vịnh\b|đọc\b|không cử hành\b|không đọc\b|lưu ý\b|hướng dẫn\b|mùa (?:vọng|chay|giáng sinh|thường niên)\b|ngày đại lễ\b|thánh lễ\b|xứ\s|họ\s|cùng nhau\b|\d+\s*\/\s*h\.|t\.)/;
+      if (excluded.test(normalized)) return false;
+      if (/(?:chầu mình thánh|học giáo lý|bản hỏi thưa giáo lý|các giờ kinh phụng vụ|thánh lễ và các giờ kinh|làm cho chúng ta|giúp chúng ta|đồng thời|nguyện xin)/.test(normalized)) return false;
+      const startsWithSpecial = /^(?:(?:\(tr\)|\(đ\))\s*)?(?:thánh\b|các thánh\b|đức\b|chúa\b|lễ\b|đại lễ\b|dâng chúa\b|kính nhớ\b|ngày thế giới\b|ngày cầu cho\b|ngày mồng\b|thứ\s+(?:hai|ba|tư|năm|sáu|bảy)\s+đầu tháng\b)/;
+      const specialPhrase = /kỷ niệm|cung hiến|ngày truyền giáo|ngày đền tạ|ngày các linh mục|ngày cầu cho đời thánh hiến|lễ bổn mạng|bổn mạng giáo phận/;
+      return startsWithSpecial.test(normalized) || specialPhrase.test(normalized);
     }
 
     function liturgicalSpecialObservances(day) {
