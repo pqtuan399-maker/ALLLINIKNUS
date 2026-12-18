@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build a local structured calendar from the official Archdiocese of Hanoi monthly pages."""
+"""Build a structured local calendar from the official Archdiocese of Hanoi pages."""
 from __future__ import annotations
+
 import calendar
 import json
 import re
@@ -29,31 +30,52 @@ MONTHS = [
     (2027, 11, "Tháng Mười Một 2027", "thang-muoi-mot-2027/"),
     (2027, 12, "Tháng Mười Hai 2027", "thang-muoi-hai-2027/"),
 ]
+
 DAY_RE = re.compile(r"^Ngày\s+0?(\d{1,2})(?:\s|$)", re.I)
-COLOR_RE = re.compile(r"^Màu phụng vụ\s*:\s*(.+)$", re.I)
+COLOR_RE = re.compile(r"^Màu phụng vụ\s*:\s*(.*)$", re.I)
 RANK_RE = re.compile(r"^Bậc lễ\s*:\s*(.+)$", re.I)
+SCRIPTURE_RE = re.compile(
+    r"^(?:(?:\(Năm\s+[IVX]+\)\s*)|(?:\([IVX]+\)\s*))?"
+    r"(?:[1-3]\s*)?"
+    r"(?:St|Xh|Lv|Ds|Đnl|Gs|Tl|R|Sm|V|Sb|Er|Nkm|Tb|Gđt|Est|Mcb|Tv|"
+    r"Cn|Gv|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|Đn|Ðn|Hs|Ge|Am|Ab|Gn|Mk|Xp|Kg|"
+    r"Dcr|Ml|Mt|Mc|Lc|Ga|Cv|Rm|Cr|Gl|Ep|Pl|Cl|Tx|Tm|Tt|Plm|Dt|Gc|Pr|Kh)"
+    r"\s*\d",
+    re.I,
+)
+COLOR_NAMES = {"Trắng", "Đỏ", "Xanh", "Tím", "Hồng", "Đen"}
+
 
 def clean(value: str) -> str:
-    return re.sub(r"\s+", " ", value.replace("\xa0", " ").replace("\u200b", "")).strip()
+    return re.sub(
+        r"\s+", " ",
+        value.replace("\xa0", " ").replace("\u200b", "")
+    ).strip()
 
-def extract_content(soup: BeautifulSoup):
-    # The TGP month article mixes linked date headings with ordinary text
-    # blocks. The theme's .entry-content selector only returned the linked
-    # date/readings subset, so use the complete visible body after removing
-    # navigation, scripts, widgets and footer chrome.
-    node = soup.body or soup
+
+def extract_calendar_content(soup: BeautifulSoup):
+    # Prefer the WordPress article body. It contains linked date headings and
+    # separately rendered text nodes, but excludes global navigation/sidebar.
+    selectors = (
+        ".entry-content",
+        ".post-content",
+        ".article-content",
+        "article .content",
+        "article",
+    )
+    node = next((soup.select_one(selector) for selector in selectors
+                 if soup.select_one(selector) is not None), None)
+    if node is None:
+        node = soup.body or soup
     for unwanted in node.select(
-        "script,style,form,header,nav,footer,aside,.site-header,.site-footer,"
-        ".main-navigation,.secondary,.sidebar,.widget-area,.sharedaddy,"
-        ".jp-relatedposts,.post-navigation,.navigation"
+        "script,style,form,nav,header,footer,aside,.sharedaddy,"
+        ".jp-relatedposts,.post-navigation,.navigation,.widget-area"
     ):
         unwanted.decompose()
     return node
 
-def paragraph_lines(node):
-    # TGP renders each date as a linked heading, followed by separate text nodes.
-    # Use the visible DOM text stream instead of only paragraph tags so linked
-    # headings, emphasis spans, readings and notes are all retained in order.
+
+def visible_lines(node):
     result = []
     for value in node.stripped_strings:
         text = clean(str(value))
@@ -61,217 +83,259 @@ def paragraph_lines(node):
             result.append(text)
     return result
 
+
+def is_color_name(line: str) -> bool:
+    return line.strip().rstrip(".").casefold() in {
+        value.casefold() for value in COLOR_NAMES
+    }
+
+
 def parse_month(year, month, label, slug, session):
     url = BASE + slug
     response = session.get(url, timeout=60)
     response.raise_for_status()
     response.encoding = response.apparent_encoding or "utf-8"
     soup = BeautifulSoup(response.text, "html.parser")
-    content = extract_content(soup)
-    lines = paragraph_lines(content)
+    content = extract_calendar_content(soup)
+    lines = visible_lines(content)
     page_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
-    joined = "\n".join(lines)
-
-    expected_year = str(year)
-    wrong_year = (year == 2026 and month == 11 and
-                  ("2025 - 2026" in joined or "2025-2026" in joined or "2025–2026" in joined))
-    no_data = "Chưa có dữ liệu cho tháng này" in joined
-
+    article_text = "\n".join(lines)
     days_in_month = calendar.monthrange(year, month)[1]
+
     record = {
-        "year": year, "month": month, "label": label,
-        "daysInMonth": days_in_month, "complete": False,
-        "sourceUrl": url, "pageTitle": page_title,
-        "available": False, "sourceIssue": None,
-        "intentionTitle": "", "intentionText": "", "monthThemes": [],
-        "seasonSummary": [], "days": [], "sourceNotes": []
+        "year": year,
+        "month": month,
+        "label": label,
+        "daysInMonth": days_in_month,
+        "complete": False,
+        "sourceUrl": url,
+        "pageTitle": page_title,
+        "available": False,
+        "sourceIssue": None,
+        "intentionTitle": "",
+        "intentionText": "",
+        "monthThemes": [],
+        "seasonSummary": [],
+        "days": [],
+        "sourceNotes": [],
     }
-    if wrong_year:
-        record["sourceIssue"] = "Liên kết tháng 11/2026 hiện mở trang mang tiêu đề Lịch Phụng Vụ Công Giáo 2025–2026; không sử dụng dữ liệu sai niên lịch."
-        return record
-    if no_data:
-        record["sourceIssue"] = "Trang TGP Hà Nội ghi rõ: Chưa có dữ liệu cho tháng này."
+
+    # The November 2026 URL is currently a previous-year article.
+    if year == 2026 and month == 11 and (
+        "2025 - 2026" in article_text
+        or "2025-2026" in article_text
+        or "2025–2026" in article_text
+    ):
+        record["sourceIssue"] = (
+            "Liên kết tháng 11/2026 trên TGP Hà Nội hiện mở lịch niên "
+            "2025–2026. Không dùng dữ liệu của niên lịch cũ."
+        )
         return record
 
-    # Confirm that the selected content actually contains linked date headings.
-    # If the theme wraps the article differently, inspect all visible anchors.
-    if not any(DAY_RE.match(line) for line in lines):
-        anchor_lines = [clean(a.get_text(" ", strip=True)) for a in soup.find_all("a")]
-        lines = anchor_lines + lines
-    first_day_index = None
-    for index, line in enumerate(lines):
-        if DAY_RE.match(line):
-            first_day_index = index
-            break
+    if "Chưa có dữ liệu cho tháng này" in article_text:
+        record["sourceIssue"] = (
+            "Trang TGP Hà Nội ghi rõ: Chưa có dữ liệu cho tháng này."
+        )
+        return record
 
+    first_day_index = next(
+        (index for index, line in enumerate(lines) if DAY_RE.match(line)),
+        None,
+    )
     if first_day_index is None:
-        date_links = [
-            clean(a.get_text(" ", strip=True))
-            for a in soup.find_all("a")
-            if "ngày" in clean(a.get_text(" ", strip=True)).lower()
-        ][:12]
-        record["sourceIssue"] = "Không tìm thấy tiêu đề ngày trong nội dung. Liên kết có chữ Ngày quan sát được: " + " | ".join(date_links)
+        record["sourceIssue"] = (
+            "Không tìm thấy tiêu đề ngày trong nội dung bài viết của TGP Hà Nội."
+        )
         return record
 
     intro = lines[:first_day_index]
-    for i, line in enumerate(intro):
+    for index, line in enumerate(intro):
         if "Cầu nguyện theo ý Đức Thánh Cha" in line:
-            if i + 1 < len(intro):
-                record["intentionTitle"] = intro[i + 1]
-            if i + 2 < len(intro):
-                record["intentionText"] = intro[i + 2]
+            if index + 1 < len(intro):
+                record["intentionTitle"] = intro[index + 1]
+            if index + 2 < len(intro):
+                record["intentionText"] = intro[index + 2]
             break
+
     record["monthThemes"] = [
-        x for x in intro
-        if x.isupper() and len(x) > 5 and
-        "LỊCH PHỤNG VỤ" not in x and "THÁNG " in x
+        line for line in intro
+        if line.isupper()
+        and len(line) > 5
+        and "LỊCH PHỤNG VỤ" not in line
+        and "THÁNG " in line
     ]
     record["sourceNotes"] = [
-        x for x in intro
-        if x and x not in record["monthThemes"] and
-        "Cầu nguyện theo ý Đức Thánh Cha" not in x and
-        x not in (record["intentionTitle"], record["intentionText"])
+        line for line in intro
+        if line
+        and line not in record["monthThemes"]
+        and "Cầu nguyện theo ý Đức Thánh Cha" not in line
+        and line not in (record["intentionTitle"], record["intentionText"])
+        and not line.startswith("Tháng ")
     ]
 
     current = None
     waiting_for_color_value = False
     for line in lines[first_day_index:]:
+        if line.lower().startswith("views:"):
+            break
+
         match = DAY_RE.match(line)
         if match:
-            if current:
+            if current is not None:
                 record["days"].append(current)
             current = {
                 "day": int(match.group(1)),
                 "heading": line,
                 "cycle": line[match.end():].strip(),
-                "rank": "", "color": "", "observances": [],
-                "notes": [], "sourceText": []
+                "rank": "",
+                "color": "",
+                "observances": [],
+                "readings": [],
+                "notes": [],
+                "sourceText": [line],
             }
-            current["sourceText"].append(line)
             waiting_for_color_value = False
             continue
+
         if current is None:
             continue
+
         current["sourceText"].append(line)
-        rank = RANK_RE.match(line)
-        color = COLOR_RE.match(line)
-        if rank:
-            current["rank"] = rank.group(1).strip()
-        elif color:
-            current["color"] = color.group(1).strip()
+        rank_match = RANK_RE.match(line)
+        color_match = COLOR_RE.match(line)
+
+        if rank_match:
+            current["rank"] = rank_match.group(1).strip()
+            waiting_for_color_value = False
+            continue
+
+        if color_match:
+            current["color"] = color_match.group(1).strip()
             waiting_for_color_value = not bool(current["color"])
-        elif waiting_for_color_value:
+            continue
+
+        if waiting_for_color_value:
             current["color"] = line.strip().rstrip(".")
             waiting_for_color_value = False
-        elif line.lower().startswith(("views:", "xem thêm")):
             continue
-        else:
-            current["notes"].append(line)
-            scripture = re.match(
-                r"^(?:\\(Năm [IVX]+\\)\\s*)?(?:[1-3]\\s*)?(?:St|Xh|Lv|Ds|Đnl|Gs|Tl|R|Sm|V|Sb|Er|Nkm|Tb|Gđt|Est|Mcb|Tv|Cn|Gv|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|Đn|Hs|Ge|Am|Ab|Gn|Mk|Xp|Kg|Dcr|Ml|Mt|Mc|Lc|Ga|Cv|Rm|Cr|Gl|Ep|Pl|Cl|Tx|Tm|Tt|Plm|Dt|Gc|Pr|Kh)\\b",
-                line, re.I
-            )
-            is_color_name = line.strip().rstrip(".") in {"Trắng", "Đỏ", "Xanh", "Tím", "Hồng"}
-            if (not scripture and not is_color_name and
-                    not re.match(r"^(Đọc |Không |Ca vịnh |Hướng dẫn |Bậc lễ:|Màu phụng vụ:)", line, re.I)
-                    and len(line) > 2):
+
+        if line.lower().startswith(("views:", "xem thêm")):
+            continue
+
+        current["notes"].append(line)
+
+        if SCRIPTURE_RE.match(line):
+            current["readings"].append(line)
+        elif not is_color_name(line):
+            # Preserve the source celebration and local diocesan notes; the
+            # full unabridged lines remain available in sourceText as well.
+            if len(line) > 2:
                 current["observances"].append(line)
 
-    if current:
-                record["days"].append(current)
-            current = {
-                "day": int(match.group(1)),
-                "heading": line,
-                "cycle": line[match.end():].strip(),
-                "rank": "", "color": "", "observances": [],
-                "notes": [], "sourceText": []
-            }
-            current["sourceText"].append(line)
-            continue
-        if current is None:
-            continue
-        current["sourceText"].append(line)
-        rank = RANK_RE.match(line)
-        color = COLOR_RE.match(line)
-        if rank:
-            current["rank"] = rank.group(1).strip()
-        elif color:
-            current["color"] = color.group(1).strip()
-        elif line.lower().startswith(("views:", "xem thêm")):
-            continue
-        else:
-            current["notes"].append(line)
-            # Keep source day names, memorials, solemnities and pastoral notes visible separately.
-            if (not re.match(r"^(Đọc |Không |Ca vịnh |Hướng dẫn |Bậc lễ:|Màu phụng vụ:)", line, re.I)
-                    and len(line) > 2):
-                current["observances"].append(line)
-
-    if current:
+    if current is not None:
         record["days"].append(current)
 
-    # The official month pages include monthly pastoral/liturgical notes after the daily list.
-    last_day_end = max((i for i, line in enumerate(lines) if DAY_RE.match(line)), default=first_day_index)
-    record["sourceNotes"].extend(
-        x for x in lines[last_day_end + 1:]
-        if x and not x.startswith(("Views:", "Tháng ", "LỊCH PHỤNG VỤ"))
-    )
     seasons = []
     for day in record["days"]:
-        text = day["heading"]
-        for season in ("Mùa Vọng", "Mùa Giáng Sinh", "Mùa Chay", "Mùa Phục Sinh", "Thường niên", "Tuần Bát Nhật"):
-            if season in text and season not in seasons:
+        day_text = day["heading"] + " " + " ".join(day["notes"])
+        for season in (
+            "Mùa Vọng",
+            "Mùa Giáng Sinh",
+            "Mùa Chay",
+            "Mùa Phục Sinh",
+            "Thường niên",
+            "Tuần Bát Nhật",
+        ):
+            if season in day_text and season not in seasons:
                 seasons.append(season)
     record["seasonSummary"] = seasons
+
     if len(record["days"]) < 20:
-        raise RuntimeError(f"{label}: only {len(record['days'])} date entries parsed; inspect source HTML before publishing.")
-    record["available"] = True
-    record["complete"] = len(record["days"]) == days_in_month
-    if not record["complete"]:
-        record["sourceIssue"] = (
-            f"Trang TGP Hà Nội hiện có {len(record['days'])}/{days_in_month} mục ngày cho tháng này; "
-            "bảng chỉ hiển thị những ngày có trong nguồn, không tự bổ sung ngày còn thiếu."
+        raise RuntimeError(
+            f"{label}: chỉ trích xuất được {len(record['days'])} mục ngày."
         )
+
+    record["available"] = True
+    record["complete"] = (
+        len(record["days"]) == days_in_month
+        and {day["day"] for day in record["days"]}
+        == set(range(1, days_in_month + 1))
+    )
+    if not record["complete"]:
+        missing = sorted(
+            set(range(1, days_in_month + 1))
+            - {day["day"] for day in record["days"]}
+        )
+        record["sourceIssue"] = (
+            f"Nguồn TGP Hà Nội hiện có {len(record['days'])}/{days_in_month} "
+            f"ngày; chưa có dữ liệu cho ngày: {', '.join(map(str, missing))}. "
+            "Không tự bổ sung ngày còn thiếu."
+        )
+
     record["coverage"] = {
         "days": len(record["days"]),
-        "rank": sum(1 for day in record["days"] if day["rank"]),
-        "color": sum(1 for day in record["days"] if day["color"])
+        "rank": sum(bool(day["rank"]) for day in record["days"]),
+        "color": sum(bool(day["color"]) for day in record["days"]),
+        "readings": sum(bool(day["readings"]) for day in record["days"]),
     }
     return record
 
+
 def main():
-    output = Path(sys.argv[1] if len(sys.argv) > 1 else "data/liturgical-calendar-2026-2027.json")
+    output = Path(
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else "data/liturgical-calendar-2026-2027.json"
+    )
     session = requests.Session()
     session.headers.update({
-        "User-Agent": "Mozilla/5.0 (compatible; NUS-LiturgicalCalendar/1.0; +https://github.com/pqtuan399-maker/ALLLINIKNUS)",
-        "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.5"
+        "User-Agent": (
+            "Mozilla/5.0 (compatible; NUS-LiturgicalCalendar/1.1; "
+            "+https://github.com/pqtuan399-maker/ALLLINIKNUS)"
+        ),
+        "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.5",
     })
+
     months = []
     for year, month, label, slug in MONTHS:
         print(f"Fetching {label}: {BASE + slug}")
         months.append(parse_month(year, month, label, slug, session))
-        time.sleep(0.8)
+        time.sleep(0.6)
+
     result = {
         "title": "Lịch Phụng vụ Công giáo 2026–2027",
         "diocese": "Tổng Giáo phận Hà Nội",
         "sourceIndex": BASE + "lich-cong-giao-2026-2027/",
         "sourceReadAt": datetime.now(timezone.utc).isoformat(),
         "legend": {
-            "Đ": "Đỏ", "X": "Xanh", "Tm": "Tím", "Tr": "Trắng", "H": "Hồng"
+            "Đ": "Đỏ",
+            "X": "Xanh",
+            "Tm": "Tím",
+            "Tr": "Trắng",
+            "H": "Hồng",
         },
-        "months": months
+        "months": months,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Parsed month/day counts:")
+    output.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    print("Parsed month/day coverage:")
     for item in months:
         coverage = item.get("coverage", {})
         print(
-            f"  {item['label']}: {'OK' if item['available'] else 'UNAVAILABLE'} / "
-            f"{len(item['days'])}/{item.get('daysInMonth', 0)} days / "
-            f"rank {coverage.get('rank', 0)} / color {coverage.get('color', 0)} / "
-            f"{item['sourceIssue'] or 'source parsed'}"
+            f"  {item['label']}: "
+            f"{'OK' if item['available'] else 'UNAVAILABLE'} "
+            f"{len(item['days'])}/{item['daysInMonth']} days, "
+            f"rank {coverage.get('rank', 0)}, "
+            f"color {coverage.get('color', 0)}, "
+            f"readings {coverage.get('readings', 0)}. "
+            f"{item['sourceIssue'] or ''}"
         )
     print(f"Wrote {output} ({output.stat().st_size} bytes)")
+
 
 if __name__ == "__main__":
     main()
