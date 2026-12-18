@@ -44,11 +44,11 @@ SCRIPTURE_BOOKS = (
 SCRIPTURE_RE = re.compile(
     r"^\s*(?:(?:\(Năm\s+[^)]+\)\s*:?\s*)|"
     r"(?:\(Bài\s+[IVX]+\)\s*:?\s*)|"
-    r"(?:Lễ\s+(?:Nhất|Nhì|Ba)\s*:\s*))?"
+    r"(?:Lễ\s+(?:Nhất|Nhì|Ba|Đêm|Rạng\s+Đông|Ban\s+Ngày|Vọng)\s*:\s*))?"
     r"[\(\[]?\s*(?:[1-3]\s*)?" + SCRIPTURE_BOOKS + r"\s*\d",
     re.I,
 )
-SUGGESTED_RE = re.compile(r"^\s*Lễ\s+(?:Nhất|Nhì|Ba)\s*:", re.I)
+SUGGESTED_RE = re.compile(r"^\s*Lễ\s+(?:Nhất|Nhì|Ba|Đêm|Rạng\s+Đông|Ban\s+Ngày|Vọng)\s*:", re.I)
 
 COLOR_NAMES = {"Trắng", "Đỏ", "Xanh", "Tím", "Hồng", "Đen"}
 
@@ -380,11 +380,20 @@ def main():
                     sum(bool(day.get("readings")) for day in current_month.get("days", []))
                 )
             )
+            previous_missing_readings = [
+                day.get("day") for day in previous_month.get("days", [])
+                if not day.get("readings")
+            ]
+            current_missing_readings = [
+                day.get("day") for day in current_month.get("days", [])
+                if not day.get("readings")
+            ]
             should_keep_previous = (
                 not current_month.get("available")
                 or current_count < previous_count
                 or (previous_complete and not current_complete)
                 or current_readings < previous_readings
+                or (bool(current_missing_readings) and not previous_missing_readings)
             )
             if should_keep_previous:
                 preserved = dict(previous_month)
