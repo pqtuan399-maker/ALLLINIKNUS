@@ -54,26 +54,16 @@ def clean(value: str) -> str:
 
 
 def extract_calendar_content(soup: BeautifulSoup):
-    # Prefer the WordPress article body. It contains linked date headings and
-    # separately rendered text nodes, but excludes global navigation/sidebar.
-    selectors = (
-        ".entry-content",
-        ".post-content",
-        ".article-content",
-        "article .content",
-        "article",
-    )
-    node = next((soup.select_one(selector) for selector in selectors
-                 if soup.select_one(selector) is not None), None)
-    if node is None:
-        node = soup.body or soup
+    # Read the visible document body, then anchor parsing at the actual
+    # liturgical-calendar heading. The TGP page's .entry-content selector can
+    # omit date headings because they are rendered as linked text blocks.
+    node = soup.body or soup
     for unwanted in node.select(
         "script,style,form,nav,header,footer,aside,.sharedaddy,"
-        ".jp-relatedposts,.post-navigation,.navigation,.widget-area"
+        ".jp-relatedposts,.widget-area"
     ):
         unwanted.decompose()
     return node
-
 
 def visible_lines(node):
     result = []
@@ -92,16 +82,7 @@ def is_color_name(line: str) -> bool:
 
 def parse_month(year, month, label, slug, session):
     url = BASE + slug
-    response = session.get(url, timeout=60)
-    response.raise_for_status()
-    response.encoding = response.apparent_encoding or "utf-8"
-    soup = BeautifulSoup(response.text, "html.parser")
-    content = extract_calendar_content(soup)
-    lines = visible_lines(content)
-    page_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
-    article_text = "\n".join(lines)
     days_in_month = calendar.monthrange(year, month)[1]
-
     record = {
         "year": year,
         "month": month,
@@ -109,7 +90,7 @@ def parse_month(year, month, label, slug, session):
         "daysInMonth": days_in_month,
         "complete": False,
         "sourceUrl": url,
-        "pageTitle": page_title,
+        "pageTitle": "",
         "available": False,
         "sourceIssue": None,
         "intentionTitle": "",
@@ -120,11 +101,59 @@ def parse_month(year, month, label, slug, session):
         "sourceNotes": [],
     }
 
-    # The November 2026 URL is currently a previous-year article.
+    response = None
+    last_error = None
+    for attempt in range(4):
+        try:
+            response = session.get(url, timeout=60)
+            response.raise_for_status()
+            break
+        except requests.RequestException as exc:
+            last_error = exc
+            response = None
+            if attempt < 3:
+                time.sleep(2 * (attempt + 1))
+    if response is None:
+        record["sourceIssue"] = (
+            "Không tải được trang nguồn sau 4 lần thử: " + str(last_error)
+        )
+        print(f"WARNING: {label}: {record['sourceIssue']}")
+        return record
+
+    response.encoding = response.apparent_encoding or "utf-8"
+    soup = BeautifulSoup(response.text, "html.parser")
+    content = extract_calendar_content(soup)
+    body_lines = visible_lines(content)
+    page_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
+    record["pageTitle"] = page_title
+
+    # Isolate the actual article by its own heading, not the site-wide menu,
+    # calendar sidebar or footer links that repeat old liturgical years.
+    heading_index = next(
+        (index for index, line in enumerate(body_lines)
+         if "LỊCH PHỤNG VỤ CÔNG GIÁO" in line.upper()),
+        None,
+    )
+    if heading_index is None:
+        first_visible_day = next(
+            (index for index, line in enumerate(body_lines) if DAY_RE.match(line)),
+            None,
+        )
+        if first_visible_day is None:
+            record["sourceIssue"] = "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
+            return record
+        lines = body_lines[first_visible_day:]
+    else:
+        lines = body_lines[heading_index:]
+
+    article_text = "\n".join(lines)
+    calendar_heading = lines[0] if lines else ""
+
+    # The November 2026 URL currently opens a 2025–2026 calendar page.
     if year == 2026 and month == 11 and (
-        "2025 - 2026" in article_text
-        or "2025-2026" in article_text
-        or "2025–2026" in article_text
+        "2025 - 2026" in calendar_heading
+        or "2025-2026" in calendar_heading
+        or "2025–2026" in calendar_heading
     ):
         record["sourceIssue"] = (
             "Liên kết tháng 11/2026 trên TGP Hà Nội hiện mở lịch niên "
