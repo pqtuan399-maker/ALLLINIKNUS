@@ -220,6 +220,20 @@ def parse_month(year, month, label, slug, session, existing_month=None):
     page_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
     record["pageTitle"] = page_title
 
+    # Detect the wrong liturgical year before returning for a missing article
+    # heading. The November 2026 URL has previously resolved to the 2025–2026
+    # calendar, which must never be imported as 2026–2027 data.
+    page_evidence = page_title + "\\n" + "\\n".join(body_lines)
+    if year == 2026 and month == 11 and any(
+        token in page_evidence
+        for token in ("2025 - 2026", "2025-2026", "2025–2026")
+    ):
+        record["sourceIssue"] = (
+            "Liên kết tháng 11/2026 trên TGP Hà Nội hiện mở lịch niên "
+            "2025–2026. Không dùng dữ liệu của niên lịch cũ."
+        )
+        return record
+
     # Isolate the actual article by its own heading, not the site-wide menu,
     # calendar sidebar or footer links that repeat old liturgical years.
     heading_index = next(
