@@ -1038,6 +1038,227 @@ html,body{width:100%;min-width:0;max-width:100%}
   .nus-social-link,.event{transition:none!important}
 }
 </style>
+
+<style id="nus-three-zone-fit-and-liturgical-hover-v3">
+/* Three clear areas: monthly prayer theme + liturgical calendar above,
+   matched visit-statistics and developer cards below. */
+.events{
+  display:grid!important;grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)!important;
+  grid-template-rows:auto auto;grid-template-areas:"topic calendar" "meta meta";
+  align-items:stretch;gap:clamp(8px,.8vw,14px)!important;width:100%;min-width:0;
+}
+.events>.event{grid-area:topic;min-width:0;align-self:center}
+.events>.liturgical-calendar{
+  grid-area:calendar;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;
+}
+.events>#nus-bottom-meta{
+  grid-area:meta;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch;gap:clamp(8px,.8vw,14px)!important;min-width:0;width:100%;
+}
+.events>#nus-bottom-meta>.nus-counter-card,
+.events>#nus-bottom-meta>.nus-developer-card{
+  display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;
+  min-width:0;min-height:clamp(102px,12vh,132px);padding:clamp(9px,.9vw,14px);border-radius:15px;
+}
+.events>.event>.event-image-frame{width:100%;aspect-ratio:16/9}
+.events>.event>.event-content{padding:clamp(7px,.75vw,12px) clamp(8px,.85vw,13px)}
+.events>.event .event-label{font-size:clamp(7px,.62vw,9px);gap:5px}
+.events>.event .event-label svg{width:13px;height:13px}
+.events>.event .event-title{
+  display:block!important;width:100%!important;margin:5px 0 0!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+  transform:none!important;font-size:clamp(9px,.95vw,14px)!important;
+  line-height:1.18!important;letter-spacing:-.015em!important;
+}
+.events>.liturgical-calendar{margin:0;overflow:hidden}
+.events>.liturgical-calendar .liturgical-header{
+  flex-wrap:nowrap;gap:5px;padding:clamp(6px,.65vw,10px);
+}
+.events>.liturgical-calendar .liturgical-heading{flex:1 1 auto;gap:6px}
+.events>.liturgical-calendar .liturgical-heading svg{width:18px;height:18px;flex-basis:18px}
+.events>.liturgical-calendar .liturgical-title{font-size:clamp(8px,.68vw,11px);line-height:1.2}
+.events>.liturgical-calendar .liturgical-subtitle{font-size:clamp(5.5px,.48vw,7px);letter-spacing:.02em}
+.events>.liturgical-calendar .liturgical-controls{flex:0 0 auto;gap:3px}
+.events>.liturgical-calendar .liturgical-nav{width:25px;height:25px;font-size:17px}
+.events>.liturgical-calendar .liturgical-month-label{min-width:clamp(72px,8vw,112px);font-size:clamp(7px,.62vw,10px)}
+.events>.liturgical-calendar .liturgical-content{
+  display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0;
+  padding:clamp(5px,.55vw,9px);overflow:hidden;
+}
+.events>.liturgical-calendar .liturgical-month-summary{flex:0 0 auto;margin:0 0 4px}
+.events>.liturgical-calendar .liturgical-table-wrap{
+  display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden;border:0;background:transparent;
+}
+.events>.liturgical-calendar .liturgical-weekdays{
+  flex:0 0 auto;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:0 0 3px;
+}
+.events>.liturgical-calendar .liturgical-weekday{
+  min-height:17px;font-size:clamp(5.5px,.48vw,7px);border-radius:4px;
+}
+.events>.liturgical-calendar .liturgical-month-grid{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  align-content:center;align-items:stretch;gap:2px;min-width:0;
+}
+.events>.liturgical-calendar .liturgical-day-cell{
+  aspect-ratio:1/1;min-width:0;min-height:0;padding:clamp(2px,.3vw,5px);gap:2px;border-radius:6px;
+}
+.events>.liturgical-calendar .liturgical-day-number{font-size:clamp(9px,.82vw,13px)}
+.events>.liturgical-calendar .liturgical-day-dot{width:7px;height:7px}
+.events>.liturgical-calendar .liturgical-day-short{
+  font-size:clamp(5px,.46vw,7px);line-height:1.12;-webkit-line-clamp:2;
+}
+.events>.liturgical-calendar .liturgical-day-reading{
+  font-size:clamp(4.8px,.42vw,6.5px);line-height:1.1;-webkit-line-clamp:2!important;
+}
+.events>.liturgical-calendar .liturgical-day-rank{font-size:5.5px;padding:1px 3px}
+.events>.liturgical-calendar .liturgical-today-tag{font-size:4.8px;padding:1px 2px}
+.events>.liturgical-calendar .liturgical-footer{flex:0 0 auto;gap:4px;padding:5px 7px}
+.events>.liturgical-calendar .liturgical-colors{gap:5px}
+.events>.liturgical-calendar .liturgical-color-label{font-size:5.5px}
+.events>.liturgical-calendar .liturgical-color{font-size:6px;gap:2px}
+.events>.liturgical-calendar .liturgical-swatch{width:7px;height:7px}
+.events>.liturgical-calendar .liturgical-source-link{font-size:6.5px}
+
+/* Balanced statistics card with a recognizable LIVE/ONLINE indicator. */
+.events>#nus-bottom-meta .nus-counter-title,
+.events>#nus-bottom-meta .nus-developer-title{
+  min-width:0;margin:0 0 7px;font-size:clamp(8px,.68vw,10px);
+  line-height:1.25;letter-spacing:.045em;gap:6px;
+}
+.events>#nus-bottom-meta .nus-counter-metrics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1;
+}
+.events>#nus-bottom-meta .nus-counter-metric{
+  display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;
+  padding:7px 8px;border-radius:10px;background:rgba(255,255,255,.82);
+  border:1px solid rgba(30,90,103,.12);
+}
+.events>#nus-bottom-meta .nus-counter-metric:nth-child(2){
+  background:linear-gradient(145deg,#effbf7,#e6f6f0);border-color:rgba(10,145,113,.2);
+}
+.events>#nus-bottom-meta .nus-counter-metric-label{
+  min-width:0;margin:0 0 4px;font-size:clamp(5.8px,.49vw,7.5px);
+  line-height:1.15;letter-spacing:.01em;white-space:normal;
+}
+.events>#nus-bottom-meta .nus-counter-card .nus-counter-value{
+  display:flex;align-items:center;gap:5px;min-height:24px!important;
+  font-size:clamp(15px,1.45vw,22px);line-height:1.15;white-space:nowrap;
+}
+.events>#nus-bottom-meta #nus-active-counter{
+  display:flex;align-items:center;gap:6px;width:100%;padding:4px 7px;
+  border:1px solid rgba(13,151,117,.18);border-radius:999px;background:#e8f8f1;color:#087e68;
+}
+.events>#nus-bottom-meta #nus-active-counter::before{
+  content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;
+  background:#12a982;box-shadow:0 0 0 3px rgba(18,169,130,.13);
+}
+.events>#nus-bottom-meta #nus-active-counter::after{
+  content:"ONLINE"!important;color:#087e68;font-size:clamp(6px,.5vw,8px);
+  font-weight:950;letter-spacing:.07em;
+}
+.events>#nus-bottom-meta .nus-counter-loading{height:4px;margin-top:7px}
+.events>#nus-bottom-meta .nus-developer-name{
+  display:block;max-width:100%;font-size:clamp(9px,.72vw,12px);
+  line-height:1.35;white-space:normal;overflow-wrap:anywhere;
+}
+.events>#nus-bottom-meta .nus-developer-social{
+  display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px;
+}
+.events>#nus-bottom-meta .nus-social-link{
+  min-height:27px;padding:4px 8px;font-size:clamp(7px,.6vw,9px);
+}
+
+/* Hover/focus card: full feast, liturgical rank, color and readings. */
+.liturgical-hover-card[hidden]{display:none!important}
+.liturgical-hover-card{
+  position:fixed;z-index:99999;width:min(360px,calc(100vw - 24px));
+  max-height:min(440px,58vh);overflow:auto;overscroll-behavior:contain;
+  padding:13px 15px;border:1px solid #cddfe4;border-top:3px solid #bd9445;
+  border-radius:14px;background:linear-gradient(145deg,#fff 0%,#f5faf9 100%);
+  color:#29495a;box-shadow:0 16px 42px rgba(16,48,66,.24);
+  pointer-events:none;scrollbar-width:thin;scrollbar-color:#9bb5bd transparent;
+}
+.liturgical-hover-date{color:#96712d;font-size:8px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}
+.liturgical-hover-title{margin:5px 0 9px;color:#173d5c;font-size:15px;font-weight:950;line-height:1.3;overflow-wrap:anywhere}
+.liturgical-hover-meta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.liturgical-hover-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 7px;
+  border-radius:999px;background:#eaf2f3;color:#3d6371;font-size:8px;font-weight:850;
+}
+.liturgical-hover-color-dot{width:9px;height:9px;border:1px solid #9cabb2;border-radius:50%;background:#fff;flex:0 0 9px}
+.liturgical-hover-color-dot.is-white{box-shadow:0 0 0 2px #fff,0 0 0 3px #7d9099}
+.liturgical-hover-section-title{margin:9px 0 5px;color:#167e7a;font-size:8px;font-weight:950;letter-spacing:.1em}
+.liturgical-hover-notes p,.liturgical-hover-readings p,.liturgical-hover-empty{
+  margin:0 0 5px;color:#526c78;font-size:10px;line-height:1.42;overflow-wrap:anywhere;
+}
+.liturgical-hover-readings{padding:8px 10px;border-radius:9px;background:#eaf5f5;border-left:3px solid #168a83}
+.liturgical-hover-readings p{color:#244f60;font-weight:800}
+.liturgical-hover-empty{margin-top:5px;color:#9a6730;font-style:italic}
+.liturgical-day-cell:focus-visible{outline:3px solid #168c83;outline-offset:2px;z-index:2}
+@media(max-width:760px){
+  .events>.event .event-title{font-size:clamp(12px,3vw,17px)!important}
+  .events>#nus-bottom-meta>.nus-counter-card,
+  .events>#nus-bottom-meta>.nus-developer-card{min-height:108px}
+  .events>#nus-bottom-meta .nus-counter-metric-label{font-size:clamp(5.5px,1vw,7px)}
+}
+@media(max-width:480px){
+  .events{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto;grid-template-areas:"topic" "calendar" "meta";gap:9px!important}
+  .events>.event{align-self:stretch}
+  .events>.event .event-title{font-size:clamp(13px,4vw,18px)!important}
+  .events>#nus-bottom-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+  .events>#nus-bottom-meta>.nus-counter-card,
+  .events>#nus-bottom-meta>.nus-developer-card{min-height:100px;padding:7px 6px}
+  .events>#nus-bottom-meta .nus-counter-title,
+  .events>#nus-bottom-meta .nus-developer-title{font-size:clamp(6px,1.7vw,8px)}
+  .events>#nus-bottom-meta .nus-developer-name{font-size:clamp(6px,1.6vw,8px)}
+  .events>#nus-bottom-meta .nus-social-link{font-size:clamp(5px,1.4vw,7px);padding:3px 4px}
+}
+@media(max-width:390px){
+  .events>#nus-bottom-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .events>#nus-bottom-meta>.nus-counter-card,
+  .events>#nus-bottom-meta>.nus-developer-card{min-height:96px;padding:6px 5px}
+  .events>#nus-bottom-meta .nus-developer-name{font-size:6px}
+  .events>#nus-bottom-meta .nus-social-link{font-size:5px;padding:2px 3px}
+}
+
+/* In homepage embed, fill the allotted viewport without nested scrolling.
+   Very narrow phone frames keep a natural stacked page. */
+@media(min-width:390px){
+  html:has(body.embedded),body.embedded{height:100%!important;min-height:0!important;overflow:hidden!important}
+  body.embedded main.shell{
+    display:block;width:100%!important;height:100%!important;max-width:none!important;
+    min-height:0!important;margin:0!important;padding:clamp(5px,.55vw,9px)!important;overflow:hidden!important;
+  }
+  body.embedded .events{
+    display:grid!important;grid-template-columns:minmax(128px,.58fr) minmax(0,1.42fr)!important;
+    grid-template-rows:minmax(0,1fr) auto!important;grid-template-areas:"topic calendar" "meta meta"!important;
+    width:100%;height:100%;min-height:0;overflow:hidden;gap:clamp(6px,.65vw,10px)!important;padding:0!important;
+  }
+  body.embedded .events>.event{
+    grid-column:1;grid-row:1;align-self:center;width:100%;height:auto;min-height:0;overflow:hidden;
+  }
+  body.embedded .events>.liturgical-calendar{grid-column:2;grid-row:1;height:100%;min-height:0;overflow:hidden}
+  body.embedded .events>#nus-bottom-meta{
+    grid-column:1/-1;grid-row:2;display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0;gap:clamp(6px,.65vw,10px)!important;
+  }
+  body.embedded .events>#nus-bottom-meta>.nus-counter-card,
+  body.embedded .events>#nus-bottom-meta>.nus-developer-card{min-height:clamp(92px,12vh,118px);height:100%}
+  body.embedded .events>.event .event-title{font-size:clamp(8px,1vw,12px)!important;line-height:1.14!important}
+  body.embedded .events>.liturgical-calendar .liturgical-header{flex-wrap:nowrap}
+  body.embedded .events>.liturgical-calendar .liturgical-content{overflow:hidden}
+}
+@media(max-height:560px) and (min-width:390px){
+  body.embedded main.shell{padding:4px!important}
+  body.embedded .events{gap:5px!important}
+  body.embedded .events>#nus-bottom-meta>.nus-counter-card,
+  body.embedded .events>#nus-bottom-meta>.nus-developer-card{min-height:82px;padding:5px}
+  body.embedded .events>.liturgical-calendar .liturgical-content{padding:3px}
+  body.embedded .events>.liturgical-calendar .liturgical-footer{padding:3px 4px}
+}
+@media(prefers-reduced-motion:reduce){.liturgical-hover-card{scroll-behavior:auto}}
+</style>
+
 </head>
 <body>
   <header class="masthead">
@@ -1286,8 +1507,100 @@ html,body{width:100%;min-width:0;max-width:100%}
       );
       return found ? LITURGICAL_COLOR_STYLE[found] : '';
     }
+
+    // Một thẻ xem nhanh dùng chung cho mọi ô ngày; không sửa dữ liệu lịch.
+    const liturgicalHoverCard = element('aside', 'liturgical-hover-card');
+    liturgicalHoverCard.id = 'liturgical-hover-card';
+    liturgicalHoverCard.hidden = true;
+    liturgicalHoverCard.setAttribute('role', 'tooltip');
+    document.body.append(liturgicalHoverCard);
+    let liturgicalHoverOwner = null;
+
+    function hideLiturgicalHoverCard() {
+      liturgicalHoverOwner = null;
+      liturgicalHoverCard.hidden = true;
+      liturgicalHoverCard.style.visibility = '';
+    }
+
+    function showLiturgicalHoverCard(day, month, dateNumber, target) {
+      if (!target || !month) return;
+      liturgicalHoverOwner = target;
+      liturgicalHoverCard.replaceChildren();
+      liturgicalHoverCard.append(
+        element('div', 'liturgical-hover-date', String(dateNumber).padStart(2, '0') + ' · ' + month.label),
+        element('h3', 'liturgical-hover-title', day ? liturgicalTitle(day) : 'Chưa có dữ liệu phụng vụ')
+      );
+
+      if (day) {
+        const meta = element('div', 'liturgical-hover-meta');
+        if (day.rank) meta.append(element('span', 'liturgical-hover-chip', 'Bậc lễ: ' + day.rank));
+        if (day.color) {
+          const chip = element('span', 'liturgical-hover-chip liturgical-hover-color');
+          const dot = element('span', 'liturgical-hover-color-dot');
+          const colorValue = liturgicalColorStyle(day.color);
+          if (colorValue) dot.style.backgroundColor = colorValue;
+          dot.classList.toggle('is-white', String(day.color).trim().toLocaleLowerCase('vi') === 'trắng');
+          chip.append(dot, document.createTextNode('Màu áo: ' + day.color));
+          meta.append(chip);
+        }
+        if (meta.childElementCount) liturgicalHoverCard.append(meta);
+
+        const observances = (Array.isArray(day.observances) ? day.observances : [])
+          .map(value => String(value || '').trim()).filter(Boolean);
+        if (observances.length) {
+          liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'NỘI DUNG PHỤNG VỤ'));
+          const noteList = element('div', 'liturgical-hover-notes');
+          observances.forEach(value => noteList.append(element('p', '', value)));
+          liturgicalHoverCard.append(noteList);
+        }
+
+        const readings = (Array.isArray(day.readings) ? day.readings : [])
+          .map(value => String(value || '').trim()).filter(Boolean);
+        liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'BÀI ĐỌC TRONG NGÀY'));
+        if (readings.length) {
+          const readingList = element('div', 'liturgical-hover-readings');
+          readings.forEach(value => readingList.append(element('p', '', value)));
+          liturgicalHoverCard.append(readingList);
+        } else {
+          liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
+            'Nguồn lịch hiện chưa cung cấp bài đọc cho ngày này.'));
+        }
+      } else {
+        liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
+          month.available
+            ? 'Nguồn lịch hiện chưa có nội dung cho ngày này.'
+            : (month.sourceIssue || 'Tổng Giáo phận Hà Nội chưa công bố dữ liệu tháng này.')));
+      }
+
+      liturgicalHoverCard.hidden = false;
+      liturgicalHoverCard.style.width = 'min(360px, calc(100vw - 24px))';
+      liturgicalHoverCard.style.visibility = 'hidden';
+      const targetRect = target.getBoundingClientRect();
+      const cardRect = liturgicalHoverCard.getBoundingClientRect();
+      const left = Math.max(12, Math.min(
+        window.innerWidth - cardRect.width - 12,
+        targetRect.left + targetRect.width / 2 - cardRect.width / 2
+      ));
+      let top = targetRect.bottom + 8;
+      if (top + cardRect.height > window.innerHeight - 12) top = targetRect.top - cardRect.height - 8;
+      top = Math.max(12, Math.min(window.innerHeight - cardRect.height - 12, top));
+      liturgicalHoverCard.style.left = left + 'px';
+      liturgicalHoverCard.style.top = top + 'px';
+      liturgicalHoverCard.style.visibility = 'visible';
+    }
+
+    document.addEventListener('pointerdown', event => {
+      if (liturgicalHoverCard.hidden) return;
+      if (liturgicalHoverOwner &&
+          (event.target === liturgicalHoverOwner || liturgicalHoverOwner.contains(event.target))) return;
+      hideLiturgicalHoverCard();
+    });
+    document.addEventListener('scroll', hideLiturgicalHoverCard, true);
+    window.addEventListener('resize', hideLiturgicalHoverCard, { passive:true });
+
     function createLiturgicalTable(month) {
       liturgicalTableHost.replaceChildren();
+      hideLiturgicalHoverCard();
 
       const weekdays = element('div', 'liturgical-weekdays');
       ['CN', 'THỨ 2', 'THỨ 3', 'THỨ 4', 'THỨ 5', 'THỨ 6', 'THỨ 7'].forEach(label => {
@@ -1325,6 +1638,21 @@ html,body{width:100%;min-width:0;max-width:100%}
         cell.classList.toggle('is-sunday', isSunday);
         cell.classList.toggle('is-today', isToday);
         cell.classList.toggle('is-missing', !day);
+        cell.tabIndex = 0;
+        cell.setAttribute('aria-describedby', 'liturgical-hover-card');
+        cell.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'touch') showLiturgicalHoverCard(day, month, dateNumber, cell);
+        });
+        cell.addEventListener('pointerleave', hideLiturgicalHoverCard);
+        cell.addEventListener('focus', () => showLiturgicalHoverCard(day, month, dateNumber, cell));
+        cell.addEventListener('blur', hideLiturgicalHoverCard);
+        cell.addEventListener('click', () => {
+          if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+            if (liturgicalHoverOwner === cell && !liturgicalHoverCard.hidden) hideLiturgicalHoverCard();
+            else showLiturgicalHoverCard(day, month, dateNumber, cell);
+          }
+        });
+
         cell.setAttribute('aria-label', day
           ? (month.label + ', ngày ' + dateNumber + ': ' + liturgicalTitle(day) +
              (day.rank ? ', bậc lễ ' + day.rank : '') +
