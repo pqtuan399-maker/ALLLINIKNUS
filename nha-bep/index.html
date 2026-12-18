@@ -1192,7 +1192,7 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
     const mealGroup=index=>index<2?'morning':index<5?'lunch':'dinner';
     const mealCellAttributes=index=>{
       const start=index===2?' data-meal-start="lunch"':index===5?' data-meal-start="dinner"':'';
-      return start+end;
+      return start;
     };
     const headers=day.headings.map((h,index)=>
       '<div class="roster-label" data-meal-group="'+mealGroup(index)+'"'+mealCellAttributes(index)+'>'+encode(h)+'</div>'
