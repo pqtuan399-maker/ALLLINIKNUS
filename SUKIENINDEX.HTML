@@ -1277,15 +1277,6 @@
     document.getElementById('events').append(bottomMeta);
 
     // Bộ đếm tổng lượt dùng Abacus; số phiên đang trực tuyến lấy realtime từ Firebase.
-    const bottomMeta = document.getElementById('nus-bottom-meta');
-    const visitCounter = document.getElementById('nus-total-counter');
-    const activeCounter = document.getElementById('nus-active-counter');
-    const counterStatus = document.getElementById('nus-counter-status');
-    const utilityRow = element('section', 'nus-utility-row');
-    utilityRow.setAttribute('aria-label', 'YouTube, thống kê truy cập và nhà phát triển');
-    utilityRow.append(youtubePanel, bottomMeta);
-    document.getElementById('events').append(utilityRow);
-
     // Abacus tạo bộ đếm khi nhận hit đầu tiên. Hiển thị mốc 300 bằng 299 + số đếm mới.
     // localStorage giúp mỗi hồ sơ trình duyệt chỉ cộng một lần; không lưu IP hay dữ liệu cá nhân.
     const abacusBase = 'https://abacus.jasoncameron.dev';
