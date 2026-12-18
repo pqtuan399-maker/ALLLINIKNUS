@@ -1178,6 +1178,12 @@ html,body{width:100%;min-width:0;max-width:100%}
   color:#29495a;box-shadow:0 16px 42px rgba(16,48,66,.24);
   pointer-events:auto;scrollbar-width:thin;scrollbar-color:#9bb5bd transparent;
 }
+/* A transparent bridge plus delayed closing lets the pointer move from the
+   date cell to the interactive card and its official readings link. */
+.liturgical-hover-card::before{
+  content:"";position:absolute;left:0;right:0;top:-12px;height:13px;
+  background:transparent;pointer-events:auto;
+}
 .liturgical-hover-readings-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:7px 10px;border:1px solid #b8d9d4;border-radius:8px;background:#e9f7f3;color:#08796f;font-size:10px;font-weight:900;text-decoration:none;pointer-events:auto}
 .liturgical-hover-readings-link:hover{background:#d9f1e9;text-decoration:underline}
 .liturgical-hover-readings-link:focus-visible{outline:3px solid #168c83;outline-offset:3px}
@@ -1685,8 +1691,25 @@ html,body{width:100%;min-width:0;max-width:100%}
     liturgicalHoverCard.setAttribute('role', 'tooltip');
     document.body.append(liturgicalHoverCard);
     let liturgicalHoverOwner = null;
+    let liturgicalHoverHideTimer = null;
+
+    function cancelLiturgicalHoverHide() {
+      if (liturgicalHoverHideTimer !== null) {
+        window.clearTimeout(liturgicalHoverHideTimer);
+        liturgicalHoverHideTimer = null;
+      }
+    }
+
+    function scheduleLiturgicalHoverHide(delay = 700) {
+      cancelLiturgicalHoverHide();
+      liturgicalHoverHideTimer = window.setTimeout(() => {
+        liturgicalHoverHideTimer = null;
+        hideLiturgicalHoverCard();
+      }, delay);
+    }
 
     function hideLiturgicalHoverCard() {
+      cancelLiturgicalHoverHide();
       liturgicalHoverOwner = null;
       liturgicalHoverCard.hidden = true;
       liturgicalHoverCard.style.visibility = '';
@@ -1694,6 +1717,7 @@ html,body{width:100%;min-width:0;max-width:100%}
 
     function showLiturgicalHoverCard(day, month, dateNumber, target) {
       if (!target || !month) return;
+      cancelLiturgicalHoverHide();
       liturgicalHoverOwner = target;
       liturgicalHoverCard.replaceChildren();
       liturgicalHoverCard.append(
@@ -1774,7 +1798,8 @@ html,body{width:100%;min-width:0;max-width:100%}
           (event.target === liturgicalHoverOwner || liturgicalHoverOwner.contains(event.target))) return;
       hideLiturgicalHoverCard();
     });
-    liturgicalHoverCard.addEventListener('pointerleave', hideLiturgicalHoverCard);
+    liturgicalHoverCard.addEventListener('pointerenter', cancelLiturgicalHoverHide);
+    liturgicalHoverCard.addEventListener('pointerleave', () => scheduleLiturgicalHoverHide(180));
     document.addEventListener('scroll', hideLiturgicalHoverCard, true);
     window.addEventListener('resize', hideLiturgicalHoverCard, { passive:true });
 
@@ -1821,16 +1846,25 @@ html,body{width:100%;min-width:0;max-width:100%}
         cell.tabIndex = 0;
         cell.setAttribute('aria-describedby', 'liturgical-hover-card');
         cell.addEventListener('pointerenter', event => {
+          cancelLiturgicalHoverHide();
           if (event.pointerType !== 'touch') showLiturgicalHoverCard(day, month, dateNumber, cell);
         });
         cell.addEventListener('pointerleave', event => {
-          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) return;
-          hideLiturgicalHoverCard();
+          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) {
+            cancelLiturgicalHoverHide();
+            return;
+          }
+          // Keep the card open briefly while the pointer crosses the small gap
+          // between the square date cell and the floating information card.
+          scheduleLiturgicalHoverHide(700);
         });
         cell.addEventListener('focus', () => showLiturgicalHoverCard(day, month, dateNumber, cell));
         cell.addEventListener('blur', event => {
-          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) return;
-          hideLiturgicalHoverCard();
+          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) {
+            cancelLiturgicalHoverHide();
+            return;
+          }
+          scheduleLiturgicalHoverHide(700);
         });
         cell.addEventListener('click', () => {
           if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
