@@ -36,19 +36,16 @@ COLOR_RE = re.compile(r"^Màu phụng vụ\s*:\s*(.*)$", re.I)
 RANK_RE = re.compile(r"^Bậc lễ\s*:\s*(.+)$", re.I)
 SCRIPTURE_BOOKS = (
     r"(?:Judic(?:es)?|Jdt|Tob|Tb|Esd|Ezr|Nkm|Ne|"
-    r"(?:[123]\s*)?(?:Cor|Cr|Mcb|Sm|V|Rg|Re|Jn|Ga)|"
-    r"St|Xh|Lv|Ds|Ðnl|Đnl|Dt|Gs|Tl|R|V|Sb|Er|Gđt|Est|Mcb|Tv|"
-    r"Cn|Gv|Qo|G\b|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|Đn|Dn|"
-    r"Hs|Ge|Am|Ab|Gn|Mk|Xp|Kg|Dcr|Zc|Ml|Mt|Mc|Lc|Cv|"
-    r"Rm|Gl|Ep|Pl|Cl|Tx|Tm|Tt|Plm|Gc|Pr|Kh|"
-    r"1\s*Pt|2\s*Pt|1\s*Jn|2\s*Jn|3\s*Jn|Jud|"
-    r"Tb|Tob|Jude)"
+    r"St|Xh|Lv|Ds|Ðnl|Đnl|Ðn|Đn|Dn|Dt|Gs|Tl|"
+    r"R|V|Sb|Er|Gđt|Est|Mcb|Tv|Cn|Gv|Qo|G|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|"
+    r"Hs|Ge|Am|Ab|Gn|Mk|Xp|Kg|Dcr|Zc|Ml|Mt|Mc|Lc|Cv|Rm|Gl|Ep|Pl|Cl|"
+    r"Tx|Tm|Tt|Plm|Gc|Pr|Kh|Cor|Cr|Mcb|Sm|Rg|Re|Jn|Ga|Pt|Jud|Jude)"
 )
 SCRIPTURE_RE = re.compile(
-    r"^\s*(?:(?:\(Năm\s+[^)]+\)\s*:?[ ]*)|"
-    r"(?:\(Bài\s+[IVX]+\)\s*:?[ ]*)|"
+    r"^\s*(?:(?:\(Năm\s+[^)]+\)\s*:?\s*)|"
+    r"(?:\(Bài\s+[IVX]+\)\s*:?\s*)|"
     r"(?:Lễ\s+(?:Nhất|Nhì|Ba)\s*:\s*))?"
-    r"[\(\[]?\s*" + SCRIPTURE_BOOKS + r"\s*\d",
+    r"[\(\[]?\s*(?:[1-3]\s*)?" + SCRIPTURE_BOOKS + r"\s*\d",
     re.I,
 )
 SUGGESTED_RE = re.compile(r"^\s*Lễ\s+(?:Nhất|Nhì|Ba)\s*:", re.I)
@@ -371,10 +368,23 @@ def main():
             current_count = len(current_month.get("days", []))
             previous_complete = bool(previous_month.get("complete"))
             current_complete = bool(current_month.get("complete"))
+            previous_readings = int(
+                previous_month.get("coverage", {}).get(
+                    "readings",
+                    sum(bool(day.get("readings")) for day in previous_month.get("days", []))
+                )
+            )
+            current_readings = int(
+                current_month.get("coverage", {}).get(
+                    "readings",
+                    sum(bool(day.get("readings")) for day in current_month.get("days", []))
+                )
+            )
             should_keep_previous = (
                 not current_month.get("available")
                 or current_count < previous_count
                 or (previous_complete and not current_complete)
+                or current_readings < previous_readings
             )
             if should_keep_previous:
                 preserved = dict(previous_month)
@@ -383,7 +393,11 @@ def main():
                     or "Nguồn mới trả về ít ngày hơn bản đã xác minh; tiếp tục dùng bản đầy đủ đã lưu."
                 )
                 current_month = preserved
-                print(f"WARNING: {label}: retaining verified {previous_count}-day snapshot.")
+                print(
+                    f"WARNING: {label}: retaining verified snapshot "
+                    f"({previous_count} days, {previous_readings} reading entries); "
+                    f"new parse has {current_count} days, {current_readings} reading entries."
+                )
 
         months.append(current_month)
         time.sleep(0.6)
