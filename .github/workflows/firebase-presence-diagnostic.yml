@@ -10,6 +10,7 @@ jobs:
   diagnose:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Check Anonymous Auth, RTDB read/write, and live connection count
         shell: bash
         run: |
