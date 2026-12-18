@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T13:05:07.853191+00:00",
+  "sourceReadAt": "2026-12-18T13:58:22.880219+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -5357,7 +5357,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-ba-2027/"
     },
     {
       "year": 2027,
@@ -6490,7 +6491,8 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-tu-2027/"
     },
     {
       "year": 2027,
@@ -7924,7 +7926,8 @@
         "rank": 31,
         "color": 30,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-nam-2027/"
     },
     {
       "year": 2027,
@@ -9210,7 +9213,8 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-sau-2027/"
     },
     {
       "year": 2027,
@@ -10273,7 +10277,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-bay-2027/"
     },
     {
       "year": 2027,
@@ -11369,7 +11374,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-tam-2027/"
     },
     {
       "year": 2027,
@@ -12372,7 +12378,8 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-chin-2027/"
     },
     {
       "year": 2027,
@@ -13485,7 +13492,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-muoi-2027/"
     },
     {
       "year": 2027,
@@ -14497,9 +14505,9 @@
       "daysInMonth": 31,
       "complete": false,
       "sourceUrl": "https://www.tonggiaophanhanoi.org/thang-muoi-hai-2027/",
-      "pageTitle": "Tháng Mười Hai 2027 | Tổng Giáo Phận Hà Nội",
+      "pageTitle": "",
       "available": false,
-      "sourceIssue": "Trang TGP Hà Nội ghi rõ: Chưa có dữ liệu cho tháng này.",
+      "sourceIssue": "Không tải được trang nguồn sau 4 lần thử: 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-muoi-hai-2027/",
       "intentionTitle": "",
       "intentionText": "",
       "monthThemes": [],
