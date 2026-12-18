@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a local structured calendar from the official Archdiocese of Hanoi monthly pages."""
 from __future__ import annotations
+import calendar
 import json
 import re
 import sys
@@ -76,8 +77,10 @@ def parse_month(year, month, label, slug, session):
                   ("2025 - 2026" in joined or "2025-2026" in joined or "2025–2026" in joined))
     no_data = "Chưa có dữ liệu cho tháng này" in joined
 
+    days_in_month = calendar.monthrange(year, month)[1]
     record = {
         "year": year, "month": month, "label": label,
+        "daysInMonth": days_in_month, "complete": False,
         "sourceUrl": url, "pageTitle": page_title,
         "available": False, "sourceIssue": None,
         "intentionTitle": "", "intentionText": "", "monthThemes": [],
@@ -131,10 +134,50 @@ def parse_month(year, month, label, slug, session):
     ]
 
     current = None
+    waiting_for_color_value = False
     for line in lines[first_day_index:]:
         match = DAY_RE.match(line)
         if match:
             if current:
+                record["days"].append(current)
+            current = {
+                "day": int(match.group(1)),
+                "heading": line,
+                "cycle": line[match.end():].strip(),
+                "rank": "", "color": "", "observances": [],
+                "notes": [], "sourceText": []
+            }
+            current["sourceText"].append(line)
+            waiting_for_color_value = False
+            continue
+        if current is None:
+            continue
+        current["sourceText"].append(line)
+        rank = RANK_RE.match(line)
+        color = COLOR_RE.match(line)
+        if rank:
+            current["rank"] = rank.group(1).strip()
+        elif color:
+            current["color"] = color.group(1).strip()
+            waiting_for_color_value = not bool(current["color"])
+        elif waiting_for_color_value:
+            current["color"] = line.strip().rstrip(".")
+            waiting_for_color_value = False
+        elif line.lower().startswith(("views:", "xem thêm")):
+            continue
+        else:
+            current["notes"].append(line)
+            scripture = re.match(
+                r"^(?:\\(Năm [IVX]+\\)\\s*)?(?:[1-3]\\s*)?(?:St|Xh|Lv|Ds|Đnl|Gs|Tl|R|Sm|V|Sb|Er|Nkm|Tb|Gđt|Est|Mcb|Tv|Cn|Gv|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|Đn|Hs|Ge|Am|Ab|Gn|Mk|Xp|Kg|Dcr|Ml|Mt|Mc|Lc|Ga|Cv|Rm|Cr|Gl|Ep|Pl|Cl|Tx|Tm|Tt|Plm|Dt|Gc|Pr|Kh)\\b",
+                line, re.I
+            )
+            is_color_name = line.strip().rstrip(".") in {"Trắng", "Đỏ", "Xanh", "Tím", "Hồng"}
+            if (not scripture and not is_color_name and
+                    not re.match(r"^(Đọc |Không |Ca vịnh |Hướng dẫn |Bậc lễ:|Màu phụng vụ:)", line, re.I)
+                    and len(line) > 2):
+                current["observances"].append(line)
+
+    if current:
                 record["days"].append(current)
             current = {
                 "day": int(match.group(1)),
@@ -182,6 +225,17 @@ def parse_month(year, month, label, slug, session):
     if len(record["days"]) < 20:
         raise RuntimeError(f"{label}: only {len(record['days'])} date entries parsed; inspect source HTML before publishing.")
     record["available"] = True
+    record["complete"] = len(record["days"]) == days_in_month
+    if not record["complete"]:
+        record["sourceIssue"] = (
+            f"Trang TGP Hà Nội hiện có {len(record['days'])}/{days_in_month} mục ngày cho tháng này; "
+            "bảng chỉ hiển thị những ngày có trong nguồn, không tự bổ sung ngày còn thiếu."
+        )
+    record["coverage"] = {
+        "days": len(record["days"]),
+        "rank": sum(1 for day in record["days"] if day["rank"]),
+        "color": sum(1 for day in record["days"] if day["color"])
+    }
     return record
 
 def main():
@@ -210,7 +264,13 @@ def main():
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Parsed month/day counts:")
     for item in months:
-        print(f"  {item['label']}: {'OK' if item['available'] else 'UNAVAILABLE'} / {len(item['days'])} days / {item['sourceIssue'] or 'source parsed'}")
+        coverage = item.get("coverage", {})
+        print(
+            f"  {item['label']}: {'OK' if item['available'] else 'UNAVAILABLE'} / "
+            f"{len(item['days'])}/{item.get('daysInMonth', 0)} days / "
+            f"rank {coverage.get('rank', 0)} / color {coverage.get('color', 0)} / "
+            f"{item['sourceIssue'] or 'source parsed'}"
+        )
     print(f"Wrote {output} ({output.stat().st_size} bytes)")
 
 if __name__ == "__main__":
