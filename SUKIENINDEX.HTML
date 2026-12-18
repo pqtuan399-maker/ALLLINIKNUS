@@ -869,6 +869,43 @@
       .events > #nus-bottom-meta > *{transition:none!important}
     }
 
+
+    /* FIX 16:9 EVENT IMAGE — never crop or vertically hide the topic image. */
+    .events > .event{
+      display:block!important;
+      width:100%!important;
+      height:auto!important;
+      min-height:0!important;
+      overflow:hidden;
+    }
+    .events > .event > .event-image{
+      display:block!important;
+      visibility:visible!important;
+      opacity:1!important;
+      position:relative!important;
+      inset:auto!important;
+      width:100%!important;
+      height:auto!important;
+      min-height:0!important;
+      max-height:none!important;
+      aspect-ratio:16 / 9!important;
+      object-fit:contain!important;
+      object-position:center center!important;
+      flex:0 0 auto!important;
+      background:#eaf1f4;
+    }
+    @media(min-width:1000px){
+      .events > .event > .event-image{aspect-ratio:16 / 9!important}
+    }
+    @media(max-width:760px){
+      .events > .event > .event-image{
+        width:100%!important;
+        height:auto!important;
+        aspect-ratio:16 / 9!important;
+        object-fit:contain!important;
+      }
+    }
+
   </style>
 </head>
 <body>
