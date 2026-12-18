@@ -964,6 +964,80 @@
   .events > .event > .event-image-frame > .event-image{scroll-behavior:auto}
 }
 </style>
+<style id="nus-physical-display-responsive-v2">
+/* Event/calendar iframe scales from its available viewport, not nominal inches. */
+:root{--nus-event-gutter:clamp(8px,1.2vw,22px)}
+html,body{width:100%;min-width:0;max-width:100%}
+.shell{width:min(100%,1120px);max-width:100%;margin-inline:auto}
+.events{width:100%;min-width:0;gap:clamp(9px,1vw,18px)}
+.event,.liturgical-calendar,.nus-counter-card,.nus-developer-card{min-width:0;max-width:100%}
+.event-image-frame{width:100%;aspect-ratio:16/9;min-width:0;overflow:hidden}
+.event-image-frame>.event-image{width:100%;height:100%;object-fit:contain;object-position:center}
+.event-content{min-width:0}
+.event-title{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.liturgical-calendar{width:100%;min-width:0}
+.liturgical-header{min-width:0;gap:8px 12px;padding:clamp(8px,.8vw,15px)}
+.liturgical-heading,.liturgical-controls,.liturgical-heading-copy{min-width:0}
+.liturgical-title{font-size:clamp(10px,.72vw,14px);line-height:1.25;overflow-wrap:anywhere}
+.liturgical-month-label{min-width:clamp(92px,8vw,140px);font-size:clamp(10px,.72vw,13px)}
+.liturgical-content{min-width:0;padding:clamp(6px,.7vw,14px)}
+.liturgical-weekdays,.liturgical-month-grid{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0;gap:clamp(2px,.25vw,5px)}
+.liturgical-day-cell{min-width:0;min-height:0;aspect-ratio:1/1;padding:clamp(3px,.45vw,8px);overflow:hidden}
+.liturgical-day-number{font-size:clamp(11px,.9vw,18px);line-height:1}
+.liturgical-day-short{font-size:clamp(6px,.54vw,9px);line-height:1.2;overflow-wrap:anywhere}
+.liturgical-day-reading{font-size:clamp(5.5px,.48vw,8px);line-height:1.2;overflow-wrap:anywhere;word-break:normal}
+.liturgical-day-rank{font-size:clamp(5px,.42vw,7px);max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.liturgical-footer{min-width:0;gap:6px 12px}
+.liturgical-colors{min-width:0;gap:clamp(4px,.45vw,9px)}
+.liturgical-color{font-size:clamp(7px,.5vw,9px)}
+.nus-bottom-meta{min-width:0}
+.nus-counter-card,.nus-developer-card{min-width:0;overflow:hidden}
+.nus-counter-title,.nus-developer-title{min-width:0;line-height:1.25;overflow-wrap:anywhere}
+.nus-counter-metrics{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.nus-counter-metric{min-width:0;overflow:hidden}
+.nus-counter-metric-label{font-size:clamp(7px,.48vw,9px);line-height:1.2;overflow-wrap:anywhere}
+.nus-developer-name{max-width:100%;font-size:clamp(8px,.58vw,12px);line-height:1.3;overflow-wrap:anywhere}
+.nus-developer-social{min-width:0;flex-wrap:wrap}
+.nus-social-link{max-width:100%;font-size:clamp(7px,.52vw,10px)}
+/* 320–480: retain the square calendar; compact but never hide reading labels. */
+@media(max-width:480px){
+  .shell{width:calc(100% - 16px)}
+  .embedded .shell{width:100%}
+  .events{gap:8px}
+  .event{border-radius:12px}
+  .event-content{padding:10px}
+  .event-title{white-space:normal;transform:none!important;width:100%!important;font-size:clamp(13px,4vw,18px)!important}
+  .liturgical-header{align-items:flex-start;padding:8px}
+  .liturgical-heading{flex:1 1 100%}
+  .liturgical-controls{width:100%;justify-content:space-between}
+  .liturgical-month-label{flex:1;min-width:0}
+  .liturgical-content{padding:5px}
+  .liturgical-weekdays,.liturgical-month-grid{gap:2px}
+  .liturgical-weekday{font-size:clamp(6px,1.6vw,8px);min-height:18px}
+  .liturgical-day-cell{padding:2px;border-radius:5px;gap:2px}
+  .liturgical-day-number{font-size:clamp(10px,3.2vw,14px)}
+  .liturgical-day-short{font-size:clamp(5px,1.35vw,6.5px);-webkit-line-clamp:2}
+  .liturgical-day-reading{font-size:clamp(4.8px,1.2vw,5.8px);-webkit-line-clamp:2}
+  .nus-bottom-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .nus-counter-card,.nus-developer-card{padding:7px 6px;min-height:96px}
+  .nus-counter-title,.nus-developer-title{font-size:clamp(7px,1.7vw,8px)}
+  .nus-counter-metric-label{font-size:clamp(5.5px,1.35vw,6.5px)}
+  .nus-developer-name{font-size:clamp(6px,1.55vw,7.5px)}
+  .nus-social-link{font-size:clamp(5px,1.35vw,6.5px);padding:3px 4px}
+}
+@media(max-width:350px){
+  .nus-bottom-meta{grid-template-columns:1fr 1fr}
+  .nus-counter-card,.nus-developer-card{padding:6px 5px}
+  .liturgical-day-short{font-size:4.8px}
+  .liturgical-day-reading{font-size:4.5px}
+}
+@media(min-width:1000px){
+  .events>.event>.event-image-frame{aspect-ratio:16/9!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-social-link,.event{transition:none!important}
+}
+</style>
 </head>
 <body>
   <header class="masthead">
