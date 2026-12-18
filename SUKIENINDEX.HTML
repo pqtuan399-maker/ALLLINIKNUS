@@ -28,7 +28,15 @@
     .event-content { padding:27px 32px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
     .event-label { display:flex; align-items:center; gap:8px; color:var(--pink); font-size:12px; font-weight:750; letter-spacing:.065em; }
     svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
-    h2 { font-size:px; letter-spacing:-.025em; margin:5px 0 6px; line-height:1.25; }
+    h2 { font-size:24px; letter-spacing:-.025em; margin:5px 0 6px; line-height:1.2; }
+    .event-content { display:block; padding:20px 24px 22px; }
+    .event-content > div { width:100%; min-width:0; }
+    .event-title {
+      display:block;width:100%;margin:6px 0 0;
+      white-space:nowrap;overflow:visible;
+      line-height:1.2;font-weight:850;letter-spacing:-.035em;
+      transform-origin:left center;
+    }
     footer { border-top:1px solid var(--line); padding:21px 0 28px; font-size:12px; color:var(--muted); text-align:center; }
     noscript { display:block; padding:24px; }
     @media(max-width:800px) { .event-content { align-items:flex-start; flex-direction:column; } }
@@ -141,14 +149,15 @@
       fill:none;stroke:#168b83;stroke-width:1.9;
       stroke-linecap:round;stroke-linejoin:round;
     }
-    .nus-counter-card .counterapi{
+    .nus-counter-value{
       display:flex;align-items:center;justify-content:flex-start;
-      min-height:44px!important;
-      color:#173d5c;font-size:20px;font-weight:950;
-      line-height:1.2;
+      min-height:44px;
+      color:#173d5c;font-size:22px;font-weight:950;
+      line-height:1.2;letter-spacing:.02em;
     }
-    .nus-counter-card .counterapi a{
-      color:#173d5c!important;text-decoration:none!important;
+    .nus-counter-status{
+      margin:3px 0 0;color:#71808a;
+      font-size:9px;font-style:italic;line-height:1.35;
     }
     .nus-developer-title svg{stroke:#b27b29}
     .nus-developer-name{
@@ -164,7 +173,7 @@
       .nus-bottom-meta{gap:7px}
       .nus-counter-card,.nus-developer-card{min-height:76px;padding:10px}
       .nus-counter-title,.nus-developer-title{font-size:9px;gap:6px}
-      .nus-counter-card .counterapi{font-size:18px}
+      .nus-counter-value{font-size:19px}
       .nus-developer-name{font-size:10px}
       .nus-developer-contact{font-size:9px}
     }
@@ -179,8 +188,11 @@
     .embedded .event { border-radius:18px; box-shadow:none; }
     .embedded .event-content { padding:18px 22px; }
     @media(max-width:480px) {
-      .embedded .event-content { padding:16px; gap:14px; }
-      .embedded h2 { font-size:24px; }
+      .embedded .event-content { padding:14px 12px 16px; }
+      .embedded h2.event-title { font-size:24px; }
+    }
+    @media(max-width:340px) {
+      .embedded .event-content { padding-inline:10px; }
     }
   </style>
 </head>
@@ -236,6 +248,38 @@
       if (content) el.textContent = content;
       return el;
     }
+    // Tự giảm cỡ chữ để tiêu đề sự kiện luôn nằm gọn trên một dòng.
+    const fitCanvas = document.createElement('canvas');
+    const fitContext = fitCanvas.getContext('2d');
+    function fitEventTitle(title) {
+      if (!title || !fitContext || !title.parentElement) return;
+      title.style.width = '100%';
+      title.style.transform = 'none';
+      const available = title.parentElement.clientWidth;
+      if (!available) return;
+
+      const computed = window.getComputedStyle(title);
+      const family = computed.fontFamily || 'Arial, sans-serif';
+      const weight = computed.fontWeight || '800';
+      let size = parseFloat(computed.fontSize) || 24;
+      const minSize = window.matchMedia('(max-width:480px)').matches ? 9 : 11;
+      const value = title.textContent.trim();
+
+      fitContext.font = weight + ' ' + size + 'px ' + family;
+      while (size > minSize && fitContext.measureText(value).width > available) {
+        size = Math.max(minSize, size - 0.25);
+        fitContext.font = weight + ' ' + size + 'px ' + family;
+      }
+      title.style.fontSize = size + 'px';
+
+      const measured = fitContext.measureText(value).width;
+      if (measured > available) {
+        const scale = Math.max(0.72, available / measured);
+        title.style.width = (available / scale) + 'px';
+        title.style.transform = 'scaleX(' + scale + ')';
+      }
+    }
+
     for (const event of EVENTS) {
       const card = element('article', 'event');
       const isVideo = /\.(mp4|webm)(?:[?#]|$)/i.test(event.image);
@@ -258,10 +302,18 @@
       const info = element('div');
       const date = element('div', 'event-label');
       date.append(icon('calendar'), document.createTextNode(event.date));
-      info.append(date, element('h2', '', event.title));
+      const title = element('h2', 'event-title', event.title);
+      info.append(date, title);
       content.append(info);
       card.append(img, content);
       document.getElementById('events').append(card);
+
+      fitEventTitle(title);
+      if ('ResizeObserver' in window) {
+        const titleObserver = new ResizeObserver(() => fitEventTitle(title));
+        titleObserver.observe(info);
+      }
+      window.addEventListener('resize', () => fitEventTitle(title));
     }
 
     // Cửa sổ YouTube độc lập: video bắt đầu từ 00:00.
@@ -321,21 +373,12 @@
     eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
     counterTitle.append(eyeIcon, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
 
-    // Widget CounterAPI chính thức: mốc cũ 300 + khách truy cập duy nhất.
-    const visitCounter = element('div', 'counterapi');
-    visitCounter.setAttribute('ns', 'pqtuan399-maker-github-io-alllinknus');
-    visitCounter.setAttribute('action', 'view');
-    visitCounter.setAttribute('key', 'homepage');
-    visitCounter.setAttribute('startNumber', '300');
-    visitCounter.setAttribute('unique', 'true');
-    visitCounter.setAttribute('label', 'lượt truy cập');
-    visitCounter.setAttribute('icon', 'eye');
-    visitCounter.setAttribute('noLink', 'true');
-    visitCounter.setAttribute('color', '#173d5c');
-    visitCounter.setAttribute('bg', 'rgba(255,255,255,.88)');
-    visitCounter.setAttribute('iconColor', '#168b83');
-    visitCounter.style.minHeight = '44px';
-    counterCard.append(counterTitle, visitCounter);
+    const visitCounter = element('div', 'nus-counter-value', 'ĐANG KẾT NỐI...');
+    visitCounter.id = 'nus-counter-value';
+    visitCounter.setAttribute('aria-live', 'polite');
+    const visitStatus = element('p', 'nus-counter-status', 'Đang lấy số liệu truy cập...');
+    visitStatus.id = 'nus-counter-status';
+    counterCard.append(counterTitle, visitCounter, visitStatus);
 
     const developerCard = element('div', 'nus-developer-card');
     const developerTitle = element('div', 'nus-developer-title');
@@ -350,6 +393,47 @@
 
     bottomMeta.append(counterCard, developerCard);
     document.getElementById('events').append(bottomMeta);
+
+    // Gọi API CounterAPI.com trực tiếp qua XMLHttpRequest để luôn xử lý được trạng thái tải/lỗi.
+    // startNumber=300 là mốc ban đầu; unique=true ưu tiên nhận diện khách truy cập duy nhất.
+    (function loadNusVisits() {
+      const output = document.getElementById('nus-counter-value');
+      const status = document.getElementById('nus-counter-status');
+      const endpoint = 'https://counterapi.com/api/pqtuan399-maker-github-io-alllinknus/view/homepage?startNumber=300&unique=true';
+      const xhr = new XMLHttpRequest();
+
+      xhr.open('GET', endpoint, true);
+      xhr.responseType = 'json';
+      xhr.timeout = 12000;
+
+      xhr.onload = function () {
+        let data = xhr.response;
+        if (!data && xhr.responseText) {
+          try { data = JSON.parse(xhr.responseText); } catch (_) { data = null; }
+        }
+        const count = data && Number(data.value);
+
+        if (xhr.status >= 200 && xhr.status < 300 && Number.isFinite(count)) {
+          output.textContent = count.toLocaleString('vi-VN') + '+';
+          status.textContent = 'Số lượt truy cập được cập nhật';
+        } else {
+          output.textContent = 'CHƯA CÓ SỐ LIỆU';
+          status.textContent = 'CounterAPI phản hồi không hợp lệ (HTTP ' + xhr.status + ')';
+        }
+      };
+
+      xhr.onerror = function () {
+        output.textContent = 'TẠM THỜI NGOẠI TUYẾN';
+        status.textContent = 'Không kết nối được CounterAPI. Vui lòng tải lại sau.';
+      };
+
+      xhr.ontimeout = function () {
+        output.textContent = 'HẾT THỜI GIAN';
+        status.textContent = 'CounterAPI phản hồi quá chậm. Vui lòng thử lại.';
+      };
+
+      xhr.send();
+    })();
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
@@ -367,6 +451,5 @@
       reportHeight();
     }
   </script>
-  <script async src="https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus"></script>
 </body>
 </html>
