@@ -1655,8 +1655,7 @@ html,body{width:100%;min-width:0;max-width:100%}
         cell.addEventListener('blur', hideLiturgicalHoverCard);
         cell.addEventListener('click', () => {
           if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
-            if (liturgicalHoverOwner === cell && !liturgicalHoverCard.hidden) hideLiturgicalHoverCard();
-            else showLiturgicalHoverCard(day, month, dateNumber, cell);
+            showLiturgicalHoverCard(day, month, dateNumber, cell);
           }
         });
 
