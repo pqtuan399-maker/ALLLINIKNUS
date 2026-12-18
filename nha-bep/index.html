@@ -1221,6 +1221,64 @@ body{overflow-x:hidden}
 }
 </style>
 
+<style id="nus-meal-notes-one-line-v2">
+/* Ghi chú phụ trong ba thẻ bữa: nhỏ, nghiêng và tự thu gọn trên một hàng. */
+#today-meals .meal-card .meal-extras,
+#tomorrow-meals .meal-card .meal-extras{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:2px clamp(3px,.22vw,6px)!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin-top:auto!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  line-height:1.08!important;
+}
+#today-meals .meal-card .meal-extras span,
+#tomorrow-meals .meal-card .meal-extras span{
+  display:inline-block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  color:#b9cad9!important;
+  font-family:"Oswald","Arial Narrow",Arial,sans-serif!important;
+  font-size:clamp(6px,.40vw,8px)!important;
+  font-style:italic!important;
+  font-weight:450!important;
+  letter-spacing:-.015em!important;
+  line-height:1.08!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+}
+#today-meals .meal-card .meal-extras span:not(:last-child)::after,
+#tomorrow-meals .meal-card .meal-extras span:not(:last-child)::after{
+  content:" ·";
+  color:#7895a8!important;
+  font-style:normal!important;
+}
+@media(max-width:700px){
+  #today-meals .meal-card .meal-extras,
+  #tomorrow-meals .meal-card .meal-extras{
+    margin-top:5px!important;
+    gap:2px 4px!important;
+  }
+  #today-meals .meal-card .meal-extras span,
+  #tomorrow-meals .meal-card .meal-extras span{
+    font-size:6px!important;
+  }
+}
+</style>
+
 </head><body>
 <main class="app">
 <header class="header"><div class="brand"><div class="logo nus-brand-logo"><img src="../logo-nha-ung-sinh.png" alt="Logo Nhà Ứng Sinh Thánh Gioan – Tổng Giáo phận Hà Nội" loading="eager" decoding="async"></div><div><h1>NUS • MÀN HÌNH NHÀ BẾP</h1><p id="week">“Ở lại với Người” (x. Ga 1,39)</p></div></div><div class="toolbar"><span class="badge" id="state" title="Website kiểm tra API V7 mỗi 3 giây khi trang đang mở; nguồn Google Sheets có thể cập nhật chậm hơn.">ĐANG KIỂM TRA KẾT NỐI...</span><div class="clock"><strong id="time">--:--:--</strong><span id="day">Giờ Việt Nam</span></div><div id="nus-theme-control">
