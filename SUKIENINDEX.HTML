@@ -398,17 +398,9 @@
 
     const activeMetric = element('div', 'nus-counter-metric');
     const activeLabel = element('p', 'nus-counter-metric-label', 'ĐANG TRUY CẬP');
-    const activeCounter = element('div', 'counterapi nus-counter-value nus-counter-widget', '—');
-    activeCounter.setAttribute('ns', 'pqtuan399-maker-github-io-alllinknus');
-    activeCounter.setAttribute('action', 'presence');
-    activeCounter.setAttribute('key', 'heartbeat');
-    activeCounter.setAttribute('timeline', '5m');
-    activeCounter.setAttribute('unique', 'true');
-    activeCounter.setAttribute('readOnly', 'true');
-    activeCounter.setAttribute('noIcon', 'true');
-    activeCounter.setAttribute('noLink', 'true');
-    activeCounter.setAttribute('noCss', 'true');
-    activeCounter.setAttribute('title', 'Số khách gửi tín hiệu trong 5 phút gần nhất');
+    const activeCounter = element('div', 'nus-counter-value', '—');
+    activeCounter.setAttribute('aria-label', 'Số khách gửi tín hiệu trong 5 phút gần nhất');
+    activeCounter.title = 'Số khách duy nhất gửi tín hiệu trong 5 phút gần nhất';
     activeMetric.append(activeLabel, activeCounter);
     counterMetrics.append(totalMetric, activeMetric);
 
@@ -446,6 +438,7 @@
     document.addEventListener('visibilitychange', sendPresenceHeartbeat);
     window.addEventListener('pagehide', () => {
       window.clearInterval(presenceTimer);
+      window.clearInterval(activeCountTimer);
       document.removeEventListener('visibilitychange', sendPresenceHeartbeat);
     }, { once:true });
 
@@ -454,28 +447,29 @@
     counterScript.src = 'https://counterapi.com/c.js?ns=' + encodeURIComponent(counterNamespace);
     counterScript.async = false;
     let counterResolved = false;
-    const counterObserver = new MutationObserver(() => {
-      const hasNumber = el => /\d/.test((el.textContent || '').replace(/[—–-]/g, ''));
-      if (hasNumber(visitCounter) && hasNumber(activeCounter)) {
+    let totalReady = false;
+    let activeReady = false;
+    const updateCounterStatus = () => {
+      if (totalReady && activeReady) {
         counterResolved = true;
         counterStatus.dataset.status = 'live';
-        counterStatus.textContent = 'Đã kết nối • đang truy cập tính theo 5 phút gần nhất';
+        counterStatus.textContent = 'Đã kết nối • số đang truy cập làm mới mỗi phút';
+      }
+    };
+    const counterObserver = new MutationObserver(() => {
+      if (/\d/.test((visitCounter.textContent || '').replace(/[—–-]/g, ''))) {
+        totalReady = true;
+        updateCounterStatus();
         counterObserver.disconnect();
       }
     });
-    counterObserver.observe(counterMetrics, { childList:true, subtree:true, characterData:true });
+    counterObserver.observe(visitCounter, { childList:true, subtree:true, characterData:true });
 
     counterScript.onload = () => {
       window.setTimeout(() => {
-        if (!counterResolved) {
-          const hasNumber = el => /\d/.test((el.textContent || '').replace(/[—–-]/g, ''));
-          if (hasNumber(visitCounter) || hasNumber(activeCounter)) {
-            counterStatus.dataset.status = 'live';
-            counterStatus.textContent = 'Đã tải bộ đếm • đang chờ đồng bộ số liệu';
-          } else {
-            counterStatus.dataset.status = 'offline';
-            counterStatus.textContent = 'Đã tải thư viện nhưng chưa nhận được số liệu';
-          }
+        if (!totalReady) {
+          counterStatus.dataset.status = 'offline';
+          counterStatus.textContent = 'Thư viện đã tải nhưng tổng lượt chưa phản hồi';
         }
       }, 12000);
     };
@@ -485,6 +479,54 @@
       counterObserver.disconnect();
     };
     document.body.append(counterScript);
+
+    // Đọc số khách có heartbeat trong 5 phút gần nhất; cập nhật mỗi phút.
+    const activeCountUrl = 'https://counterapi.com/api/' +
+      encodeURIComponent(counterNamespace) + '/presence/heartbeat' +
+      '?timeline=5m&unique=true&readOnly=true';
+    let activeCountTimer = 0;
+    function readActiveVisitors() {
+      const callbackName = '__nusActiveVisitors_' + Date.now();
+      const script = document.createElement('script');
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timeoutId);
+        script.remove();
+        try { delete window[callbackName]; }
+        catch (_) { window[callbackName] = undefined; }
+      };
+      const timeoutId = window.setTimeout(() => {
+        if (!activeReady) {
+          counterStatus.dataset.status = 'offline';
+          counterStatus.textContent = 'Không nhận được số người đang truy cập';
+        }
+        finish();
+      }, 10000);
+      window[callbackName] = response => {
+        const count = Number(response && response.value);
+        if (Number.isFinite(count) && count >= 0) {
+          activeCounter.textContent = new Intl.NumberFormat('vi-VN').format(Math.floor(count));
+          activeCounter.dataset.status = 'live';
+          activeReady = true;
+          updateCounterStatus();
+        } else {
+          counterStatus.dataset.status = 'offline';
+          counterStatus.textContent = 'Dữ liệu người đang truy cập không hợp lệ';
+        }
+        finish();
+      };
+      script.onerror = () => {
+        counterStatus.dataset.status = 'offline';
+        counterStatus.textContent = 'Không kết nối được số người đang truy cập';
+        finish();
+      };
+      script.src = activeCountUrl + '&callback=' + encodeURIComponent(callbackName);
+      document.body.append(script);
+    }
+    readActiveVisitors();
+    activeCountTimer = window.setInterval(readActiveVisitors, 60000);
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
