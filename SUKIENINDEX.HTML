@@ -723,76 +723,151 @@
       'Trắng': '#fffdf4', 'Đỏ': '#c93c3c', 'Xanh': '#23805b',
       'Tím': '#7651a4', 'Hồng': '#d97da8'
     };
-    function addLiturgicalCell(row, label, value, className) {
-      const cell = element('td', className || '');
-      cell.setAttribute('data-label', label);
-      if (value instanceof Node) cell.append(value);
-      else cell.textContent = value || '—';
-      row.append(cell);
-      return cell;
+    function liturgicalTitle(day) {
+      return String(day.heading || '').replace(/^Ngày\s+0?\d+\s*/, '').trim();
+    }
+    function liturgicalColorStyle(color) {
+      const key = String(color || '').trim().toLocaleLowerCase('vi');
+      const found = Object.keys(LITURGICAL_COLOR_STYLE).find(
+        name => name.toLocaleLowerCase('vi') === key
+      );
+      return found ? LITURGICAL_COLOR_STYLE[found] : '';
+    }
+    function renderSelectedLiturgicalDay(day, month) {
+      const detail = element('section', 'liturgical-selected-day');
+      detail.setAttribute('aria-live', 'polite');
+      const heading = element('div', 'liturgical-selected-heading');
+      const date = element('span', 'liturgical-selected-date', String(day.day).padStart(2, '0'));
+      const copy = element('div', 'liturgical-selected-copy');
+      copy.append(
+        element('p', 'liturgical-selected-month', month.label),
+        element('h3', 'liturgical-selected-title', liturgicalTitle(day) || 'Ngày phụng vụ')
+      );
+      heading.append(date, copy);
+      detail.append(heading);
+
+      const meta = element('div', 'liturgical-selected-meta');
+      if (day.rank) meta.append(element('span', 'liturgical-detail-chip', 'Bậc lễ: ' + day.rank));
+      if (day.color) {
+        const colorChip = element('span', 'liturgical-detail-chip liturgical-detail-color');
+        const swatch = element('span', 'liturgical-day-swatch');
+        const swatchColor = liturgicalColorStyle(day.color);
+        if (swatchColor) swatch.style.background = swatchColor;
+        colorChip.append(swatch, document.createTextNode('Áo lễ: ' + day.color));
+        meta.append(colorChip);
+      }
+      if (day.cycle) meta.append(element('span', 'liturgical-detail-chip', day.cycle));
+      if (meta.childElementCount) detail.append(meta);
+
+      if (Array.isArray(day.readings) && day.readings.length) {
+        const readings = element('div', 'liturgical-readings');
+        readings.append(element('strong', '', 'BÀI ĐỌC'));
+        day.readings.forEach(reading => readings.append(element('p', '', reading)));
+        detail.append(readings);
+      }
+
+      const source = document.createElement('details');
+      source.className = 'liturgical-source-details';
+      source.open = true;
+      source.append(element('summary', '', 'Nội dung gốc ngày này'));
+      const sourceBody = element('div', 'liturgical-day-details');
+      (day.sourceText || []).forEach(line => sourceBody.append(element('p', '', line)));
+      source.append(sourceBody);
+      detail.append(source);
+      return detail;
     }
     function createLiturgicalTable(month) {
       liturgicalTableHost.replaceChildren();
-      if (!month.available || !Array.isArray(month.days) || !month.days.length) {
-        const notice = element('div', 'liturgical-source-warning',
-          month.sourceIssue || 'Tháng này chưa có dữ liệu được xác nhận từ nguồn chính thức.');
-        liturgicalTableHost.append(notice);
-        return;
-      }
-      const table = element('table', 'liturgical-table');
-      const thead = document.createElement('thead');
-      const headRow = document.createElement('tr');
-      ['Ngày', 'Cử hành / ngày lễ', 'Bậc lễ', 'Màu áo lễ', 'Mùa / tuần', 'Chi tiết'].forEach(label => {
-        headRow.append(element('th', '', label));
+
+      const weekdays = element('div', 'liturgical-weekdays');
+      ['CN', 'THỨ 2', 'THỨ 3', 'THỨ 4', 'THỨ 5', 'THỨ 6', 'THỨ 7'].forEach(label => {
+        weekdays.append(element('div', 'liturgical-weekday', label));
       });
-      thead.append(headRow);
-      const tbody = document.createElement('tbody');
-      month.days.forEach(day => {
-        const row = document.createElement('tr');
-        const heading = String(day.heading || '');
-        const afterDate = heading.replace(/^Ngày\\s+0?\\d+\\s*/i, '').trim();
-        const dateCell = document.createElement('td');
-        dateCell.className = 'liturgical-date-cell';
-        dateCell.setAttribute('data-label', 'Ngày');
-        const dateNumber = element('strong', 'liturgical-day-number', String(day.day).padStart(2, '0'));
-        const dateCycle = element('span', 'liturgical-day-cycle', afterDate);
-        dateCell.append(dateNumber, dateCycle);
-        row.append(dateCell);
+      liturgicalTableHost.append(weekdays);
 
-        const observance = (day.observances || []).filter(Boolean).slice(0, 2).join(' · ');
-        addLiturgicalCell(row, 'Cử hành / ngày lễ', observance || 'Ngày trong tuần');
-        addLiturgicalCell(row, 'Bậc lễ', day.rank || '—', 'liturgical-rank-cell');
+      const grid = element('div', 'liturgical-month-grid');
+      const daysInMonth = Number(month.daysInMonth) ||
+        new Date(Number(month.year), Number(month.month), 0).getDate();
+      const firstWeekday = new Date(Number(month.year), Number(month.month) - 1, 1).getDay();
+      const dayMap = new Map((month.days || []).map(day => [Number(day.day), day]));
+      const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
 
-        const colorCell = document.createElement('td');
-        colorCell.className = 'liturgical-color-cell';
-        colorCell.setAttribute('data-label', 'Màu áo lễ');
-        const colorName = day.color || 'Chưa ghi';
-        if (LITURGICAL_COLOR_STYLE[colorName]) {
-          const swatch = element('span', 'liturgical-day-swatch');
-          swatch.style.background = LITURGICAL_COLOR_STYLE[colorName];
-          colorCell.append(swatch);
+      for (let cellIndex = 0; cellIndex < totalCells; cellIndex += 1) {
+        const dateNumber = cellIndex - firstWeekday + 1;
+        if (dateNumber < 1 || dateNumber > daysInMonth) {
+          grid.append(element('div', 'liturgical-day-empty'));
+          continue;
         }
-        colorCell.append(element('span', 'liturgical-color-name', colorName));
-        row.append(colorCell);
+        const day = dayMap.get(dateNumber);
+        const cell = element('button', 'liturgical-day-cell');
+        cell.type = 'button';
+        cell.disabled = !day;
+        cell.classList.toggle('is-missing', !day);
+        cell.classList.toggle('is-sunday', cellIndex % 7 === 0);
+        cell.setAttribute('aria-label', day
+          ? (month.label + ', ngày ' + dateNumber + ': ' + liturgicalTitle(day) +
+             (day.rank ? ', bậc lễ ' + day.rank : '') +
+             (day.color ? ', áo lễ ' + day.color : ''))
+          : (month.label + ', ngày ' + dateNumber + ': nguồn chưa có dữ liệu'));
 
-        addLiturgicalCell(row, 'Mùa / tuần', day.cycle || afterDate || '—', 'liturgical-season-cell');
-        const detailCell = document.createElement('td');
-        detailCell.className = 'liturgical-detail-cell';
-        detailCell.setAttribute('data-label', 'Chi tiết');
-        const details = document.createElement('details');
-        const detailSummary = element('summary', '', 'Bài đọc & ghi chú');
-        const detailBody = element('div', 'liturgical-day-details');
-        (day.sourceText || []).slice(1).forEach(line => {
-          detailBody.append(element('p', '', line));
-        });
-        details.append(detailSummary, detailBody);
-        detailCell.append(details);
-        row.append(detailCell);
-        tbody.append(row);
-      });
-      table.append(thead, tbody);
-      liturgicalTableHost.append(table);
+        const top = element('div', 'liturgical-day-cell-top');
+        top.append(element('strong', 'liturgical-day-number', String(dateNumber)));
+        if (day && day.color) {
+          const dot = element('span', 'liturgical-day-dot');
+          const dayColor = liturgicalColorStyle(day.color);
+          if (dayColor) dot.style.background = dayColor;
+          dot.title = 'Màu áo lễ: ' + day.color;
+          top.append(dot);
+        } else if (!day) {
+          top.append(element('span', 'liturgical-missing-mark', '—'));
+        }
+        cell.append(top);
+
+        if (day) {
+          const candidates = (day.observances || []).filter(value => {
+            const text = String(value || '').trim();
+            return text && text.length <= 140 &&
+              !/^thứ\s+(hai|ba|tư|năm|sáu|bảy)/i.test(text) &&
+              !/^hôm nay/i.test(text);
+          });
+          const summary = candidates[0] || liturgicalTitle(day);
+          cell.append(element('span', 'liturgical-day-short', summary || 'Ngày thường'));
+          if (day.rank) {
+            cell.append(element('span', 'liturgical-day-rank', day.rank));
+          }
+          cell.addEventListener('click', () => {
+            grid.querySelectorAll('.liturgical-day-cell.is-selected').forEach(item =>
+              item.classList.remove('is-selected')
+            );
+            cell.classList.add('is-selected');
+            const oldDetail = liturgicalTableHost.querySelector('.liturgical-selected-day');
+            if (oldDetail) oldDetail.remove();
+            liturgicalTableHost.append(renderSelectedLiturgicalDay(day, month));
+          });
+        } else {
+          cell.append(element('span', 'liturgical-day-short', month.available ? 'Chưa có dữ liệu' : 'Chưa cập nhật'));
+        }
+        grid.append(cell);
+      }
+      liturgicalTableHost.append(grid);
+
+      const initialDay = dayMap.get(1) || (month.days || [])[0];
+      if (initialDay) {
+        const initialCell = [...grid.querySelectorAll('.liturgical-day-cell')].find(
+          item => item.getAttribute('aria-label') &&
+                  item.getAttribute('aria-label').includes('ngày ' + initialDay.day + ':')
+        );
+        if (initialCell) initialCell.classList.add('is-selected');
+        liturgicalTableHost.append(renderSelectedLiturgicalDay(initialDay, month));
+      } else {
+        liturgicalTableHost.append(element(
+          'div',
+          'liturgical-source-warning',
+          month.sourceIssue || 'Nguồn chính thức chưa công bố dữ liệu cho tháng này.'
+        ));
+      }
     }
+
     function renderLiturgicalMonth() {
       const month = liturgicalMonths[liturgicalMonthIndex];
       if (!month) return;
