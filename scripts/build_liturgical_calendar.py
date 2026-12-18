@@ -38,20 +38,20 @@ SCRIPTURE_BOOKS = (
     r"(?:Judic(?:es)?|Jdt|Tob|Tb|Esd|Ezr|Nkm|Ne|"
     r"(?:[123]\s*)?(?:Cor|Cr|Mcb|Sm|V|Rg|Re|Jn|Ga)|"
     r"St|Xh|Lv|Ds|Ðnl|Đnl|Dt|Gs|Tl|R|V|Sb|Er|Gđt|Est|Mcb|Tv|"
-    r"Cn|Gv|Qo|G\\b|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|Đn|Dn|"
+    r"Cn|Gv|Qo|G\b|Dc|Kn|Hc|Is|Gr|Ac|Br|Ed|Đn|Dn|"
     r"Hs|Ge|Am|Ab|Gn|Mk|Xp|Kg|Dcr|Zc|Ml|Mt|Mc|Lc|Cv|"
     r"Rm|Gl|Ep|Pl|Cl|Tx|Tm|Tt|Plm|Gc|Pr|Kh|"
-    r"1\\s*Pt|2\\s*Pt|1\\s*Jn|2\\s*Jn|3\\s*Jn|Jud|"
+    r"1\s*Pt|2\s*Pt|1\s*Jn|2\s*Jn|3\s*Jn|Jud|"
     r"Tb|Tob|Jude)"
 )
 SCRIPTURE_RE = re.compile(
-    r"^\\s*(?:(?:\\(Năm\\s+[^)]+\\)\\s*:?[ ]*)|"
-    r"(?:\\(Bài\\s+[IVX]+\\)\\s*:?[ ]*)|"
-    r"(?:Lễ\\s+(?:Nhất|Nhì|Ba)\\s*:\\s*))?"
-    r"[\\(\\[]?\\s*" + SCRIPTURE_BOOKS + r"\\s*\\d",
+    r"^\s*(?:(?:\(Năm\s+[^)]+\)\s*:?[ ]*)|"
+    r"(?:\(Bài\s+[IVX]+\)\s*:?[ ]*)|"
+    r"(?:Lễ\s+(?:Nhất|Nhì|Ba)\s*:\s*))?"
+    r"[\(\[]?\s*" + SCRIPTURE_BOOKS + r"\s*\d",
     re.I,
 )
-SUGGESTED_RE = re.compile(r"^\\s*Lễ\\s+(?:Nhất|Nhì|Ba)\\s*:", re.I)
+SUGGESTED_RE = re.compile(r"^\s*Lễ\s+(?:Nhất|Nhì|Ba)\s*:", re.I)
 
 COLOR_NAMES = {"Trắng", "Đỏ", "Xanh", "Tím", "Hồng", "Đen"}
 
