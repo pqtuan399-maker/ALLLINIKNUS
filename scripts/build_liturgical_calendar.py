@@ -62,7 +62,7 @@ WEEKDAY_INDEX = {
     "chúa nhật": 6, "chủ nhật": 6,
 }
 HEADING_WEEKDAY_RE = re.compile(
-    r"^Ngày\\s+0?(\\d{1,2})(?:\\s+\\([^)]*\\))?\\s+"
+    r"^Ngày\s+0?(\d{1,2})(?:\s+\([^)]*\))?\s+"
     r"(Chúa Nhật|Chủ Nhật|Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy)",
     re.I,
 )
