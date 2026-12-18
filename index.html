@@ -427,6 +427,67 @@ font-style:italic;}
   
 /* Bộ đếm tổng lượt truy cập đã chuyển xuống dưới thẻ YouTube trong SUKIENINDEX.HTML. */
 
+
+/* Responsive guardrails: keep text within its own card at every viewport. */
+.event-section,.flow,.resource-grid,.meal-grid,.option,.copy{min-width:0}
+.resource-grid .option,.meal-grid .option{overflow-wrap:anywhere}
+@media(min-width:851px) and (max-width:1200px){
+  .panel{grid-template-columns:minmax(270px,.8fr) minmax(0,1.45fr);grid-template-rows:92px minmax(0,1fr) 27px}
+  .event-section{padding:12px}
+  .flow{padding:12px}
+  .hero{padding-inline:18px;grid-template-columns:62px minmax(0,1fr) minmax(150px,.45fr);column-gap:11px}
+  .logo{width:58px;height:66px}
+  h1{font-size:clamp(19px,2vw,27px)}
+  .verse{font-size:clamp(10px,1vw,13px)}
+  .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .resource-grid .option{min-height:92px;padding:9px 29px 9px 8px}
+  .resource-grid .title{font-size:clamp(11px,1vw,14px)}
+}
+@media(min-width:1201px) and (max-width:1600px){
+  .panel{grid-template-columns:minmax(360px,.86fr) minmax(0,1.55fr)}
+  .event-section{padding:16px}
+  .flow{padding:16px}
+  .resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+}
+@media(min-width:1601px){
+  .panel{grid-template-columns:minmax(520px,.9fr) minmax(0,1.65fr)}
+  .flow{padding:24px 28px}
+}
+@media(max-width:850px){
+  .hero,.event-section,.flow{min-width:0;width:100%}
+  .event-section{overflow:visible}
+  .event-section iframe{width:100%;max-width:100%;height:520px;min-height:300px}
+  .flow{padding:14px 12px 20px}
+  .meal-grid,.resource-grid{width:100%;min-width:0}
+  .meal-grid .option,.resource-grid .option{min-width:0}
+  .meal-grid .title,.resource-grid .title{overflow-wrap:anywhere;word-break:normal}
+  .resource-grid .description{overflow-wrap:anywhere;word-break:normal}
+}
+@media(max-width:480px){
+  .hero{grid-template-columns:48px minmax(0,1fr);padding:10px 12px;gap:3px 9px}
+  .logo{width:46px;height:54px}
+  h1{font-size:clamp(17px,5.2vw,22px);line-height:1.12;overflow-wrap:anywhere}
+  .subtitle{font-size:7px;letter-spacing:.08em;overflow-wrap:anywhere}
+  .verse{font-size:10px;line-height:1.35}
+  .event-section{padding:9px 9px 6px}
+  .flow{padding-inline:10px}
+  .resource-grid{gap:7px}
+  .resource-grid .option{padding:9px 25px 9px 9px;min-height:126px}
+  .resource-grid .title{font-size:clamp(11px,3.4vw,14px);line-height:1.16}
+  .resource-grid .description{font-size:8px;line-height:1.32}
+}
+@media(max-width:340px){
+  .hero{grid-template-columns:42px minmax(0,1fr);padding-inline:9px}
+  .logo{width:40px;height:48px}
+  h1{font-size:16px}
+  .flow{padding-inline:8px}
+  .resource-grid{grid-template-columns:1fr}
+  .resource-grid .option{min-height:78px;display:grid;grid-template-columns:44px minmax(0,1fr);padding:8px 28px 8px 9px}
+  .resource-grid .icon-wrap{grid-column:1;grid-row:1}
+  .resource-grid .copy{grid-column:2;grid-row:1}
+  .resource-grid .title{font-size:13px}
+}
+
 </style>
   <style id="nus-kitchen-card-style">
 .option.kitchen{--accent:#ee7b19;--accent-2:#ffae31;--soft:#fff5e9}
