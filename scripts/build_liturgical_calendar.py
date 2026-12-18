@@ -80,7 +80,7 @@ def is_color_name(line: str) -> bool:
     }
 
 
-def parse_month(year, month, label, slug, session):
+def parse_month(year, month, label, slug, session, existing_month=None):
     url = BASE + slug
     days_in_month = calendar.monthrange(year, month)[1]
     record = {
@@ -114,6 +114,17 @@ def parse_month(year, month, label, slug, session):
             if attempt < 3:
                 time.sleep(2 * (attempt + 1))
     if response is None:
+        # Preserve a previously verified source snapshot when TGP temporarily
+        # returns 520/5xx or rate-limits the importer. Never replace good
+        # calendar data with an empty month just because one refresh failed.
+        if existing_month and existing_month.get("available") and existing_month.get("days"):
+            cached = dict(existing_month)
+            cached["refreshIssue"] = (
+                "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc "
+                "trước đó từ nguồn TGP Hà Nội. " + str(last_error)
+            )
+            print(f"WARNING: {label}: retaining verified local snapshot after refresh failure.")
+            return cached
         record["sourceIssue"] = (
             "Không tải được trang nguồn sau 4 lần thử: " + str(last_error)
         )
@@ -316,6 +327,17 @@ def main():
         if len(sys.argv) > 1
         else "data/liturgical-calendar-2026-2027.json"
     )
+    existing_months = {}
+    if output.exists():
+        try:
+            previous = json.loads(output.read_text(encoding="utf-8"))
+            existing_months = {
+                (int(item.get("year", 0)), int(item.get("month", 0))): item
+                for item in previous.get("months", [])
+            }
+        except (OSError, ValueError, TypeError):
+            existing_months = {}
+
     session = requests.Session()
     session.headers.update({
         "User-Agent": (
@@ -328,7 +350,7 @@ def main():
     months = []
     for year, month, label, slug in MONTHS:
         print(f"Fetching {label}: {BASE + slug}")
-        months.append(parse_month(year, month, label, slug, session))
+        months.append(parse_month(year, month, label, slug, session, existing_months.get((year, month))))
         time.sleep(0.6)
 
     result = {
