@@ -1171,55 +1171,6 @@
       createLiturgicalTable(month);
     }
 
-    function renderLiturgicalMonth() {
-      const month = liturgicalMonths[liturgicalMonthIndex];
-      if (!month) return;
-      liturgicalMonthLabel.textContent = month.label;
-      liturgicalSourceLink.href = month.sourceUrl || 'https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/';
-      liturgicalSourceLink.setAttribute('aria-label', 'Mở lịch phụng vụ ' + month.label + ' trên website Tổng Giáo phận Hà Nội');
-      previousMonthButton.disabled = liturgicalMonthIndex === 0;
-      nextMonthButton.disabled = liturgicalMonthIndex === liturgicalMonths.length - 1;
-      liturgicalMonthSummary.replaceChildren();
-      if (month.intentionTitle || month.intentionText) {
-        const intention = element('div', 'liturgical-intention');
-        intention.append(
-          element('p', 'liturgical-intention-kicker', 'Ý cầu nguyện trong tháng'),
-          element('h3', 'liturgical-intention-title', month.intentionTitle || ''),
-          element('p', 'liturgical-intention-text', month.intentionText || '')
-        );
-        liturgicalMonthSummary.append(intention);
-      }
-      const summaryMeta = element('div', 'liturgical-summary-meta');
-      const seasonText = (month.seasonSummary || []).join(' · ') || 'Xem từng ngày trong bảng lịch';
-      const coverageLabel = !month.available
-        ? 'Chưa có dữ liệu chính thức'
-        : (month.complete === false
-          ? 'Nguồn hiện có ' + month.days.length + '/' + (month.daysInMonth || month.days.length) + ' ngày'
-          : month.days.length + ' ngày có dữ liệu');
-      summaryMeta.append(
-        element('span', 'liturgical-summary-chip', coverageLabel),
-        element('span', 'liturgical-summary-season', 'Mùa phụng vụ: ' + seasonText)
-      );
-      liturgicalMonthSummary.append(summaryMeta);
-      if (month.available && month.sourceIssue) {
-        liturgicalMonthSummary.append(element('div', 'liturgical-source-warning', month.sourceIssue));
-      }
-      if (month.monthThemes && month.monthThemes.length) {
-        const themes = element('div', 'liturgical-theme-tags');
-        month.monthThemes.forEach(item => themes.append(element('span', 'liturgical-theme-tag', item)));
-        liturgicalMonthSummary.append(themes);
-      }
-      createLiturgicalTable(month);
-      if (month.sourceNotes && month.sourceNotes.length) {
-        const notes = document.createElement('details');
-        notes.className = 'liturgical-month-notes';
-        notes.append(element('summary', '', 'Ghi chú chung của tháng'));
-        const noteBody = element('div', 'liturgical-day-details');
-        month.sourceNotes.forEach(line => noteBody.append(element('p', '', line)));
-        notes.append(noteBody);
-        liturgicalTableHost.append(notes);
-      }
-    }
     previousMonthButton.addEventListener('click', () => {
       if (liturgicalMonthIndex > 0) {
         liturgicalMonthIndex -= 1;
