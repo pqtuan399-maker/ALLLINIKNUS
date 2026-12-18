@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T14:07:26.275149+00:00",
+  "sourceReadAt": "2026-12-18T23:54:06.782837+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -18,9 +18,9 @@
       "daysInMonth": 30,
       "complete": false,
       "sourceUrl": "https://www.tonggiaophanhanoi.org/thang-muoi-mot-2026/",
-      "pageTitle": "Tháng Mười Một - 2026 | TGP Hà Nội",
+      "pageTitle": "",
       "available": false,
-      "sourceIssue": "Liên kết tháng 11/2026 trên TGP Hà Nội hiện mở lịch niên 2025–2026. Không dùng dữ liệu của niên lịch cũ.",
+      "sourceIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn.",
       "intentionTitle": "",
       "intentionText": "",
       "monthThemes": [],
@@ -67,7 +67,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 11, 1-10, Lc 10, 21-24"
-          ]
+          ],
+          "gregorianDate": "2026-12-01",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 2,
@@ -93,7 +95,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 25, 6-10a, Mt 15, 29-37"
-          ]
+          ],
+          "gregorianDate": "2026-12-02",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 3,
@@ -128,7 +132,9 @@
             "Bậc lễ: Kính",
             "Màu phụng vụ:",
             "Trắng"
-          ]
+          ],
+          "gregorianDate": "2026-12-03",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 4,
@@ -157,7 +163,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 29, 17-24, Mt 9, 27-31"
-          ]
+          ],
+          "gregorianDate": "2026-12-04",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 5,
@@ -186,7 +194,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 30, 19-21. 23-26, Mt 9, 35 – 10, 1. 6-8"
-          ]
+          ],
+          "gregorianDate": "2026-12-05",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 6,
@@ -257,7 +267,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2026-12-06",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 7,
@@ -286,7 +298,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Is 35, 1-10, Lc 5, 17-26"
-          ]
+          ],
+          "gregorianDate": "2026-12-07",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 8,
@@ -324,7 +338,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "St 3, 9-15. 20, Ep 1, 3-6. 11-12, Lc 1, 26-38"
-          ]
+          ],
+          "gregorianDate": "2026-12-08",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 9,
@@ -350,7 +366,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 40, 25-31, Mt 11, 28-30"
-          ]
+          ],
+          "gregorianDate": "2026-12-09",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 10,
@@ -376,7 +394,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 41, 13-20, Mt 11, 11-15"
-          ]
+          ],
+          "gregorianDate": "2026-12-10",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 11,
@@ -402,7 +422,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 48, 17-19, Mt 11, 16-19"
-          ]
+          ],
+          "gregorianDate": "2026-12-11",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 12,
@@ -431,7 +453,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Hc 48, 1-4. 9-11, Mt 17, 10-13"
-          ]
+          ],
+          "gregorianDate": "2026-12-12",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 13,
@@ -496,7 +520,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2026-12-13",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 14,
@@ -525,7 +551,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ds 24, 2-7. 15-17a, Mt 21, 23-27"
-          ]
+          ],
+          "gregorianDate": "2026-12-14",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 15,
@@ -560,7 +588,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Xp 3, 1-2. 9-13, Mt 21, 28-32"
-          ]
+          ],
+          "gregorianDate": "2026-12-15",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 16,
@@ -630,7 +660,9 @@
             "Giờ Kinh Sáng và Kinh Chiều: Sau lời nguyện về mùa (bỏ câu kết thúc), có thể thêm điệp ca (riêng hay chung) và lời nguyện về vị thánh; rồi mới kết thúc (Văn kiện trình bày và quy định GKPV, số 238-239).",
             "b. Thánh lễ:",
             "Cử hành Thánh lễ theo ngày phụng vụ và có thể lấy lời nguyện nhập lễ (collecta) của lễ nhớ, nếu lễ nhớ được ghi trong lịch ngày đó (IM 316a). Đọc Kinh Tiền Tụng Mùa Vọng II."
-          ]
+          ],
+          "gregorianDate": "2026-12-16",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 17,
@@ -656,7 +688,9 @@
             "Màu phụng vụ:",
             "Tím",
             "St 49, 2. 8-10, Mt 1, 1-17"
-          ]
+          ],
+          "gregorianDate": "2026-12-17",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 18,
@@ -685,7 +719,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Gr 23, 5-8, Mt 1, 18-24"
-          ]
+          ],
+          "gregorianDate": "2026-12-18",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 19,
@@ -714,7 +750,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Judic 13, 2-7, 24-25a, Lc 1, 5-25"
-          ]
+          ],
+          "gregorianDate": "2026-12-19",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 20,
@@ -791,7 +829,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2026-12-20",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 21,
@@ -823,7 +863,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Dc 2, 8-14 (Hoặc Xp 3, 14-18a), Lc 1, 39-45"
-          ]
+          ],
+          "gregorianDate": "2026-12-21",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 22,
@@ -849,7 +891,9 @@
             "Màu phụng vụ:",
             "Tím",
             "1 Sm 1, 24-28, Lc 1, 46-56"
-          ]
+          ],
+          "gregorianDate": "2026-12-22",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 23,
@@ -878,7 +922,9 @@
             "Màu phụng vụ:",
             "Tím",
             "(Ml 3,1-4.23-24), Lc 1, 57-66"
-          ]
+          ],
+          "gregorianDate": "2026-12-23",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 24,
@@ -928,7 +974,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Is 62, 1-5, Cv 13, 16-17. 22-25, Mt 1, 1-25 (bài dài)"
-          ]
+          ],
+          "gregorianDate": "2026-12-24",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 25,
@@ -978,7 +1026,9 @@
             "Bậc lễ: Trọng",
             "Màu phụng vụ:",
             "Trắng"
-          ]
+          ],
+          "gregorianDate": "2026-12-25",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 26,
@@ -1004,7 +1054,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 6, 8-10; 7,54-59, Mt 10,17-22"
-          ]
+          ],
+          "gregorianDate": "2026-12-26",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 27,
@@ -1066,7 +1118,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo, Ủy Ban Giáo Lý Đức Tin",
             "- HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2026-12-27",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 28,
@@ -1088,7 +1142,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "1 Ga 1, 5 – 2,2, Mt 2, 13-18"
-          ]
+          ],
+          "gregorianDate": "2026-12-28",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 29,
@@ -1114,7 +1170,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 2, 3-11, Lc 2, 22-35"
-          ]
+          ],
+          "gregorianDate": "2026-12-29",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 30,
@@ -1136,7 +1194,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 2, 12-17, Lc 2, 36-40"
-          ]
+          ],
+          "gregorianDate": "2026-12-30",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 31,
@@ -1162,7 +1222,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 2, 18-21, Ga 1, 1-18"
-          ]
+          ],
+          "gregorianDate": "2026-12-31",
+          "weekday": "Thứ Năm"
         }
       ],
       "sourceNotes": [
@@ -1236,7 +1298,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ds 6, 22-27, Gl 4, 4-7, Lc 2, 16-21"
-          ]
+          ],
+          "gregorianDate": "2027-01-01",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 2,
@@ -1271,7 +1335,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1Ga 2, 22-28, Ga 1, 19-28"
-          ]
+          ],
+          "gregorianDate": "2027-01-02",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 3,
@@ -1354,7 +1420,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-01-03",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 4,
@@ -1376,7 +1444,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 3, 22 – 4, 6, Mt 4, 12-17. 23-25"
-          ]
+          ],
+          "gregorianDate": "2027-01-04",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 5,
@@ -1398,7 +1468,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 4, 7-10, Mc 6, 34-44"
-          ]
+          ],
+          "gregorianDate": "2027-01-05",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 6,
@@ -1424,7 +1496,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 4, 11-18, Mc 6, 45-52"
-          ]
+          ],
+          "gregorianDate": "2027-01-06",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 7,
@@ -1456,7 +1530,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 4, 19 – 5, 4, Lc 4, 14-22a"
-          ]
+          ],
+          "gregorianDate": "2027-01-07",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 8,
@@ -1478,7 +1554,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 5, 5-6. 8-13 (Hl 5-13), Lc 5, 12-16"
-          ]
+          ],
+          "gregorianDate": "2027-01-08",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 9,
@@ -1500,7 +1578,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 5, 14-21, Ga 3, 22-30"
-          ]
+          ],
+          "gregorianDate": "2027-01-09",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 10,
@@ -1606,7 +1686,9 @@
             "“Trong các tuần lễ Mùa Thường Niên, không có cử hành một khía cạnh nào đặc biệt về mầu nhiệm Chúa Ki-tô, nhưng lại tôn kính chính mầu nhiệm Chúa Ki-tô trong toàn bộ; nhất là trong các ngày Chúa Nhật” (AC 43).",
             "Chúa Nhật: Bài Đọc Năm B",
             "Ngày trong tuần: Bài Đọc Năm I (Năm lẻ)"
-          ]
+          ],
+          "gregorianDate": "2027-01-10",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 11,
@@ -1632,7 +1714,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm l) Dt 1, 1-6, Mc 1, 14-20"
-          ]
+          ],
+          "gregorianDate": "2027-01-11",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 12,
@@ -1654,7 +1738,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 2, 5-12, Mc 1, 21-28"
-          ]
+          ],
+          "gregorianDate": "2027-01-12",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 13,
@@ -1698,7 +1784,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 2, 14-18, Mc 1, 29-39"
-          ]
+          ],
+          "gregorianDate": "2027-01-13",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 14,
@@ -1720,7 +1808,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 3, 7-14, Mc 1, 40-45"
-          ]
+          ],
+          "gregorianDate": "2027-01-14",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 15,
@@ -1742,7 +1832,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 4, 1-5. 11, Mc 2, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-01-15",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 16,
@@ -1768,7 +1860,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 4, 12-16, Mc 2, 13-17"
-          ]
+          ],
+          "gregorianDate": "2027-01-16",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 17,
@@ -1827,7 +1921,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-01-17",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 18,
@@ -1853,7 +1949,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 5, 1-10, Mc 2, 18-22"
-          ]
+          ],
+          "gregorianDate": "2027-01-18",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 19,
@@ -1875,7 +1973,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 6, 10-20, Mc 2, 23-28"
-          ]
+          ],
+          "gregorianDate": "2027-01-19",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 20,
@@ -1904,7 +2004,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 7, 1-3. 15-17, Mc 3, 1-6"
-          ]
+          ],
+          "gregorianDate": "2027-01-20",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 21,
@@ -1933,7 +2035,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 7, 25 – 8, 6, Mc 3, 7-12"
-          ]
+          ],
+          "gregorianDate": "2027-01-21",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 22,
@@ -1962,7 +2066,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 8, 6-13, Mc 3, 13-19"
-          ]
+          ],
+          "gregorianDate": "2027-01-22",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 23,
@@ -1988,7 +2094,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 9, 2-3, 11-14, Mc 3, 20-21"
-          ]
+          ],
+          "gregorianDate": "2027-01-23",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 24,
@@ -2079,7 +2187,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-01-24",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 25,
@@ -2108,7 +2218,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 22, 3-16, Mc 16, 15-18"
-          ]
+          ],
+          "gregorianDate": "2027-01-25",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 26,
@@ -2143,7 +2255,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "2 Tm 1, 1-8, Lc 10, 1-9"
-          ]
+          ],
+          "gregorianDate": "2027-01-26",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 27,
@@ -2165,7 +2279,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 10, 11-18, Mc 4,1-20"
-          ]
+          ],
+          "gregorianDate": "2027-01-27",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 28,
@@ -2197,7 +2313,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "(Năm I) Dt 10, 19-25, Mc 4, 21-25"
-          ]
+          ],
+          "gregorianDate": "2027-01-28",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 29,
@@ -2219,7 +2337,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 10, 32-39, Mc 4, 26-34"
-          ]
+          ],
+          "gregorianDate": "2027-01-29",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 30,
@@ -2251,7 +2371,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I) Dt 11, 1-2. 8-19, Mc 4, 35-41"
-          ]
+          ],
+          "gregorianDate": "2027-01-30",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 31,
@@ -2336,7 +2458,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-01-31",
+          "weekday": "Chúa Nhật"
         }
       ],
       "sourceNotes": [
@@ -2396,7 +2520,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Dt 11, 32-40, Mc 5, 1-20"
-          ]
+          ],
+          "gregorianDate": "2027-02-01",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 2,
@@ -2486,7 +2612,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ml 3, 1-4, Dt 2, 14-18, Lc 2, 22-32"
-          ]
+          ],
+          "gregorianDate": "2027-02-02",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 3,
@@ -2521,7 +2649,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I): Dt 12, 4-7. 11-15, Mc 6,1-6"
-          ]
+          ],
+          "gregorianDate": "2027-02-03",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 4,
@@ -2547,7 +2677,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Năm I): Dt 12, 18-19. 21-24, Mc 6, 7-13"
-          ]
+          ],
+          "gregorianDate": "2027-02-04",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 5,
@@ -2594,7 +2726,9 @@
             "KẾT THÚC NĂM ÂM LỊCH BÍNH NGỌ",
             "Lễ Tất niên:",
             "Is 63,7-9; 1Cr 1,3-9; Lc 1,39-55"
-          ]
+          ],
+          "gregorianDate": "2027-02-05",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 6,
@@ -2664,7 +2798,9 @@
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
             "Đỏ"
-          ]
+          ],
+          "gregorianDate": "2027-02-06",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 7,
@@ -2770,7 +2906,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-02-07",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 8,
@@ -2814,7 +2952,9 @@
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh"
-          ]
+          ],
+          "gregorianDate": "2027-02-08",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 9,
@@ -2935,7 +3075,9 @@
             "4",
             ". Chuẩn bị các dự tòng lãnh nhận Bí tích Khai Tâm Kitô Giáo",
             "Theo truyền thống xa xưa của Giáo Hội, mùa Chay là thời gian chuẩn bị các dự tòng gia nhập Kitô giáo qua những giai đoạn khác nhau. Linh mục sẽ cử hành các nghi thức khảo hạch dự tòng trong các Thánh lễ Chúa Nhật III, IV, V mùa Chay như chỉ định. Trừ những trường hợp khẩn cấp, Giáo Hội mong muốn các dự tòng sẽ được lãnh nhận các bí tích Khai Tâm (Rửa Tội, Thêm sức, Thánh thể) trong đêm Vọng Phục Sinh."
-          ]
+          ],
+          "gregorianDate": "2027-02-09",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 10,
@@ -2988,7 +3130,9 @@
             "Trong Thánh lễ, sau bài Tin Mừng và bài giảng, thì làm phép tro và xức tro. Vì vậy bỏ phần Sám Hối ở phần mở đầu Thánh lễ.",
             "Cũng có thể làm phép tro và xức tro, ngoài Thánh lễ. Trong trường hợp này, nếu tiện, thì cử hành Phụng Vụ Lời Chúa (Ca Nhập Lễ, Lời Nguyện, các Bài Đọc với các bài ca… như trong Thánh lễ); tiếp đến là bài giảng, rồi làm phép tro và xức tro. Nghi thức kết thúc bằng Lời Nguyện Tín Hữu.",
             "Tại Việt Nam, Tòa Thánh cho phép chủ tế được dùng những người không có chức thánh giúp xức tro."
-          ]
+          ],
+          "gregorianDate": "2027-02-10",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 11,
@@ -3014,7 +3158,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ðnl 30, 15-20, Lc 9, 22-25"
-          ]
+          ],
+          "gregorianDate": "2027-02-11",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 12,
@@ -3036,7 +3182,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 58, 1-9a, Mt 9, 14–15"
-          ]
+          ],
+          "gregorianDate": "2027-02-12",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 13,
@@ -3065,7 +3213,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 58, 9b-14, Lc 5, 27-32"
-          ]
+          ],
+          "gregorianDate": "2027-02-13",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 14,
@@ -3171,7 +3321,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-02-14",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 15,
@@ -3193,7 +3345,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Lv 19, 1-2. 11-18, Mt 25, 31-46"
-          ]
+          ],
+          "gregorianDate": "2027-02-15",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 16,
@@ -3215,7 +3369,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 55, 10-11, Mt 6, 7-15"
-          ]
+          ],
+          "gregorianDate": "2027-02-16",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 17,
@@ -3237,7 +3393,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Gn 3, 1-10, Lc 11, 29-32"
-          ]
+          ],
+          "gregorianDate": "2027-02-17",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 18,
@@ -3259,7 +3417,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Est 14, 1. 3-5. 12-14, Mt 7, 7-12"
-          ]
+          ],
+          "gregorianDate": "2027-02-18",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 19,
@@ -3281,7 +3441,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ed 18, 21-28, Mt 5, 20-26"
-          ]
+          ],
+          "gregorianDate": "2027-02-19",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 20,
@@ -3303,7 +3465,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ðnl 26, 16-19, Mt 5, 43-48"
-          ]
+          ],
+          "gregorianDate": "2027-02-20",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 21,
@@ -3388,7 +3552,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-02-21",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 22,
@@ -3428,7 +3594,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Pr 5, 1-4, Mt 16, 13-19"
-          ]
+          ],
+          "gregorianDate": "2027-02-22",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 23,
@@ -3457,7 +3625,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 1, 10. 16-20, Mt 23, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-02-23",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 24,
@@ -3479,7 +3649,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Gr 18, 18-20, Mt 20, 17-28"
-          ]
+          ],
+          "gregorianDate": "2027-02-24",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 25,
@@ -3501,7 +3673,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Gr 17, 5-10, Lc 16, 19-31"
-          ]
+          ],
+          "gregorianDate": "2027-02-25",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 26,
@@ -3523,7 +3697,9 @@
             "Màu phụng vụ:",
             "Tím",
             "St 37, 3-4. 12-13a. 17b-28, Mt 21, 33-43. 45-46"
-          ]
+          ],
+          "gregorianDate": "2027-02-26",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 27,
@@ -3545,7 +3721,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Mk 7, 14-15. 18-20, Lc 15, 1-3. 11-32"
-          ]
+          ],
+          "gregorianDate": "2027-02-27",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 28,
@@ -3641,7 +3819,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-02-28",
+          "weekday": "Chúa Nhật"
         }
       ],
       "sourceNotes": [
@@ -3693,7 +3873,9 @@
             "Màu phụng vụ:",
             "Tím",
             "2 V 5, 1-15a, Lc 4, 24-30"
-          ]
+          ],
+          "gregorianDate": "2027-03-01",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 2,
@@ -3715,7 +3897,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ðn 3, 25. 34-43, Mt 18, 21-35"
-          ]
+          ],
+          "gregorianDate": "2027-03-02",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 3,
@@ -3741,7 +3925,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ðnl 4, 1. 5-9, Mt 5, 17-19"
-          ]
+          ],
+          "gregorianDate": "2027-03-03",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 4,
@@ -3770,7 +3956,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Gr 7, 23-28, Lc 11, 14-23"
-          ]
+          ],
+          "gregorianDate": "2027-03-04",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 5,
@@ -3829,7 +4017,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Hs 14, 2-10, Mc 12, 28b-34"
-          ]
+          ],
+          "gregorianDate": "2027-03-05",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 6,
@@ -3858,7 +4048,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Hs 6, 1b-6, Lc 18, 9-14"
-          ]
+          ],
+          "gregorianDate": "2027-03-06",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 7,
@@ -3993,7 +4185,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-03-07",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 8,
@@ -4019,7 +4213,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 65, 17-21, Ga 4, 43-54"
-          ]
+          ],
+          "gregorianDate": "2027-03-08",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 9,
@@ -4045,7 +4241,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ed 47, 1-9. 12, Ga 5, 1-3a. 5-16"
-          ]
+          ],
+          "gregorianDate": "2027-03-09",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 10,
@@ -4067,7 +4265,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 49, 8-15, Ga 5, 17-30"
-          ]
+          ],
+          "gregorianDate": "2027-03-10",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 11,
@@ -4096,7 +4296,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Xh 32, 7-14, Ga 5, 31-47"
-          ]
+          ],
+          "gregorianDate": "2027-03-11",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 12,
@@ -4118,7 +4320,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Kn 2, 1a. 12-22, Ga 7, 1-2. 10. 25-30"
-          ]
+          ],
+          "gregorianDate": "2027-03-12",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 13,
@@ -4140,7 +4344,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Gr 11, 18-20, Ga 7, 40-53"
-          ]
+          ],
+          "gregorianDate": "2027-03-13",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 14,
@@ -4275,7 +4481,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-03-14",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 15,
@@ -4297,7 +4505,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ðn 13, 1-9. 15-17. 19-30. 33-62 (Bài dài), Ga 8, 1-11"
-          ]
+          ],
+          "gregorianDate": "2027-03-15",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 16,
@@ -4319,7 +4529,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ds 21, 4-9, Ga 8, 21-30"
-          ]
+          ],
+          "gregorianDate": "2027-03-16",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 17,
@@ -4345,7 +4557,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Ðn 3, 14-20. 91-92. 95, Ga 8, 31-42"
-          ]
+          ],
+          "gregorianDate": "2027-03-17",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 18,
@@ -4374,7 +4588,9 @@
             "Màu phụng vụ:",
             "Tím",
             "St 17, 3-9, Ga 8, 51-59"
-          ]
+          ],
+          "gregorianDate": "2027-03-18",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 19,
@@ -4451,7 +4667,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "2 Sm 7, 4-5a. 12-14a. 16, Rm 4, 13. 16-18. 22, Mt 1, 16. 18-21. 24a"
-          ]
+          ],
+          "gregorianDate": "2027-03-19",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 20,
@@ -4495,7 +4713,9 @@
             "Các nghi lễ Tuần Thánh (làm phép lá và rước lá, kiệu Mình Thánh Chúa sau Thánh lễ Tiệc Ly, nghi thức tưởng niệm cuộc thương khó của Chúa, và Đêm Canh Thức Vượt Qua), có thể cử hành trong mọi nhà thờ và nhà nguyện.",
             "Tuy nhiên, trong các nhà thờ không phải là nhà thờ chính xứ và trong các nhà nguyện, chỉ nên cử hành các nghi thức nói trên nếu thấy trước các nghi thức được cử hành cách xứng đáng, nghĩa là có một số người giúp lễ, có thể hát (ít là một vài phần) trong nghi thức và có đủ một số giáo dân tham dự. Nếu không các nghi thức này chỉ được cử hành ở nơi nhà thờ chính xứ và những nhà thờ quan trọng.",
             "Các mục tử cần lưu ý để giúp các tín hữu hiểu rõ ý nghĩa và cơ cấu các nghi thức của những ngày này và hướng dẫn họ tham dự tích cực vào những nghi thức ấy cho có hiệu quả."
-          ]
+          ],
+          "gregorianDate": "2027-03-20",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 21,
@@ -4602,7 +4822,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-03-21",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 22,
@@ -4631,7 +4853,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 42, 1-7, Ga 12, 1-11"
-          ]
+          ],
+          "gregorianDate": "2027-03-22",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 23,
@@ -4666,7 +4890,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 49, 1-6, Ga 13, 21-33. 36-38"
-          ]
+          ],
+          "gregorianDate": "2027-03-23",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 24,
@@ -4701,7 +4927,9 @@
             "Màu phụng vụ:",
             "Tím",
             "Is 50, 4-9a, Mt 26, 14-25"
-          ]
+          ],
+          "gregorianDate": "2027-03-24",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 25,
@@ -4900,7 +5128,9 @@
             "Khuyên giáo dân, nên tuỳ hoàn cảnh, đến Chầu Mình Thánh Chúa ban tối hay đêm vào giờ thuận tiện. Nhưng từ nửa đêm trở đi, không tổ chức Chầu Mình Thánh Chúa trọng thể nữa.",
             "10.",
             "Không tổ chức kiệu Mình Thánh Chúa và đặt Mình Thánh Chúa nơi bàn thờ phụ trong các nhà thờ không cử hành nghi lễ tưởng niệm cuộc thương khó của Chúa vào chiều thứ Sáu Tuần Thánh."
-          ]
+          ],
+          "gregorianDate": "2027-03-25",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 26,
@@ -5024,7 +5254,9 @@
             "9.",
             "Từ sau lễ nghi tôn kính Thánh Giá cho đến Đêm Canh Thức Vượt Qua, phải cúi mình mỗi khi đi ngang qua trước Thánh Giá.",
             "Nên quý trọng các việc đạo đức có giá trị mục vụ; như kiệu thương khó, đi Đàng Thánh Giá, suy gẫm các sự thương khó của Đức Mẹ."
-          ]
+          ],
+          "gregorianDate": "2027-03-26",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 27,
@@ -5260,7 +5492,9 @@
             "Ed 36,16-17a.18-28; Đc: Tv 41 (hoặc Tv 50).",
             "Rm 6,3-11; Đc: Tv 117",
             "Mc 16,1-7"
-          ]
+          ],
+          "gregorianDate": "2027-03-27",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 28,
@@ -5386,7 +5620,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-03-28",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 29,
@@ -5415,7 +5651,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 2, 14. 22-32, Mt 28, 8-15"
-          ]
+          ],
+          "gregorianDate": "2027-03-29",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 30,
@@ -5437,7 +5675,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 2, 36-41, Ga 20, 11-18"
-          ]
+          ],
+          "gregorianDate": "2027-03-30",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 31,
@@ -5459,7 +5699,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 3, 1-10, Lc 24, 13-35"
-          ]
+          ],
+          "gregorianDate": "2027-03-31",
+          "weekday": "Thứ Tư"
         }
       ],
       "sourceNotes": [
@@ -5519,7 +5761,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 3, 11-26, Lc 24, 35-48"
-          ]
+          ],
+          "gregorianDate": "2027-04-01",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 2,
@@ -5557,7 +5801,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 4, 1-12, Ga 21, 1-14"
-          ]
+          ],
+          "gregorianDate": "2027-04-02",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 3,
@@ -5586,7 +5832,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 4, 13-21, Mc 16, 9-15"
-          ]
+          ],
+          "gregorianDate": "2027-04-03",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 4,
@@ -5665,7 +5913,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-04-04",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 5,
@@ -5718,7 +5968,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Is 7, 10-14, Dt 10, 4-10, Lc 1, 26-38"
-          ]
+          ],
+          "gregorianDate": "2027-04-05",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 6,
@@ -5747,7 +5999,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 4, 32-37, Ga 3, 7-15"
-          ]
+          ],
+          "gregorianDate": "2027-04-06",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 7,
@@ -5785,7 +6039,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 5, 17-26, Ga 3, 16-21"
-          ]
+          ],
+          "gregorianDate": "2027-04-07",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 8,
@@ -5807,7 +6063,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 5, 27-33, Ga 3, 31-36"
-          ]
+          ],
+          "gregorianDate": "2027-04-08",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 9,
@@ -5829,7 +6087,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 5, 34-42, Ga 6, 1-15"
-          ]
+          ],
+          "gregorianDate": "2027-04-09",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 10,
@@ -5851,7 +6111,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 6, 1-7, Ga 6, 16-21"
-          ]
+          ],
+          "gregorianDate": "2027-04-10",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 11,
@@ -5963,7 +6225,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-04-11",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 12,
@@ -5985,7 +6249,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 6, 8-15, Ga 6, 22-29"
-          ]
+          ],
+          "gregorianDate": "2027-04-12",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 13,
@@ -6011,7 +6277,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 7, 51-59, Ga 6, 30-35"
-          ]
+          ],
+          "gregorianDate": "2027-04-13",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 14,
@@ -6033,7 +6301,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 8, 1-8, Ga 6, 35-40"
-          ]
+          ],
+          "gregorianDate": "2027-04-14",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 15,
@@ -6055,7 +6325,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 8, 26-40, Ga 6, 44-51"
-          ]
+          ],
+          "gregorianDate": "2027-04-15",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 16,
@@ -6077,7 +6349,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 9, 1-20, Ga 6, 52-59"
-          ]
+          ],
+          "gregorianDate": "2027-04-16",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 17,
@@ -6099,7 +6373,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 9, 31-42, Ga 6, 61-70"
-          ]
+          ],
+          "gregorianDate": "2027-04-17",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 18,
@@ -6223,7 +6499,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-04-18",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 19,
@@ -6245,7 +6523,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 11, 1-18, Ga 10, 1-10"
-          ]
+          ],
+          "gregorianDate": "2027-04-19",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 20,
@@ -6267,7 +6547,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 11, 19-26, Ga 10, 22-30"
-          ]
+          ],
+          "gregorianDate": "2027-04-20",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 21,
@@ -6296,7 +6578,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 12, 24 – 13, 5a, Ga 12, 44-50"
-          ]
+          ],
+          "gregorianDate": "2027-04-21",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 22,
@@ -6318,7 +6602,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 13, 13-25, Ga 13, 16-20"
-          ]
+          ],
+          "gregorianDate": "2027-04-22",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 23,
@@ -6347,7 +6633,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 13, 26-33, Ga 14, 1-6"
-          ]
+          ],
+          "gregorianDate": "2027-04-23",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 24,
@@ -6376,7 +6664,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 13, 44-52, Ga 14, 7-14"
-          ]
+          ],
+          "gregorianDate": "2027-04-24",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 25,
@@ -6457,7 +6747,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-04-25",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 26,
@@ -6479,7 +6771,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 14, 5-17, Ga 14, 21-26"
-          ]
+          ],
+          "gregorianDate": "2027-04-26",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 27,
@@ -6508,7 +6802,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 14, 18-27, Ga 14, 27-31a"
-          ]
+          ],
+          "gregorianDate": "2027-04-27",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 28,
@@ -6561,7 +6857,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 15, 1-6, Ga 15, 1-8"
-          ]
+          ],
+          "gregorianDate": "2027-04-28",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 29,
@@ -6598,7 +6896,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 15, 7-21, Ga 15, 9-11"
-          ]
+          ],
+          "gregorianDate": "2027-04-29",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 30,
@@ -6630,7 +6930,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 15, 22-31, Ga 15, 12-17"
-          ]
+          ],
+          "gregorianDate": "2027-04-30",
+          "weekday": "Thứ Sáu"
         }
       ],
       "sourceNotes": [
@@ -6740,7 +7042,9 @@
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
             "Trắng"
-          ]
+          ],
+          "gregorianDate": "2027-05-01",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 2,
@@ -6840,7 +7144,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-05-02",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 3,
@@ -6866,7 +7172,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "1 Cr 15, 1-8, Ga 14, 6-14"
-          ]
+          ],
+          "gregorianDate": "2027-05-03",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 4,
@@ -6888,7 +7196,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 16, 22-34, Ga 16, 5b-11"
-          ]
+          ],
+          "gregorianDate": "2027-05-04",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 5,
@@ -6920,7 +7230,9 @@
             "Chiều:",
             "Lễ Vọng CHÚA LÊN TRỜI,",
             "lễ trọng."
-          ]
+          ],
+          "gregorianDate": "2027-05-05",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 6,
@@ -6988,7 +7300,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 1, 1-11, Ep 1, 17-23, Mc 16, 15-20"
-          ]
+          ],
+          "gregorianDate": "2027-05-06",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 7,
@@ -7010,7 +7324,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 18, 9-18, Ga 16, 20-23a"
-          ]
+          ],
+          "gregorianDate": "2027-05-07",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 8,
@@ -7051,7 +7367,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 18, 23-28, Ga 16, 23b-28"
-          ]
+          ],
+          "gregorianDate": "2027-05-08",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 9,
@@ -7151,7 +7469,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-05-09",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 10,
@@ -7180,7 +7500,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 19, 1-8, Ga 16, 29-33"
-          ]
+          ],
+          "gregorianDate": "2027-05-10",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 11,
@@ -7209,7 +7531,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 20, 17-27, Ga 17, 1-11a"
-          ]
+          ],
+          "gregorianDate": "2027-05-11",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 12,
@@ -7238,7 +7562,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 20, 28-38, Ga 17, 11b-19"
-          ]
+          ],
+          "gregorianDate": "2027-05-12",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 13,
@@ -7264,7 +7590,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cv 22, 30; 23, 6-11, Ga 17, 20-26"
-          ]
+          ],
+          "gregorianDate": "2027-05-13",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 14,
@@ -7293,7 +7621,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 1, 15-17. 20-26, Ga 15, 9-17"
-          ]
+          ],
+          "gregorianDate": "2027-05-14",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 15,
@@ -7376,7 +7706,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Xh 19,3-8a. 16-20b, Rom. 8,22-27, Ga 7,37-39"
-          ]
+          ],
+          "gregorianDate": "2027-05-15",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 16,
@@ -7485,7 +7817,9 @@
             "“Các tuần lễ trong mùa Thường niên, tuy không có cử hành một khía cạnh nào đặc biệt về mầu nhiệm Chúa Ki-tô, nhưng lại tôn kính chính mầu nhiệm Chúa Ki-tô trong toàn bộ; nhất là trong các ngày Chúa nhật” (AC 43).",
             "Chúa nhật: Bài Đọc Năm B",
             "Ngày trong tuần: Bài Đọc Năm I (Năm lẻ)"
-          ]
+          ],
+          "gregorianDate": "2027-05-16",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 17,
@@ -7520,7 +7854,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "St 3,9-15.20, Cv 1,12-14, Ga 19, 25-27"
-          ]
+          ],
+          "gregorianDate": "2027-05-17",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 18,
@@ -7555,7 +7891,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 2, 1-13 (Hl 1-11), Mc 9, 29-36 (Hl 30-37)"
-          ]
+          ],
+          "gregorianDate": "2027-05-18",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 19,
@@ -7577,7 +7915,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 4, 12-22 (Gr 11-19), Mc 9, 37-39 (Gr 38-40)"
-          ]
+          ],
+          "gregorianDate": "2027-05-19",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 20,
@@ -7603,7 +7943,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 5, 1-10 (Gr 1-8), Mc 9, 40-49 (Gr 41-50)"
-          ]
+          ],
+          "gregorianDate": "2027-05-20",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 21,
@@ -7632,7 +7974,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 6, 5-17, Mc 10, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-05-21",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 22,
@@ -7670,7 +8014,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 17, 1-13 (HI 1-15), Mc 10, 13-16"
-          ]
+          ],
+          "gregorianDate": "2027-05-22",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 23,
@@ -7746,7 +8092,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-05-23",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 24,
@@ -7768,7 +8116,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 17, 20-28 (Gr 24-29), Mc 10, 17-27"
-          ]
+          ],
+          "gregorianDate": "2027-05-24",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 25,
@@ -7809,7 +8159,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Hc 35, 1-15 (Gr 1-12), Mc 10, 28-31"
-          ]
+          ],
+          "gregorianDate": "2027-05-25",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 26,
@@ -7850,7 +8202,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Hc 36, 1-2a. 5-6. 13-19, Mc 10, 32-45"
-          ]
+          ],
+          "gregorianDate": "2027-05-26",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 27,
@@ -7879,7 +8233,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 42, 15-26, Mc 10, 46-52"
-          ]
+          ],
+          "gregorianDate": "2027-05-27",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 28,
@@ -7887,7 +8243,7 @@
           "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-viii-thuong-nien/",
           "cycle": "(23/4) Thứ Sáu tuần VIII Thường niên",
           "rank": "Thường",
-          "color": "",
+          "color": "Xanh",
           "observances": [
             "Thánh Phao-lô Trần Văn Hạnh, Giáo dân",
             "(1859), Tử đạo."
@@ -7905,8 +8261,12 @@
             "Thánh Phao-lô Trần Văn Hạnh, Giáo dân",
             "(1859), Tử đạo.",
             "Bậc lễ: Thường",
-            "Hc 44, 1. 9-13, Mc 11, 11-26"
-          ]
+            "Hc 44, 1. 9-13, Mc 11, 11-26",
+            "Màu phụng vụ (đối chiếu trang ngày TGP): Xanh"
+          ],
+          "colorSourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-viii-thuong-nien/",
+          "gregorianDate": "2027-05-28",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 29,
@@ -7935,7 +8295,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Hc 51, 17-27, Mc 11, 27-33"
-          ]
+          ],
+          "gregorianDate": "2027-05-29",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 30,
@@ -8054,7 +8416,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy",
             "Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-05-30",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 31,
@@ -8089,7 +8453,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Xp 3, 14-18a, Lc 1, 39-56"
-          ]
+          ],
+          "gregorianDate": "2027-05-31",
+          "weekday": "Thứ Hai"
         }
       ],
       "sourceNotes": [
@@ -8104,7 +8470,7 @@
       "coverage": {
         "days": 31,
         "rank": 31,
-        "color": 30,
+        "color": 31,
         "readings": 31
       }
     },
@@ -8158,7 +8524,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Tob 2, 10-23, Mc 12, 13-17"
-          ]
+          ],
+          "gregorianDate": "2027-06-01",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 2,
@@ -8196,7 +8564,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Tb 3, 1-11. 24-25 (Gr1-11. 16), Mc 12, 18-27"
-          ]
+          ],
+          "gregorianDate": "2027-06-02",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 3,
@@ -8234,7 +8604,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Tb 6, 10-11a; 7, 1. 9-17; 8, 4-10, Mc 12, 28b-34"
-          ]
+          ],
+          "gregorianDate": "2027-06-03",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 4,
@@ -8314,7 +8686,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Hs 11, 1b, 3-4, 8c-9, Ep 3, 8-12. 14-19, Ga 19, 31-37"
-          ]
+          ],
+          "gregorianDate": "2027-06-04",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 5,
@@ -8369,7 +8743,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Is 61, 9-11, Lc 2, 41-51"
-          ]
+          ],
+          "gregorianDate": "2027-06-05",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 6,
@@ -8466,7 +8842,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-06-06",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 7,
@@ -8501,7 +8879,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "2 Cr 1, 1-7, Mt 5, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-06-07",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 8,
@@ -8523,7 +8903,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 1, 18-22, Mt 5, 13-16"
-          ]
+          ],
+          "gregorianDate": "2027-06-08",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 9,
@@ -8552,7 +8934,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 3, 4-11, Mt 5, 17-19"
-          ]
+          ],
+          "gregorianDate": "2027-06-09",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 10,
@@ -8574,7 +8958,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 3, 15 – 4, 1. 3-6, Mt 5, 20-26"
-          ]
+          ],
+          "gregorianDate": "2027-06-10",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 11,
@@ -8606,7 +8992,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 11, 21b-26; 13, 1-3, Mt 10, 7-13"
-          ]
+          ],
+          "gregorianDate": "2027-06-11",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 12,
@@ -8632,7 +9020,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2Cor 5, 14-21, Mt 5, 33-37"
-          ]
+          ],
+          "gregorianDate": "2027-06-12",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 13,
@@ -8753,7 +9143,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy",
             "Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-06-13",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 14,
@@ -8775,7 +9167,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 6, 1-10, Mt 5, 38-42"
-          ]
+          ],
+          "gregorianDate": "2027-06-14",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 15,
@@ -8797,7 +9191,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 8, 1-9, Mt 5, 43-48"
-          ]
+          ],
+          "gregorianDate": "2027-06-15",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 16,
@@ -8844,7 +9240,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 9, 6-11, Mt 6, 1-6. 16-18"
-          ]
+          ],
+          "gregorianDate": "2027-06-16",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 17,
@@ -8873,7 +9271,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 11, 1-11, Mt 6, 7-15"
-          ]
+          ],
+          "gregorianDate": "2027-06-17",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 18,
@@ -8895,7 +9295,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 11, 18. 21b-30, Mt 6, 19-23"
-          ]
+          ],
+          "gregorianDate": "2027-06-18",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 19,
@@ -8924,7 +9326,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Cr 12, 1-10, Mt 6, 24-34"
-          ]
+          ],
+          "gregorianDate": "2027-06-19",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 20,
@@ -9009,7 +9413,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-06-20",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 21,
@@ -9038,7 +9444,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "St 12, 1-9, Mt 7, 1-5"
-          ]
+          ],
+          "gregorianDate": "2027-06-21",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 22,
@@ -9073,7 +9481,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 13, 2. 5-18, Mt 7, 6. 12-14"
-          ]
+          ],
+          "gregorianDate": "2027-06-22",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 23,
@@ -9108,7 +9518,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Gr 1, 4-10, 1 Pr 1, 8-12, Lc 1, 5-17"
-          ]
+          ],
+          "gregorianDate": "2027-06-23",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 24,
@@ -9140,7 +9552,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Is 49, 1-6, Cv 13, 22-26, Lc 1, 57-66. 80"
-          ]
+          ],
+          "gregorianDate": "2027-06-24",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 25,
@@ -9162,7 +9576,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 17,1.9-10.15-22, Mt 8, 1-4"
-          ]
+          ],
+          "gregorianDate": "2027-06-25",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 26,
@@ -9200,7 +9616,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 18, 1-15, Mt 8, 5-17"
-          ]
+          ],
+          "gregorianDate": "2027-06-26",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 27,
@@ -9288,7 +9706,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)"
-          ]
+          ],
+          "gregorianDate": "2027-06-27",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 28,
@@ -9341,7 +9761,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 3, 1-10, Gl 1, 11-20, Ga 21, 15-19"
-          ]
+          ],
+          "gregorianDate": "2027-06-28",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 29,
@@ -9379,7 +9801,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Cv 12, 1-11, 2 Tm 4, 6-8. 17-18, Mt 16, 13-19"
-          ]
+          ],
+          "gregorianDate": "2027-06-29",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 30,
@@ -9408,7 +9832,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 21, 5.8-20, Mt 8,28-34"
-          ]
+          ],
+          "gregorianDate": "2027-06-30",
+          "weekday": "Thứ Tư"
         }
       ],
       "sourceNotes": [
@@ -9465,7 +9891,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 22, 1-19, Mt 9, 1-8"
-          ]
+          ],
+          "gregorianDate": "2027-07-01",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 2,
@@ -9494,7 +9922,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 23, 1-4. 19; 24, 1-8. 62-67, Mt 9, 9-13"
-          ]
+          ],
+          "gregorianDate": "2027-07-02",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 3,
@@ -9532,7 +9962,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Ep 2, 19-22, Ga 20, 24-29"
-          ]
+          ],
+          "gregorianDate": "2027-07-03",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 4,
@@ -9597,7 +10029,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-07-04",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 5,
@@ -9626,7 +10060,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 28, 10-22a, Mt 9, 18-26"
-          ]
+          ],
+          "gregorianDate": "2027-07-05",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 6,
@@ -9657,7 +10093,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 32, 22-32 (Gr 23-33), Mt 9, 32-38"
-          ]
+          ],
+          "gregorianDate": "2027-07-06",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 7,
@@ -9683,7 +10121,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 41, 55-57; 42, 5-7a. 17-24a, Mt 10, 1-7"
-          ]
+          ],
+          "gregorianDate": "2027-07-07",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 8,
@@ -9705,7 +10145,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 44, 18-21. 23b-29; 45, 1-5, Mt 10, 7-15"
-          ]
+          ],
+          "gregorianDate": "2027-07-08",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 9,
@@ -9734,7 +10176,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "St 46, 1-7. 28-30, Mt 10, 16-23"
-          ]
+          ],
+          "gregorianDate": "2027-07-09",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 10,
@@ -9769,7 +10213,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "St 49, 29-33; 50, 15-24, Mt 10, 24-33"
-          ]
+          ],
+          "gregorianDate": "2027-07-10",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 11,
@@ -9837,7 +10283,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-07-11",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 12,
@@ -9875,7 +10323,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 1, 8-14. 22, Mt 10, 34 – 11, 1"
-          ]
+          ],
+          "gregorianDate": "2027-07-12",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 13,
@@ -9901,7 +10351,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 2, 1-15a, Mt 11, 20-24"
-          ]
+          ],
+          "gregorianDate": "2027-07-13",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 14,
@@ -9930,7 +10382,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 3, 1-6. 9-12, Mt 11, 25-27"
-          ]
+          ],
+          "gregorianDate": "2027-07-14",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 15,
@@ -9962,7 +10416,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Xh 3, 13-20, Mt 11, 28-30"
-          ]
+          ],
+          "gregorianDate": "2027-07-15",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 16,
@@ -9988,7 +10444,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 11, 10 – 12, 14, Mt 12, 1-8"
-          ]
+          ],
+          "gregorianDate": "2027-07-16",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 17,
@@ -10014,7 +10472,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 12, 37 – 42, Mt 12, 14 – 21"
-          ]
+          ],
+          "gregorianDate": "2027-07-17",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 18,
@@ -10100,7 +10560,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-07-18",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 19,
@@ -10122,7 +10584,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 14, 5-18, Mt 12, 38-42"
-          ]
+          ],
+          "gregorianDate": "2027-07-19",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 20,
@@ -10151,7 +10615,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 14, 21 – 15, 1, Mt 12, 46-50"
-          ]
+          ],
+          "gregorianDate": "2027-07-20",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 21,
@@ -10183,7 +10649,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 16, 1-5. 9-15, Mt 13, 1-9"
-          ]
+          ],
+          "gregorianDate": "2027-07-21",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 22,
@@ -10215,7 +10683,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Dc 3, 1-4a, Hoặc: 2 Cr 5, 14-17, Ga 20, 1. 11-18"
-          ]
+          ],
+          "gregorianDate": "2027-07-22",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 23,
@@ -10241,7 +10711,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 20, 1-17, Mt 13, 18-23"
-          ]
+          ],
+          "gregorianDate": "2027-07-23",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 24,
@@ -10270,7 +10742,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 24, 3-8, Mt 13, 24-30"
-          ]
+          ],
+          "gregorianDate": "2027-07-24",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 25,
@@ -10332,7 +10806,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-07-25",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 26,
@@ -10364,7 +10840,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Hc 44, 1. 10-15, Mt 13, 16-17"
-          ]
+          ],
+          "gregorianDate": "2027-07-26",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 27,
@@ -10386,7 +10864,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 33, 7-11; 34, 5b-9. 28, Mt 13, 36-43"
-          ]
+          ],
+          "gregorianDate": "2027-07-27",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 28,
@@ -10412,7 +10892,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Xh 34, 29-35, Mt 13, 44-46"
-          ]
+          ],
+          "gregorianDate": "2027-07-28",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 29,
@@ -10444,7 +10926,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Ga 4, 7-16, Ga 11, 19-27"
-          ]
+          ],
+          "gregorianDate": "2027-07-29",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 30,
@@ -10473,7 +10957,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Lv 23, 1. 4-11. 15-16. 27. 34b-37, Mt 13, 54-58"
-          ]
+          ],
+          "gregorianDate": "2027-07-30",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 31,
@@ -10505,7 +10991,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Lv 25, 1. 8-17, Mt 14, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-07-31",
+          "weekday": "Thứ Bảy"
         }
       ],
       "sourceNotes": [
@@ -10610,7 +11098,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-08-01",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 2,
@@ -10639,7 +11129,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ds 11, 4b-15, Mt 14, 13-21"
-          ]
+          ],
+          "gregorianDate": "2027-08-02",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 3,
@@ -10661,7 +11153,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ds 12, 1-13, Mt 14, 22-36"
-          ]
+          ],
+          "gregorianDate": "2027-08-03",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 4,
@@ -10696,7 +11190,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ds 13, 1-3a. 26-14, 1. 26-29. 34-35, Mt 15, 21-28"
-          ]
+          ],
+          "gregorianDate": "2027-08-04",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 5,
@@ -10725,7 +11221,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ds 20, 1-13, Mt 16, 13-23"
-          ]
+          ],
+          "gregorianDate": "2027-08-05",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 6,
@@ -10760,7 +11258,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ðn 7, 9-10. 13-14, 2 Pr 1, 16-19, Mc 9, 1-9"
-          ]
+          ],
+          "gregorianDate": "2027-08-06",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 7,
@@ -10792,7 +11292,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ðnl 6, 4-13, Mt 17, 14-19"
-          ]
+          ],
+          "gregorianDate": "2027-08-07",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 8,
@@ -10860,7 +11362,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-08-08",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 9,
@@ -10889,7 +11393,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ðnl 10, 12-22, Mt 17, 21-26"
-          ]
+          ],
+          "gregorianDate": "2027-08-09",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 10,
@@ -10921,7 +11427,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "2 Cr 9, 6-10, Ga 12, 24-26"
-          ]
+          ],
+          "gregorianDate": "2027-08-10",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 11,
@@ -10950,7 +11458,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ðnl 34, 1-12, Mt 18, 15-20"
-          ]
+          ],
+          "gregorianDate": "2027-08-11",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 12,
@@ -10982,7 +11492,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Gs 3, 7-10a. 11. 13-17, Mt 18, 21 – 19, 1"
-          ]
+          ],
+          "gregorianDate": "2027-08-12",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 13,
@@ -11008,7 +11520,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Gs 24, 1-13, Mt 19, 3-12"
-          ]
+          ],
+          "gregorianDate": "2027-08-13",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 14,
@@ -11049,7 +11563,9 @@
             "RẤT THÁNH TRINH NỮ MA-RI-A HỒN XÁC LÊN TRỜI",
             ", lễ trọng.",
             "1 Sb 15, 3-4. 15-16; 16, 1-2, 1 Cr 15, 54-57, Lc 11, 27-28"
-          ]
+          ],
+          "gregorianDate": "2027-08-14",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 15,
@@ -11120,7 +11636,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-08-15",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 16,
@@ -11149,7 +11667,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Tl 2, 11-19, Mt 19, 16-22"
-          ]
+          ],
+          "gregorianDate": "2027-08-16",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 17,
@@ -11171,7 +11691,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Tl 6, 11-24a, Mt 19, 23-30"
-          ]
+          ],
+          "gregorianDate": "2027-08-17",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 18,
@@ -11193,7 +11715,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Tl 9, 6-15, Mt 20, 1-16a"
-          ]
+          ],
+          "gregorianDate": "2027-08-18",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 19,
@@ -11219,7 +11743,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Tl 11, 29-39a, Mt 22, 1-14"
-          ]
+          ],
+          "gregorianDate": "2027-08-19",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 20,
@@ -11251,7 +11777,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "R 1, 1. 3-6. 14b-16. 22, Mt 22, 34-40"
-          ]
+          ],
+          "gregorianDate": "2027-08-20",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 21,
@@ -11283,7 +11811,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "R 2, 1-3. 8-11; 4, 13-17, Mt 23, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-08-21",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 22,
@@ -11351,7 +11881,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-08-22",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 23,
@@ -11377,7 +11909,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tx 1, 1-5. 8b-10, Mt 23, 13-22"
-          ]
+          ],
+          "gregorianDate": "2027-08-23",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 24,
@@ -11409,7 +11943,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Kh 21, 9b-14, Ga 1, 45-51"
-          ]
+          ],
+          "gregorianDate": "2027-08-24",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 25,
@@ -11438,7 +11974,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tx 2, 9-13, Mt 23, 27-32"
-          ]
+          ],
+          "gregorianDate": "2027-08-25",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 26,
@@ -11460,7 +11998,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tx 3, 7-13, Mt 24, 42-51"
-          ]
+          ],
+          "gregorianDate": "2027-08-26",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 27,
@@ -11489,7 +12029,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Tx 4, 1-8, Mt 25, 1-13"
-          ]
+          ],
+          "gregorianDate": "2027-08-27",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 28,
@@ -11518,7 +12060,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Tx 4, 9-11, Mt 25, 14-30"
-          ]
+          ],
+          "gregorianDate": "2027-08-28",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 29,
@@ -11586,7 +12130,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-08-29",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 30,
@@ -11608,7 +12154,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tx 4, 13-17, Lc 4, 16-30"
-          ]
+          ],
+          "gregorianDate": "2027-08-30",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 31,
@@ -11630,7 +12178,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tx 5, 1-6. 9-11, Lc 4, 31-37"
-          ]
+          ],
+          "gregorianDate": "2027-08-31",
+          "weekday": "Thứ Ba"
         }
       ],
       "sourceNotes": [
@@ -11686,7 +12236,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Cl 1, 1-8, Lc 4, 38-44"
-          ]
+          ],
+          "gregorianDate": "2027-09-01",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 2,
@@ -11715,7 +12267,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Cl 1, 9-14, Lc 5, 1-11"
-          ]
+          ],
+          "gregorianDate": "2027-09-02",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 3,
@@ -11747,7 +12301,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Cl 1, 15-20, Lc 5, 33-39"
-          ]
+          ],
+          "gregorianDate": "2027-09-03",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 4,
@@ -11776,7 +12332,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Cl 1, 21-23, Lc 6, 1-5"
-          ]
+          ],
+          "gregorianDate": "2027-09-04",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 5,
@@ -11846,7 +12404,9 @@
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ",",
             "Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-09-05",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 6,
@@ -11868,7 +12428,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Cl 1, 24 – 2, 3, Lc 6, 6-11"
-          ]
+          ],
+          "gregorianDate": "2027-09-06",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 7,
@@ -11894,7 +12456,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Cl 2, 6-15, Lc 6, 12-19"
-          ]
+          ],
+          "gregorianDate": "2027-09-07",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 8,
@@ -11926,7 +12490,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Mk 5, 2-5a, Mt 1, 1-16. 18-23"
-          ]
+          ],
+          "gregorianDate": "2027-09-08",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 9,
@@ -11955,7 +12521,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Cl 3, 12-17, Lc 6, 27-38"
-          ]
+          ],
+          "gregorianDate": "2027-09-09",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 10,
@@ -11977,7 +12545,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tm 1, 1-2. 12-14, Lc 6, 39-42"
-          ]
+          ],
+          "gregorianDate": "2027-09-10",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 11,
@@ -12003,7 +12573,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tm 1, 15-17, Lc 6, 43-49"
-          ]
+          ],
+          "gregorianDate": "2027-09-11",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 12,
@@ -12068,7 +12640,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-09-12",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 13,
@@ -12100,7 +12674,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "1 Tm 2, 1-8, Lc 7, 1-10"
-          ]
+          ],
+          "gregorianDate": "2027-09-13",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 14,
@@ -12129,7 +12705,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Ds 21, 4-9, Pl 2, 6-11, Ga 3, 13-17"
-          ]
+          ],
+          "gregorianDate": "2027-09-14",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 15,
@@ -12161,7 +12739,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Dt 5, 7-9, Ga 19, 25-27"
-          ]
+          ],
+          "gregorianDate": "2027-09-15",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 16,
@@ -12195,7 +12775,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "1 Tm 4, 12-16, Lc 7, 36-50"
-          ]
+          ],
+          "gregorianDate": "2027-09-16",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 17,
@@ -12227,7 +12809,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tm 6, 2c-12, Lc 8, 1-3"
-          ]
+          ],
+          "gregorianDate": "2027-09-17",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 18,
@@ -12256,7 +12840,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Tm 6, 13-16, Lc 8, 4-15"
-          ]
+          ],
+          "gregorianDate": "2027-09-18",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 19,
@@ -12321,7 +12907,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-09-19",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 20,
@@ -12353,7 +12941,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Esd 1, 1-6, Lc 8, 16-18"
-          ]
+          ],
+          "gregorianDate": "2027-09-20",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 21,
@@ -12385,7 +12975,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Ep 4, 1-7. 11-13, Mt 9, 9-13"
-          ]
+          ],
+          "gregorianDate": "2027-09-21",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 22,
@@ -12407,7 +12999,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Esd 9, 5-9, Lc 9, 1-6"
-          ]
+          ],
+          "gregorianDate": "2027-09-22",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 23,
@@ -12436,7 +13030,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Kg 1, 1-8, Lc 9, 7-9"
-          ]
+          ],
+          "gregorianDate": "2027-09-23",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 24,
@@ -12458,7 +13054,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Kg 2, 1b-10, Lc 9, 18-22"
-          ]
+          ],
+          "gregorianDate": "2027-09-24",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 25,
@@ -12484,7 +13082,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Dcr 2, 1-5. 10-11a, Lc 9, 43b-45"
-          ]
+          ],
+          "gregorianDate": "2027-09-25",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 26,
@@ -12546,7 +13146,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-09-26",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 27,
@@ -12575,7 +13177,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Dcr 8, 1-8, Lc 9, 46-50"
-          ]
+          ],
+          "gregorianDate": "2027-09-27",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 28,
@@ -12604,7 +13208,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Dcr 8, 20-23, Lc 9, 51-56"
-          ]
+          ],
+          "gregorianDate": "2027-09-28",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 29,
@@ -12636,7 +13242,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ðn 7, 9-10. 13-14, Ga 1, 47-51"
-          ]
+          ],
+          "gregorianDate": "2027-09-29",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 30,
@@ -12665,7 +13273,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Nkm 8, 1-4a. 5-6. 7b-12, Lc 10, 1-12"
-          ]
+          ],
+          "gregorianDate": "2027-09-30",
+          "weekday": "Thứ Năm"
         }
       ],
       "sourceNotes": [
@@ -12731,7 +13341,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Is 66, 10-14c, Mt 18, 1-4"
-          ]
+          ],
+          "gregorianDate": "2027-10-01",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 2,
@@ -12766,7 +13378,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Xh 23, 20-23a, Mt 18, 1-5. 10"
-          ]
+          ],
+          "gregorianDate": "2027-10-02",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 3,
@@ -12856,7 +13470,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-10-03",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 4,
@@ -12885,7 +13501,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Gn 1, 1 – 2, 1. 11, Lc 10, 25-37"
-          ]
+          ],
+          "gregorianDate": "2027-10-04",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 5,
@@ -12914,7 +13532,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Gn 3, 1-10, Lc 10, 38-42"
-          ]
+          ],
+          "gregorianDate": "2027-10-05",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 6,
@@ -12943,7 +13563,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Gn 4, 1-11, Lc 11, 1-4"
-          ]
+          ],
+          "gregorianDate": "2027-10-06",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 7,
@@ -12972,7 +13594,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ml 3, 13 – 4, 2a, Lc 11, 5-13"
-          ]
+          ],
+          "gregorianDate": "2027-10-07",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 8,
@@ -12994,7 +13618,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ge 1, 13-15; 2, 1-2, Lc 11, 15-26"
-          ]
+          ],
+          "gregorianDate": "2027-10-08",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 9,
@@ -13026,7 +13652,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ge 3, 12-21, Lc 11, 27-28"
-          ]
+          ],
+          "gregorianDate": "2027-10-09",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 10,
@@ -13088,7 +13716,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-10-10",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 11,
@@ -13125,7 +13755,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Rm 1, 1-7, Lc 11, 29-32"
-          ]
+          ],
+          "gregorianDate": "2027-10-11",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 12,
@@ -13147,7 +13779,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 1, 16-25, Lc 11, 37-41"
-          ]
+          ],
+          "gregorianDate": "2027-10-12",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 13,
@@ -13169,7 +13803,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 2, 1-11, Lc 11, 42-46"
-          ]
+          ],
+          "gregorianDate": "2027-10-13",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 14,
@@ -13195,7 +13831,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 3, 21-30a, Lc 11, 47-54"
-          ]
+          ],
+          "gregorianDate": "2027-10-14",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 15,
@@ -13224,7 +13862,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Rm 4, 1-8, Lc 12, 1-7"
-          ]
+          ],
+          "gregorianDate": "2027-10-15",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 16,
@@ -13256,7 +13896,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 4, 13. 16-18, Lc 12, 8-12"
-          ]
+          ],
+          "gregorianDate": "2027-10-16",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 17,
@@ -13339,7 +13981,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-10-17",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 18,
@@ -13371,7 +14015,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "2 Tm 4, 9-17a, Lc 10, 1-9"
-          ]
+          ],
+          "gregorianDate": "2027-10-18",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 19,
@@ -13400,7 +14046,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 5, 12. 15b. 17-19. 20b-21, Lc 12, 35-38"
-          ]
+          ],
+          "gregorianDate": "2027-10-19",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 20,
@@ -13422,7 +14070,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "(Bài I) Rm 6, 12-18, Lc 12, 39-48"
-          ]
+          ],
+          "gregorianDate": "2027-10-20",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 21,
@@ -13444,7 +14094,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 6, 19-23, Lc 12, 49-53"
-          ]
+          ],
+          "gregorianDate": "2027-10-21",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 22,
@@ -13475,7 +14127,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 7, 18-25a, Lc 12, 54-59"
-          ]
+          ],
+          "gregorianDate": "2027-10-22",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 23,
@@ -13507,7 +14161,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 8, 1-11, Lc 13, 1-9"
-          ]
+          ],
+          "gregorianDate": "2027-10-23",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 24,
@@ -13572,7 +14228,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-10-24",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 25,
@@ -13594,7 +14252,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 8, 12-17, Lc 13, 10-17"
-          ]
+          ],
+          "gregorianDate": "2027-10-25",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 26,
@@ -13616,7 +14276,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 8, 18-25, Lc 13, 18-21"
-          ]
+          ],
+          "gregorianDate": "2027-10-26",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 27,
@@ -13645,7 +14307,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Rm 8, 26-30, Lc 13, 22-30"
-          ]
+          ],
+          "gregorianDate": "2027-10-27",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 28,
@@ -13680,7 +14344,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Ep 2, 19-22, Lc 6, 12-19"
-          ]
+          ],
+          "gregorianDate": "2027-10-28",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 29,
@@ -13702,7 +14368,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 9, 1-5, Lc 14, 1-6"
-          ]
+          ],
+          "gregorianDate": "2027-10-29",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 30,
@@ -13728,7 +14396,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 11, 1-2a. 11-12. 25-29, Lc 14, 1. 7-11"
-          ]
+          ],
+          "gregorianDate": "2027-10-30",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 31,
@@ -13799,7 +14469,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-10-31",
+          "weekday": "Chúa Nhật"
         }
       ],
       "sourceNotes": [
@@ -13831,7 +14503,7 @@
       "sourceUrl": "https://www.tonggiaophanhanoi.org/thang-muoi-mot-2027/",
       "pageTitle": "Tháng Mười Một 2027 | Tổng Giáo Phận Hà Nội",
       "available": true,
-      "sourceIssue": "Nguồn TGP Hà Nội hiện có 27/30 ngày; chưa có dữ liệu cho ngày: 28, 29, 30. Không tự bổ sung ngày còn thiếu.",
+      "sourceIssue": "Nguồn TGP Hà Nội hiện có 27/30 ngày; chưa có dữ liệu cho ngày: 28, 29, 30. Không tự suy đoán dữ liệu còn thiếu.",
       "intentionTitle": "Cầu cho người di cư được đón nhận và hội nhập",
       "intentionText": "Chúng ta hãy cầu nguyện cho những người di cư và những người buộc phải rời bỏ quê hương, để trên hành trình rời xa quê nhà, họ được Thánh Gia đồng hành và ủi an; đồng thời tìm thấy những cộng đoàn đón tiếp họ với lòng tôn trọng và tình liên đới, tạo điều kiện để họ hòa nhập vào đời sống cộng đồng.",
       "monthThemes": [],
@@ -13902,7 +14574,9 @@
             "Từ ngày 01/11 đến ngày 08/11 này, các tín hữu thành kính đi viếng vườn thánh (và dù có đọc kinh thầm cầu nguyện cầu cho các linh hồn), cũng được hưởng nhờ một ơn đại xá, nhưng phải chỉ cho các linh hồn (trong 8 ngày này, mỗi ngày được hưởng ơn đại xá một lần mà thôi). Các ngày khác trong năm, khi đi viếng vườn thánh và cầu nguyện cho các linh hồn, thì được hưởng nhờ ơn tiểu xá. (",
             "Enchiridion Indulgentiarum",
             ", năm 1999, concessio 29)."
-          ]
+          ],
+          "gregorianDate": "2027-11-01",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 2,
@@ -13964,7 +14638,9 @@
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
             "Tím"
-          ]
+          ],
+          "gregorianDate": "2027-11-02",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 3,
@@ -13996,7 +14672,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 13, 8-10, Lc 14, 25-33"
-          ]
+          ],
+          "gregorianDate": "2027-11-03",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 4,
@@ -14028,7 +14706,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Rm 14, 7-12, Lc 15, 1-10"
-          ]
+          ],
+          "gregorianDate": "2027-11-04",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 5,
@@ -14057,7 +14737,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 15, 14-21, Lc 16, 1-8"
-          ]
+          ],
+          "gregorianDate": "2027-11-05",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 6,
@@ -14089,7 +14771,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Rm 16, 3-9. 16. 22-27, Lc 16, 9-15"
-          ]
+          ],
+          "gregorianDate": "2027-11-06",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 7,
@@ -14145,7 +14829,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-11-07",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 8,
@@ -14177,7 +14863,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Kn 1, 1-7, Lc 17, 1-6"
-          ]
+          ],
+          "gregorianDate": "2027-11-08",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 9,
@@ -14209,7 +14897,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ed 47, 1-2. 8-9. 12, 1 Cr 3, 9b-11. 16-17, Ga 2, 13-22"
-          ]
+          ],
+          "gregorianDate": "2027-11-09",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 10,
@@ -14238,7 +14928,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Kn 6, 2-12, Lc 17, 11-19"
-          ]
+          ],
+          "gregorianDate": "2027-11-10",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 11,
@@ -14267,7 +14959,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Kn 7, 22 – 8, 1, Lc 17, 20-25"
-          ]
+          ],
+          "gregorianDate": "2027-11-11",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 12,
@@ -14298,7 +14992,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "Kn 13, 1-9, Lc 17, 26-37"
-          ]
+          ],
+          "gregorianDate": "2027-11-12",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 13,
@@ -14324,7 +15020,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Kn 18, 14-16; 19, 6-9, Lc 18, 1-8"
-          ]
+          ],
+          "gregorianDate": "2027-11-13",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 14,
@@ -14403,7 +15101,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-11-14",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 15,
@@ -14432,7 +15132,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Mcb 1, 11-16. 43-45. 57-60. 65-67, Lc 18, 35-43"
-          ]
+          ],
+          "gregorianDate": "2027-11-15",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 16,
@@ -14461,7 +15163,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "2 Mcb 6, 18-31, Lc 19, 1-10"
-          ]
+          ],
+          "gregorianDate": "2027-11-16",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 17,
@@ -14492,7 +15196,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "2 Mcb 7, 1. 20-31, Lc 19, 11-28"
-          ]
+          ],
+          "gregorianDate": "2027-11-17",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 18,
@@ -14521,7 +15227,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Mcb 2, 15-29, Lc 19, 41-44"
-          ]
+          ],
+          "gregorianDate": "2027-11-18",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 19,
@@ -14543,7 +15251,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "1 Mcb 4, 36-37, 52-59, Lc 19, 45-48"
-          ]
+          ],
+          "gregorianDate": "2027-11-19",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 20,
@@ -14575,7 +15285,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "1 Mcb 6, 1-13, Lc 20, 27-40"
-          ]
+          ],
+          "gregorianDate": "2027-11-20",
+          "weekday": "Thứ Bảy"
         },
         {
           "day": 21,
@@ -14655,7 +15367,9 @@
             "(Trích",
             "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
             ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
-          ]
+          ],
+          "gregorianDate": "2027-11-21",
+          "weekday": "Chúa Nhật"
         },
         {
           "day": 22,
@@ -14684,7 +15398,9 @@
             "Màu phụng vụ:",
             "Trắng",
             "Ðn 1, 1-6. 8-20, Lc 21, 1-4"
-          ]
+          ],
+          "gregorianDate": "2027-11-22",
+          "weekday": "Thứ Hai"
         },
         {
           "day": 23,
@@ -14713,7 +15429,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ðn 2, 31-45, Lc 21, 5-11"
-          ]
+          ],
+          "gregorianDate": "2027-11-23",
+          "weekday": "Thứ Ba"
         },
         {
           "day": 24,
@@ -14748,7 +15466,9 @@
             "Màu phụng vụ:",
             "Đỏ",
             "2 Mcb 7, 1.20-23.27b-29, Rm 8, 31b-39 , Lc 9,23-26"
-          ]
+          ],
+          "gregorianDate": "2027-11-24",
+          "weekday": "Thứ Tư"
         },
         {
           "day": 25,
@@ -14777,7 +15497,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ðn 6, 11-27, Lc 21, 20-28"
-          ]
+          ],
+          "gregorianDate": "2027-11-25",
+          "weekday": "Thứ Năm"
         },
         {
           "day": 26,
@@ -14809,7 +15531,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ðn 7, 2-14, Lc 21, 29-33"
-          ]
+          ],
+          "gregorianDate": "2027-11-26",
+          "weekday": "Thứ Sáu"
         },
         {
           "day": 27,
@@ -14838,7 +15562,9 @@
             "Màu phụng vụ:",
             "Xanh",
             "Ðn 7, 15-27, Lc 21, 34-36"
-          ]
+          ],
+          "gregorianDate": "2027-11-27",
+          "weekday": "Thứ Bảy"
         }
       ],
       "sourceNotes": [
