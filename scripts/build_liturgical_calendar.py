@@ -7,8 +7,8 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
-from urllib.parse import urljoin
+from datetime import date, datetime, timezone
+from urllib.parse import urljoin, urlparse
 from pathlib import Path
 
 import requests
@@ -52,6 +52,20 @@ SCRIPTURE_RE = re.compile(
 SUGGESTED_RE = re.compile(r"^\s*Lễ\s+(?:Nhất|Nhì|Ba|Đêm|Rạng\s+Đông|Ban\s+Ngày|Vọng)\s*:", re.I)
 
 COLOR_NAMES = {"Trắng", "Đỏ", "Xanh", "Tím", "Hồng", "Đen"}
+WEEKDAYS_VI = (
+    "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm",
+    "Thứ Sáu", "Thứ Bảy", "Chúa Nhật",
+)
+WEEKDAY_INDEX = {
+    "thứ hai": 0, "thứ ba": 1, "thứ tư": 2,
+    "thứ năm": 3, "thứ sáu": 4, "thứ bảy": 5,
+    "chúa nhật": 6, "chủ nhật": 6,
+}
+HEADING_WEEKDAY_RE = re.compile(
+    r"^Ngày\\s+0?(\\d{1,2})(?:\\s+\\([^)]*\\))?\\s+"
+    r"(Chúa Nhật|Chủ Nhật|Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy)",
+    re.I,
+)
 
 
 def clean(value: str) -> str:
@@ -88,17 +102,70 @@ def is_color_name(line: str) -> bool:
     }
 
 
+def normalize_color(value: str) -> str:
+    candidate = clean(value).rstrip(".")
+    for official_name in COLOR_NAMES:
+        if candidate.casefold() == official_name.casefold():
+            return official_name
+    return ""
+
+
+def month_snapshot_has_all_required_fields(month_record) -> bool:
+    if not month_record or not month_record.get("available"):
+        return False
+    expected_days = int(month_record.get("daysInMonth", 0))
+    days = month_record.get("days", [])
+    if len(days) != expected_days:
+        return False
+    if {int(day.get("day", 0)) for day in days} != set(range(1, expected_days + 1)):
+        return False
+    return all(
+        day.get("heading")
+        and day.get("rank")
+        and day.get("color")
+        and day.get("readings")
+        and day.get("sourceUrl")
+        for day in days
+    )
+
+
+def fetch_day_page_color(session, url: str) -> str:
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not (
+        host == "tonggiaophanhanoi.org" or host.endswith(".tonggiaophanhanoi.org")
+    ):
+        return ""
+
+    response = session.get(url, timeout=35)
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding or "utf-8"
+    soup = BeautifulSoup(response.text, "html.parser")
+    lines = visible_lines(extract_calendar_content(soup))
+
+    for index, line in enumerate(lines):
+        match = COLOR_RE.match(line)
+        if not match:
+            continue
+        value = match.group(1).strip()
+        if not value and index + 1 < len(lines):
+            value = lines[index + 1]
+        color = normalize_color(value)
+        if color:
+            return color
+    return ""
+
+
 def parse_month(year, month, label, slug, session, existing_month=None):
     url = BASE + slug
     days_in_month = calendar.monthrange(year, month)[1]
 
-    # Months whose saved daily links are already complete need no refresh.
-    # This reduces load on the official TGP website and avoids repeated 520s.
-    if existing_month and existing_month.get("available") and existing_month.get("days"):
+    # Skip only a genuinely complete month. A saved source URL alone is not
+    # enough: every Gregorian date, color, rank and reading must be present.
+    if month_snapshot_has_all_required_fields(existing_month):
         saved_days = existing_month.get("days", [])
-        if all(day.get("sourceUrl") for day in saved_days):
-            print(f"SKIP: {label}: all {len(saved_days)} saved day links are already present.")
-            return existing_month
+        print(f"SKIP: {label}: all {len(saved_days)} days pass required-field checks.")
+        return existing_month
 
     record = {
         "year": year,
@@ -308,6 +375,36 @@ def parse_month(year, month, label, slug, session, existing_month=None):
     if current is not None:
         record["days"].append(current)
 
+    # A monthly page can omit a field even when the official linked day page
+    # publishes it. Check only missing fields; do not replace verified month
+    # values with a different reading cycle or secondary page content.
+    for day in record["days"]:
+        if day.get("color"):
+            continue
+        day_url = day.get("sourceUrl", "")
+        if not day_url:
+            continue
+        try:
+            official_color = fetch_day_page_color(session, day_url)
+            if official_color:
+                day["color"] = official_color
+                day["colorSourceUrl"] = day_url
+                day.setdefault("sourceText", []).append(
+                    f"Màu phụng vụ (đối chiếu trang ngày TGP): {official_color}"
+                )
+                print(
+                    f"  VERIFIED COLOR: {label} {int(day['day']):02d} "
+                    f"from linked official day page: {official_color}"
+                )
+        except requests.RequestException as exc:
+            day.setdefault("fieldIssues", []).append(
+                "Không xác minh được màu áo lễ tại trang ngày: " + str(exc)
+            )
+            print(
+                f"  WARNING: {label} {int(day['day']):02d}: "
+                f"could not verify missing color from day page: {exc}"
+            )
+
     seasons = []
     for day in record["days"]:
         day_text = day["heading"] + " " + " ".join(day["notes"])
@@ -329,21 +426,41 @@ def parse_month(year, month, label, slug, session, existing_month=None):
         )
 
     record["available"] = True
-    record["complete"] = (
-        len(record["days"]) == days_in_month
-        and {day["day"] for day in record["days"]}
-        == set(range(1, days_in_month + 1))
+    missing_days = sorted(
+        set(range(1, days_in_month + 1))
+        - {int(day["day"]) for day in record["days"]}
     )
-    if not record["complete"]:
-        missing = sorted(
-            set(range(1, days_in_month + 1))
-            - {day["day"] for day in record["days"]}
-        )
-        record["sourceIssue"] = (
-            f"Nguồn TGP Hà Nội hiện có {len(record['days'])}/{days_in_month} "
-            f"ngày; chưa có dữ liệu cho ngày: {', '.join(map(str, missing))}. "
-            "Không tự bổ sung ngày còn thiếu."
-        )
+    missing_fields = []
+    for day in record["days"]:
+        day_number = int(day["day"])
+        for field_name, field_label in (
+            ("rank", "bậc lễ"),
+            ("color", "màu áo lễ"),
+            ("readings", "bài đọc"),
+            ("sourceUrl", "liên kết nguồn ngày"),
+        ):
+            value = day.get(field_name)
+            if not (bool(value) if field_name == "readings" else bool(str(value or "").strip())):
+                missing_fields.append(f"ngày {day_number:02d} thiếu {field_label}")
+
+    record["complete"] = (
+        not missing_days
+        and not missing_fields
+        and len(record["days"]) == days_in_month
+    )
+    if missing_days or missing_fields:
+        issues = []
+        if missing_days:
+            issues.append(
+                f"Nguồn TGP Hà Nội hiện có {len(record['days'])}/{days_in_month} "
+                f"ngày; chưa có dữ liệu cho ngày: {', '.join(map(str, missing_days))}"
+            )
+        if missing_fields:
+            issues.append("Thiếu trường dữ liệu: " + "; ".join(missing_fields))
+        existing_issue = record.get("sourceIssue")
+        record["sourceIssue"] = ". ".join(
+            part for part in (existing_issue, *issues) if part
+        ) + ". Không tự suy đoán dữ liệu còn thiếu."
 
     record["coverage"] = {
         "days": len(record["days"]),
@@ -414,11 +531,37 @@ def main():
                 day.get("day") for day in current_month.get("days", [])
                 if not day.get("readings")
             ]
+            previous_color_count = int(
+                previous_month.get("coverage", {}).get(
+                    "color",
+                    sum(bool(day.get("color")) for day in previous_month.get("days", []))
+                )
+            )
+            current_color_count = int(
+                current_month.get("coverage", {}).get(
+                    "color",
+                    sum(bool(day.get("color")) for day in current_month.get("days", []))
+                )
+            )
+            previous_rank_count = int(
+                previous_month.get("coverage", {}).get(
+                    "rank",
+                    sum(bool(day.get("rank")) for day in previous_month.get("days", []))
+                )
+            )
+            current_rank_count = int(
+                current_month.get("coverage", {}).get(
+                    "rank",
+                    sum(bool(day.get("rank")) for day in current_month.get("days", []))
+                )
+            )
             should_keep_previous = (
                 not current_month.get("available")
                 or current_count < previous_count
                 or (previous_complete and not current_complete)
                 or current_readings < previous_readings
+                or current_color_count < previous_color_count
+                or current_rank_count < previous_rank_count
                 or (bool(current_missing_readings) and not previous_missing_readings)
             )
             if should_keep_previous:
@@ -433,6 +576,43 @@ def main():
 
         months.append(current_month)
         time.sleep(3)
+
+    # Store the Gregorian date and weekday explicitly for every published day.
+    # Validate any weekday printed in the TGP heading against that date.
+    for month_record in months:
+        year = int(month_record.get("year", 0))
+        month_number = int(month_record.get("month", 0))
+        weekday_issues = []
+        for day in month_record.get("days", []):
+            try:
+                gregorian = date(year, month_number, int(day["day"]))
+            except (TypeError, ValueError, KeyError):
+                continue
+            day["gregorianDate"] = gregorian.isoformat()
+            day["weekday"] = WEEKDAYS_VI[gregorian.weekday()]
+
+            heading_match = HEADING_WEEKDAY_RE.match(day.get("heading", ""))
+            if heading_match:
+                heading_weekday = heading_match.group(2).casefold()
+                expected_index = WEEKDAY_INDEX.get(heading_weekday)
+                if expected_index is not None and expected_index != gregorian.weekday():
+                    weekday_issues.append(
+                        f"ngày {int(day['day']):02d}: tiêu đề ghi "
+                        f"{heading_match.group(2)}, lịch Gregory là {day['weekday']}"
+                    )
+
+        if weekday_issues:
+            month_record["complete"] = False
+            month_record["weekdayValidationIssues"] = weekday_issues
+            issue_text = "Sai khác ngày–thứ cần kiểm tra: " + "; ".join(weekday_issues)
+            month_record["sourceIssue"] = ". ".join(
+                part for part in (month_record.get("sourceIssue"), issue_text) if part
+            )
+            print(f"DATE VALIDATION WARNING: {month_record['label']}: {issue_text}")
+        else:
+            month_record.pop("weekdayValidationIssues", None)
+            if month_snapshot_has_all_required_fields(month_record):
+                month_record["complete"] = True
 
     result = {
         "title": "Lịch Phụng vụ Công giáo 2026–2027",
@@ -457,10 +637,12 @@ def main():
     print("Parsed month/day coverage:")
     for item in months:
         coverage = item.get("coverage", {})
+        weekday_count = sum(bool(day.get("weekday")) for day in item.get("days", []))
         print(
             f"  {item['label']}: "
-            f"{'OK' if item['available'] else 'UNAVAILABLE'} "
+            f"{'COMPLETE' if item['complete'] else ('AVAILABLE' if item['available'] else 'UNAVAILABLE')} "
             f"{len(item['days'])}/{item['daysInMonth']} days, "
+            f"weekday labels {weekday_count}, "
             f"rank {coverage.get('rank', 0)}, "
             f"color {coverage.get('color', 0)}, "
             f"readings {coverage.get('readings', 0)}. "
