@@ -8,6 +8,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from urllib.parse import urljoin
 from pathlib import Path
 
 import requests
@@ -220,6 +221,15 @@ def parse_month(year, month, label, slug, session, existing_month=None):
         and not line.startswith("Tháng ")
     ]
 
+    # Each date heading is an official link to that day's complete liturgy/readings.
+    # Capture the href from the same monthly source page; never synthesize a URL.
+    day_source_urls = {}
+    for anchor in soup.select("a[href]"):
+        anchor_text = clean(anchor.get_text(" ", strip=True))
+        day_match = DAY_RE.match(anchor_text)
+        if day_match:
+            day_source_urls[int(day_match.group(1))] = urljoin(response.url, anchor.get("href", ""))
+
     current = None
     waiting_for_color_value = False
     pending_reading_label = ""
@@ -234,6 +244,7 @@ def parse_month(year, month, label, slug, session, existing_month=None):
             current = {
                 "day": int(match.group(1)),
                 "heading": line,
+                "sourceUrl": day_source_urls.get(int(match.group(1)), ""),
                 "cycle": line[match.end():].strip(),
                 "rank": "",
                 "color": "",
