@@ -50,19 +50,14 @@ def extract_content(soup: BeautifulSoup):
     return soup.body or soup
 
 def paragraph_lines(node):
-    # The WordPress article uses paragraph and heading blocks. Include list items too,
-    # but avoid collecting nested paragraph text twice.
-    blocks = node.find_all(["h1", "h2", "h3", "h4", "h5", "p", "li", "blockquote"])
+    # TGP renders each date as a linked heading, followed by separate text nodes.
+    # Use the visible DOM text stream instead of only paragraph tags so linked
+    # headings, emphasis spans, readings and notes are all retained in order.
     result = []
-    for block in blocks:
-        if block.find_parent(["li", "p", "blockquote"]) and block.name in ("p", "li", "blockquote"):
-            continue
-        text = clean(block.get_text(" ", strip=True))
+    for value in node.stripped_strings:
+        text = clean(str(value))
         if text and (not result or result[-1] != text):
             result.append(text)
-    if not result:
-        raw = node.get_text("\n", strip=True)
-        result = [clean(x) for x in raw.splitlines() if clean(x)]
     return result
 
 def parse_month(year, month, label, slug, session):
@@ -95,6 +90,11 @@ def parse_month(year, month, label, slug, session):
         record["sourceIssue"] = "Trang TGP Hà Nội ghi rõ: Chưa có dữ liệu cho tháng này."
         return record
 
+    # Confirm that the selected content actually contains linked date headings.
+    # If the theme wraps the article differently, inspect all visible anchors.
+    if not any(DAY_RE.match(line) for line in lines):
+        anchor_lines = [clean(a.get_text(" ", strip=True)) for a in soup.find_all("a")]
+        lines = anchor_lines + lines
     first_day_index = None
     for index, line in enumerate(lines):
         if DAY_RE.match(line):
@@ -102,7 +102,12 @@ def parse_month(year, month, label, slug, session):
             break
 
     if first_day_index is None:
-        record["sourceIssue"] = "Không tìm thấy các mục Ngày dd trong nội dung bài viết."
+        date_links = [
+            clean(a.get_text(" ", strip=True))
+            for a in soup.find_all("a")
+            if "ngày" in clean(a.get_text(" ", strip=True)).lower()
+        ][:12]
+        record["sourceIssue"] = "Không tìm thấy tiêu đề ngày trong nội dung. Liên kết có chữ Ngày quan sát được: " + " | ".join(date_links)
         return record
 
     intro = lines[:first_day_index]
