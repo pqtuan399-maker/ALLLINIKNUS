@@ -535,13 +535,34 @@
       let isConnecting = false;
 
       databaseSdk.onValue(allConnectionsRef, snapshot => {
-        let count = 0;
+        let sessionCount = 0;
+        let uidCount = 0;
+
         snapshot.forEach(userSnapshot => {
-          userSnapshot.forEach(() => { count += 1; });
+          let sessionsForUid = 0;
+
+          // Cấu trúc chuẩn: connections/{uid}/{sessionId}/{connectedAt}.
+          userSnapshot.forEach(sessionSnapshot => {
+            if (sessionSnapshot.hasChild('connectedAt')) sessionsForUid += 1;
+          });
+
+          // Tương thích dữ liệu phiên cũ nếu connectedAt nằm trực tiếp dưới UID.
+          if (sessionsForUid === 0 && userSnapshot.hasChild('connectedAt')) {
+            sessionsForUid = 1;
+          }
+
+          if (sessionsForUid > 0) {
+            uidCount += 1;
+            sessionCount += sessionsForUid;
+          }
         });
-        activeCounter.textContent = new Intl.NumberFormat('vi-VN').format(count);
+
+        activeCounter.textContent = new Intl.NumberFormat('vi-VN').format(sessionCount);
         activeCounter.dataset.status = 'live';
+        activeCounter.title = sessionCount + ' phiên đang mở trên ' + uidCount + ' mã trình duyệt Firebase';
         activeReady = true;
+        counterStatus.dataset.status = 'live';
+        counterStatus.textContent = 'Realtime • ' + sessionCount + ' phiên / ' + uidCount + ' mã trình duyệt';
         updateCounterStatus();
       }, error => {
         activeCounter.textContent = '—';
@@ -555,8 +576,9 @@
         const connected = snapshot.val() === true;
         if (!connected) {
           isConnecting = false;
+          activeCounter.dataset.status = 'warning';
           counterStatus.dataset.status = 'warning';
-          counterStatus.textContent = 'Đang kết nối lại Firebase…';
+          counterStatus.textContent = 'Thiết bị này đang mất kết nối Firebase…';
           return;
         }
         if (isConnecting) return;
@@ -575,8 +597,12 @@
           updateCounterStatus();
         } catch (error) {
           isConnecting = false;
+          activeCounter.textContent = '!';
+          activeCounter.dataset.status = 'offline';
           counterStatus.dataset.status = 'offline';
-          counterStatus.textContent = 'Firebase chưa cấp quyền hiện diện: ' +
+          const firebaseCode = String(error && error.code || '');
+          counterStatus.textContent = 'Không ghi được phiên trên thiết bị này' +
+            (firebaseCode ? ' (' + firebaseCode + ')' : '') + ': ' +
             String(error && error.message || error);
         }
       });
