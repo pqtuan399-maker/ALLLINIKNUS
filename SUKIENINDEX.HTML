@@ -1631,11 +1631,22 @@
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
       const parentOrigin = location.origin === 'null' ? '*' : location.origin;
-      const reportHeight = () => window.parent.postMessage({
-        type: 'nus-event-height',
-        height: Math.ceil(document.body.getBoundingClientRect().height)
-      }, parentOrigin);
-      new ResizeObserver(reportHeight).observe(document.body);
+      const reportHeight = () => {
+        const height = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight,
+          document.body.getBoundingClientRect().height
+        );
+        window.parent.postMessage({
+          type: 'nus-event-height',
+          height: Math.ceil(height)
+        }, parentOrigin);
+      };
+      const heightObserver = new ResizeObserver(reportHeight);
+      heightObserver.observe(document.body);
+      heightObserver.observe(document.documentElement);
+      const eventsRoot = document.getElementById('events');
+      if (eventsRoot) heightObserver.observe(eventsRoot);
       window.addEventListener('load', reportHeight);
       window.addEventListener('message', e => {
         if (e.source === window.parent && e.origin === location.origin &&
