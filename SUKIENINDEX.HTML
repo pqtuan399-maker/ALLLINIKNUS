@@ -1734,7 +1734,7 @@ html,body{width:100%;min-width:0;max-width:100%}
       const excluded = /^(?:ca vịnh\b|đọc\b|không cử hành\b|không đọc\b|lưu ý\b|hướng dẫn\b|mùa (?:vọng|chay|giáng sinh|thường niên)\b|ngày đại lễ\b|thánh lễ\b|xứ\s|họ\s|cùng nhau\b|\d+\s*\/\s*h\.|t\.)/;
       if (excluded.test(normalized)) return false;
       if (/(?:chầu mình thánh|học giáo lý|bản hỏi thưa giáo lý|các giờ kinh phụng vụ|thánh lễ và các giờ kinh|làm cho|giúp chúng ta|đồng thời|nguyện xin)/.test(normalized)) return false;
-      const startsWithSpecial = /^(?:(?:\(tr\)|\(đ\))\s*)?(?:thánh(?:\s|$)|các thánh(?:\s|$)|đức(?:\s|$)|chúa(?:\s|$)|lễ(?:\s|$)|đại lễ(?:\s|$)|dâng chúa(?:\s|$)|kính nhớ(?:\s|$)|ngày thế giới(?:\s|$)|ngày cầu cho(?:\s|$)|ngày mồng(?:\s|$)|thứ\s+(?:hai|ba|tư|năm|sáu|bảy)\s+đầu tháng(?:\s|$))/;
+      const startsWithSpecial = /^(?:(?:\(tr\)|\(đ\))\s*)?(?:thánh(?:\s|$)|các thánh(?:\s|$)|đức(?:\s|$)|chúa(?:\s|$)|lễ(?:\s|$)|đại lễ(?:\s|$)|dâng chúa(?:\s|$)|kính nhớ(?:\s|$)|bổn mạng(?:\s|$)|ngày thế giới(?:\s|$)|ngày cầu cho(?:\s|$)|ngày mồng(?:\s|$)|thứ\s+(?:hai|ba|tư|năm|sáu|bảy)\s+đầu tháng(?:\s|$))/;
       const specialPhrase = /kỷ niệm|cung hiến|ngày truyền giáo|ngày đền tạ|ngày các linh mục|ngày cầu cho đời thánh hiến|lễ bổn mạng|bổn mạng giáo phận/;
       return startsWithSpecial.test(normalized) || specialPhrase.test(normalized);
     }
@@ -1745,7 +1745,14 @@ html,body{width:100%;min-width:0;max-width:100%}
         .filter(Boolean);
       const merged = [];
       entries.forEach(value => {
-        if (/^(?:,|;|:|lễ\s+(?:nhớ|kính|trọng)\b|hoặc\b)/i.test(value) && merged.length) {
+        const previous = merged[merged.length - 1] || '';
+        const previousLower = previous.toLocaleLowerCase('vi').trim();
+        const valueLower = value.toLocaleLowerCase('vi').trim();
+        const isContinuation =
+          /^(?:,|;|:|lễ\s+(?:nhớ|kính|trọng)\b|hoặc\b)/.test(valueLower) ||
+          previousLower.endsWith('và') ||
+          previousLower.endsWith('bạn trăm năm');
+        if (isContinuation && merged.length) {
           merged[merged.length - 1] += ' ' + value.replace(/^,\s*/, '').trim();
         } else {
           merged.push(value);
@@ -1755,14 +1762,27 @@ html,body{width:100%;min-width:0;max-width:100%}
       const result = [];
       const seen = new Set();
       const add = value => {
-        const text = String(value || '').replace(/\s+/g, ' ').trim()
+        let text = String(value || '').replace(/\s+/g, ' ').trim()
           .replace(/^,\s*/, '').replace(/\s+,/g, ',');
-        if (!isLiturgicalSpecialText(text)) return;
-        const key = text.toLocaleLowerCase('vi');
-        if (!seen.has(key)) {
-          seen.add(key);
-          result.push(text);
+        const normalized = text.toLocaleLowerCase('vi');
+        if (normalized.startsWith('bổn mạng tổng giáo phận')) {
+          const sentenceEnd = text.indexOf('. ');
+          if (sentenceEnd > 0) text = text.slice(0, sentenceEnd + 1);
         }
+        const key = text.toLocaleLowerCase('vi')
+          .replace(/[-–—]/g, '').replace(/[.,;:()]/g, ' ')
+          .replace(/\s+/g, ' ').trim();
+        if (normalized.startsWith('hôm nay là lễ bổn mạng') ||
+            normalized.startsWith('lễ cầu cho giáo dân')) return;
+        if (!isLiturgicalSpecialText(text)) return;
+        if (seen.has(key) || result.some(existing => {
+          const existingKey = existing.toLocaleLowerCase('vi')
+            .replace(/[-–—]/g, '').replace(/[.,;:()]/g, ' ')
+            .replace(/\s+/g, ' ').trim();
+          return existingKey.includes(key) || key.includes(existingKey);
+        })) return;
+        seen.add(key);
+        result.push(text);
       };
 
       // Một số lễ đặc biệt nằm ngay trong tiêu đề ngày, không có dòng observances riêng.
