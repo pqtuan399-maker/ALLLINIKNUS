@@ -149,15 +149,14 @@
       fill:none;stroke:#168b83;stroke-width:1.9;
       stroke-linecap:round;stroke-linejoin:round;
     }
-    .nus-counter-value{
+    .nus-counter-card .counterapi{
       display:flex;align-items:center;justify-content:flex-start;
-      min-height:44px;
+      min-height:44px!important;
       color:#173d5c;font-size:22px;font-weight:950;
       line-height:1.2;letter-spacing:.02em;
     }
-    .nus-counter-status{
-      margin:3px 0 0;color:#71808a;
-      font-size:9px;font-style:italic;line-height:1.35;
+    .nus-counter-card .counterapi a{
+      color:#173d5c!important;text-decoration:none!important;
     }
     .nus-developer-title svg{stroke:#b27b29}
     .nus-developer-name{
@@ -370,15 +369,25 @@
     const eyeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     eyeIcon.setAttribute('viewBox', '0 0 24 24');
     eyeIcon.setAttribute('aria-hidden', 'true');
-    eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
+    eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7S18.4 19 12 19 2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
     counterTitle.append(eyeIcon, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
 
-    const visitCounter = element('div', 'nus-counter-value', '300+');
-    visitCounter.id = 'nus-counter-value';
+    // Đúng mẫu nhúng CounterAPI.com: widget đọc các thuộc tính này khi c.js tải.
+    const visitCounter = element('div', 'counterapi', '300+');
+    visitCounter.setAttribute('ns', 'pqtuan399-maker-github-io-alllinknus');
+    visitCounter.setAttribute('key', 'homepage');
+    visitCounter.setAttribute('behavior', 'view');
+    visitCounter.setAttribute('startNumber', '300');
+    visitCounter.setAttribute('unique', 'true');
+    visitCounter.setAttribute('label', 'lượt truy cập');
+    visitCounter.setAttribute('icon', 'eye');
+    visitCounter.setAttribute('noLink', 'true');
+    visitCounter.setAttribute('color', '#173d5c');
+    visitCounter.setAttribute('bg', 'rgba(255,255,255,.88)');
+    visitCounter.setAttribute('iconColor', '#168b83');
+    visitCounter.style.minHeight = '44px';
     visitCounter.setAttribute('aria-live', 'polite');
-    const visitStatus = element('p', 'nus-counter-status', 'Mốc ban đầu 300+ · đang đồng bộ lượt mới');
-    visitStatus.id = 'nus-counter-status';
-    counterCard.append(counterTitle, visitCounter, visitStatus);
+    counterCard.append(counterTitle, visitCounter);
 
     const developerCard = element('div', 'nus-developer-card');
     const developerTitle = element('div', 'nus-developer-title');
@@ -393,48 +402,6 @@
 
     bottomMeta.append(counterCard, developerCard);
     document.getElementById('events').append(bottomMeta);
-
-    // Gọi API CounterAPI.com trực tiếp qua XMLHttpRequest để luôn xử lý được trạng thái tải/lỗi.
-    // startNumber=300 là mốc ban đầu; unique=true ưu tiên nhận diện khách truy cập duy nhất.
-    (function loadNusVisits() {
-      const output = document.getElementById('nus-counter-value');
-      const status = document.getElementById('nus-counter-status');
-      const endpoint = 'https://counterapi.com/api/pqtuan399-maker-github-io-alllinknus/view/homepage?startNumber=300&unique=true';
-      const xhr = new XMLHttpRequest();
-
-      xhr.open('GET', endpoint, true);
-      xhr.timeout = 12000;
-
-      xhr.onload = function () {
-        let data = null;
-        try {
-          data = JSON.parse(xhr.responseText);
-        } catch (_) {
-          data = null;
-        }
-        const count = data && Number(data.value);
-
-        if (xhr.status >= 200 && xhr.status < 300 && Number.isFinite(count)) {
-          output.textContent = count.toLocaleString('vi-VN') + '+';
-          status.textContent = 'Đã đồng bộ lượt truy cập duy nhất';
-        } else {
-          output.textContent = '300+';
-          status.textContent = 'Chưa đồng bộ được số mới (HTTP ' + xhr.status + ')';
-        }
-      };
-
-      xhr.onerror = function () {
-        output.textContent = '300+';
-        status.textContent = 'Đang hiển thị mốc ban đầu; chưa kết nối được dịch vụ đếm.';
-      };
-
-      xhr.ontimeout = function () {
-        output.textContent = '300+';
-        status.textContent = 'Dịch vụ đếm phản hồi chậm; mốc ban đầu vẫn được giữ.';
-      };
-
-      xhr.send();
-    })();
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
@@ -452,5 +419,6 @@
       reportHeight();
     }
   </script>
+  <script async src="https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus"></script>
 </body>
 </html>
