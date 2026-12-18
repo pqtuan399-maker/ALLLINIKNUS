@@ -1224,29 +1224,29 @@ html,body{width:100%;min-width:0;max-width:100%}
 /* In homepage embed, fill the allotted viewport without nested scrolling.
    Very narrow phone frames keep a natural stacked page. */
 @media(min-width:390px){
-  html:has(body.embedded),body.embedded{height:100%!important;min-height:0!important;overflow:hidden!important}
-  body.embedded main.shell{
+  html:has(body.embedded-fit),body.embedded-fit{height:100%!important;min-height:0!important;overflow:hidden!important}
+  body.embedded-fit main.shell{
     display:block;width:100%!important;height:100%!important;max-width:none!important;
     min-height:0!important;margin:0!important;padding:clamp(5px,.55vw,9px)!important;overflow:hidden!important;
   }
-  body.embedded .events{
+  body.embedded-fit .events{
     display:grid!important;grid-template-columns:minmax(128px,.58fr) minmax(0,1.42fr)!important;
     grid-template-rows:minmax(0,1fr) auto!important;grid-template-areas:"topic calendar" "meta meta"!important;
     width:100%;height:100%;min-height:0;overflow:hidden;gap:clamp(6px,.65vw,10px)!important;padding:0!important;
   }
-  body.embedded .events>.event{
+  body.embedded-fit .events>.event{
     grid-column:1;grid-row:1;align-self:center;width:100%;height:auto;min-height:0;overflow:hidden;
   }
-  body.embedded .events>.liturgical-calendar{grid-column:2;grid-row:1;height:100%;min-height:0;overflow:hidden}
-  body.embedded .events>#nus-bottom-meta{
+  body.embedded-fit .events>.liturgical-calendar{grid-column:2;grid-row:1;height:100%;min-height:0;overflow:hidden}
+  body.embedded-fit .events>#nus-bottom-meta{
     grid-column:1/-1;grid-row:2;display:grid!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0;gap:clamp(6px,.65vw,10px)!important;
   }
-  body.embedded .events>#nus-bottom-meta>.nus-counter-card,
+  body.embedded-fit .events>#nus-bottom-meta>.nus-counter-card,
   body.embedded .events>#nus-bottom-meta>.nus-developer-card{min-height:clamp(92px,12vh,118px);height:100%}
-  body.embedded .events>.event .event-title{font-size:clamp(8px,1vw,12px)!important;line-height:1.14!important}
-  body.embedded .events>.liturgical-calendar .liturgical-header{flex-wrap:nowrap}
-  body.embedded .events>.liturgical-calendar .liturgical-content{overflow:hidden}
+  body.embedded-fit .events>.event .event-title{font-size:clamp(8px,1vw,12px)!important;line-height:1.14!important}
+  body.embedded-fit .events>.liturgical-calendar .liturgical-header{flex-wrap:nowrap}
+  body.embedded-fit .events>.liturgical-calendar .liturgical-content{overflow:hidden}
 }
 @media(max-height:560px) and (min-width:390px){
   body.embedded main.shell{padding:4px!important}
@@ -1336,7 +1336,14 @@ html,body{width:100%;min-width:0;max-width:100%}
     ];
 
     const embedded = new URLSearchParams(location.search).get('embed') === '1';
-    if (embedded) document.body.classList.add('embedded');
+    if (embedded) {
+      document.body.classList.add('embedded');
+      try {
+        if (window.parent !== window && window.parent.innerWidth >= 851) {
+          document.body.classList.add('embedded-fit');
+        }
+      } catch (_) {}
+    }
 
     const ICONS = {
       calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/>'
