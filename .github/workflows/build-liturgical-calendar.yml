@@ -35,6 +35,7 @@ jobs:
           git add data/liturgical-calendar-2026-2027.json
           if ! git diff --cached --quiet; then
             git commit -m "data: import official TGP Hanoi liturgical calendar"
+            git pull --rebase origin main
             git push
           else
             echo "Calendar data unchanged."
