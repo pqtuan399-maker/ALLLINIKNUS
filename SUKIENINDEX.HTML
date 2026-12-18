@@ -455,7 +455,7 @@
     counterScript.async = false;
     let counterResolved = false;
     const counterObserver = new MutationObserver(() => {
-      const hasNumber = el => /\\d/.test((el.textContent || '').replace(/[—–-]/g, ''));
+      const hasNumber = el => /\d/.test((el.textContent || '').replace(/[—–-]/g, ''));
       if (hasNumber(visitCounter) && hasNumber(activeCounter)) {
         counterResolved = true;
         counterStatus.dataset.status = 'live';
@@ -468,7 +468,7 @@
     counterScript.onload = () => {
       window.setTimeout(() => {
         if (!counterResolved) {
-          const hasNumber = el => /\\d/.test((el.textContent || '').replace(/[—–-]/g, ''));
+          const hasNumber = el => /\d/.test((el.textContent || '').replace(/[—–-]/g, ''));
           if (hasNumber(visitCounter) || hasNumber(activeCounter)) {
             counterStatus.dataset.status = 'live';
             counterStatus.textContent = 'Đã tải bộ đếm • đang chờ đồng bộ số liệu';
