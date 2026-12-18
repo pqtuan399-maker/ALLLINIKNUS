@@ -141,13 +141,15 @@
       fill:none;stroke:#168b83;stroke-width:1.9;
       stroke-linecap:round;stroke-linejoin:round;
     }
-    .nus-counter-card .counterapi{
+    .nus-counter-value{
       display:flex;align-items:center;justify-content:flex-start;
-      min-height:34px!important;
-      color:#173d5c;font-size:16px;font-weight:900;
+      min-height:34px;
+      color:#173d5c;font-size:20px;font-weight:950;
+      line-height:1.2;letter-spacing:.025em;
     }
-    .nus-counter-card .counterapi a{
-      color:#173d5c!important;text-decoration:none!important;
+    .nus-counter-status{
+      margin:3px 0 0;color:#71808a;
+      font-size:9px;font-style:italic;line-height:1.35;
     }
     .nus-developer-title svg{stroke:#b27b29}
     .nus-developer-name{
@@ -163,7 +165,8 @@
       .nus-bottom-meta{gap:7px}
       .nus-counter-card,.nus-developer-card{min-height:76px;padding:10px}
       .nus-counter-title,.nus-developer-title{font-size:9px;gap:6px}
-      .nus-counter-card .counterapi{font-size:14px}
+      .nus-counter-value{font-size:18px}
+      .nus-counter-status{font-size:8px}
       .nus-developer-name{font-size:10px}
       .nus-developer-contact{font-size:9px}
     }
@@ -308,7 +311,7 @@
     youtubePanel.append(youtubeHeading, youtubeActions);
     document.getElementById('events').append(youtubePanel);
 
-    // Bộ đếm hiển thị cạnh thông tin nhà phát triển.
+    // Bộ đếm tổng lượt truy cập và thông tin nhà phát triển.
     const bottomMeta = element('section', 'nus-bottom-meta');
     bottomMeta.setAttribute('aria-label', 'Thông tin lượt truy cập và nhà phát triển');
 
@@ -320,19 +323,12 @@
     eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
     counterTitle.append(eyeIcon, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
 
-    // Theo cú pháp nhúng chính thức của CounterAPI.com.
-    const visitCounter = element('div', 'counterapi', 'Đang tải...');
-    visitCounter.setAttribute('key', 'homepage');
-    visitCounter.setAttribute('behavior', 'view');
-    visitCounter.setAttribute('startNumber', '3');
-    visitCounter.setAttribute('label', 'lượt truy cập');
-    visitCounter.setAttribute('icon', 'eye');
-    visitCounter.setAttribute('noLink', 'true');
-    visitCounter.setAttribute('color', '#173d5c');
-    visitCounter.setAttribute('bg', 'rgba(255,255,255,.88)');
-    visitCounter.setAttribute('iconColor', '#168b83');
-    visitCounter.style.minHeight = '44px';
-    counterCard.append(counterTitle, visitCounter);
+    const visitCounter = element('div', 'nus-counter-value', 'ĐANG KẾT NỐI...');
+    visitCounter.id = 'nus-counter-value';
+    visitCounter.setAttribute('aria-live', 'polite');
+    const visitStatus = element('p', 'nus-counter-status', 'Số lượt truy cập toàn trang ALL LINK NUS');
+    visitStatus.id = 'nus-counter-status';
+    counterCard.append(counterTitle, visitCounter, visitStatus);
 
     const developerCard = element('div', 'nus-developer-card');
     const developerTitle = element('div', 'nus-developer-title');
@@ -347,6 +343,23 @@
 
     bottomMeta.append(counterCard, developerCard);
     document.getElementById('events').append(bottomMeta);
+
+    // Gọi CounterAPI trực tiếp qua JSONP: mỗi lần mở trang/iframe gửi một lượt xem.
+    // startNumber=3 là mốc ban đầu; các lượt truy cập thực tế được cộng tiếp.
+    window.nusCounterLoaded = function (response) {
+      const output = document.getElementById('nus-counter-value');
+      const status = document.getElementById('nus-counter-status');
+      if (!output) return;
+
+      const count = response && Number(response.value);
+      if (response && response.value !== undefined && Number.isFinite(count)) {
+        output.textContent = (count + 0).toLocaleString('vi-VN');
+        if (status) status.textContent = 'Đã cập nhật số lượt truy cập';
+      } else {
+        output.textContent = 'CHƯA CÓ SỐ LIỆU';
+        if (status) status.textContent = 'Dịch vụ chưa trả về dữ liệu hợp lệ';
+      }
+    };
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
@@ -364,6 +377,19 @@
       reportHeight();
     }
   </script>
-  <script async src="https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus"></script>
+  <script>
+    (function () {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://counterapi.com/api/pqtuan399-maker-github-io-alllinknus/view/homepage?callback=nusCounterLoaded&startNumber=3';
+      script.onerror = function () {
+        var output = document.getElementById('nus-counter-value');
+        var status = document.getElementById('nus-counter-status');
+        if (output) output.textContent = 'KHÔNG KẾT NỐI';
+        if (status) status.textContent = 'Không tải được dịch vụ đếm lượt. Hãy thử tải lại trang.';
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
 </body>
 </html>
