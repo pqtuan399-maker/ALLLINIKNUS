@@ -420,6 +420,8 @@
     let firstAttemptDone = false;
     let totalReady = false;
     let activeReady = false;
+    let presenceSessionCount = 0;
+    let presenceUidCount = 0;
 
     try {
       alreadyCounted = localStorage.getItem(browserMarker) === '1';
@@ -431,13 +433,15 @@
     function updateCounterStatus() {
       if (totalReady && activeReady) {
         counterStatus.dataset.status = 'live';
-        counterStatus.textContent = 'Đã kết nối • lượt truy cập tính một lần mỗi trình duyệt; online realtime qua Firebase';
+        counterStatus.textContent = 'Realtime • ' + presenceSessionCount +
+          ' phiên / ' + presenceUidCount + ' mã trình duyệt';
       } else if (totalReady) {
         counterStatus.dataset.status = 'warning';
         counterStatus.textContent = 'Tổng lượt đã kết nối • số online chưa phản hồi';
       } else if (activeReady) {
         counterStatus.dataset.status = 'warning';
-        counterStatus.textContent = 'Online đã kết nối • tổng lượt chưa phản hồi';
+        counterStatus.textContent = 'Online • ' + presenceSessionCount +
+          ' phiên / ' + presenceUidCount + ' mã trình duyệt • tổng lượt chưa phản hồi';
       }
     }
 
@@ -557,6 +561,8 @@
           }
         });
 
+        presenceSessionCount = sessionCount;
+        presenceUidCount = uidCount;
         activeCounter.textContent = new Intl.NumberFormat('vi-VN').format(sessionCount);
         activeCounter.dataset.status = 'live';
         activeCounter.title = sessionCount + ' phiên đang mở trên ' + uidCount + ' mã trình duyệt Firebase';
