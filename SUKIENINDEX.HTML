@@ -1508,7 +1508,12 @@ html,body{width:100%;min-width:0;max-width:100%}
     if (embedded) {
       document.body.classList.add('embedded');
       try {
-        if (window.parent !== window && window.parent.innerWidth >= 851) {
+        // Fit the three zones into one viewport only when both width and
+        // height can support the calendar. Short landscape screens use the
+        // natural document flow and the parent iframe's scroll area instead.
+        if (window.parent !== window &&
+            window.parent.innerWidth >= 851 &&
+            window.parent.innerHeight >= 561) {
           document.body.classList.add('embedded-fit');
         }
       } catch (_) {}
