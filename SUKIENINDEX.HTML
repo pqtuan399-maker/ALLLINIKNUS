@@ -1243,18 +1243,18 @@ html,body{width:100%;min-width:0;max-width:100%}
     grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0;gap:clamp(6px,.65vw,10px)!important;
   }
   body.embedded-fit .events>#nus-bottom-meta>.nus-counter-card,
-  body.embedded .events>#nus-bottom-meta>.nus-developer-card{min-height:clamp(92px,12vh,118px);height:100%}
+  body.embedded-fit .events>#nus-bottom-meta>.nus-developer-card{min-height:clamp(92px,12vh,118px);height:100%}
   body.embedded-fit .events>.event .event-title{font-size:clamp(8px,1vw,12px)!important;line-height:1.14!important}
   body.embedded-fit .events>.liturgical-calendar .liturgical-header{flex-wrap:nowrap}
   body.embedded-fit .events>.liturgical-calendar .liturgical-content{overflow:hidden}
 }
 @media(max-height:560px) and (min-width:350px){
-  body.embedded main.shell{padding:4px!important}
-  body.embedded .events{gap:5px!important}
-  body.embedded .events>#nus-bottom-meta>.nus-counter-card,
-  body.embedded .events>#nus-bottom-meta>.nus-developer-card{min-height:82px;padding:5px}
-  body.embedded .events>.liturgical-calendar .liturgical-content{padding:3px}
-  body.embedded .events>.liturgical-calendar .liturgical-footer{padding:3px 4px}
+  body.embedded-fit main.shell{padding:4px!important}
+  body.embedded-fit .events{gap:5px!important}
+  body.embedded-fit .events>#nus-bottom-meta>.nus-counter-card,
+  body.embedded-fit .events>#nus-bottom-meta>.nus-developer-card{min-height:82px;padding:5px}
+  body.embedded-fit .events>.liturgical-calendar .liturgical-content{padding:3px}
+  body.embedded-fit .events>.liturgical-calendar .liturgical-footer{padding:3px 4px}
 }
 @media(prefers-reduced-motion:reduce){.liturgical-hover-card{scroll-behavior:auto}}
 </style>
