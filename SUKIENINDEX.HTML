@@ -1731,7 +1731,7 @@ html,body{width:100%;min-width:0;max-width:100%}
           const readingList = element('div', 'liturgical-hover-readings');
           readings.forEach(value => readingList.append(element('p', '', value)));
           liturgicalHoverCard.append(readingList);
-          if (day.sourceUrl && /^https:\/\/www\.tonggiaophanhanoi\.org\//i.test(day.sourceUrl)) {
+          if (day.sourceUrl && /^https:\/\/(?:www\.)?tonggiaophanhanoi\.org\//i.test(day.sourceUrl)) {
             const sourceLink = element('a', 'liturgical-hover-readings-link', 'MỞ BÀI ĐỌC ĐẦY ĐỦ TRÊN TGP HÀ NỘI ↗');
             sourceLink.href = day.sourceUrl;
             sourceLink.target = '_blank';
