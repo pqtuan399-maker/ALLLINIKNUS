@@ -156,6 +156,13 @@
       line-height:1.2;letter-spacing:.02em;
       font-variant-numeric:tabular-nums;
     }
+    .nus-counter-status{
+      min-height:14px;margin:3px 0 0;
+      color:#647783;font-size:9px;font-weight:650;
+      line-height:1.35;letter-spacing:.01em;
+    }
+    .nus-counter-status[data-status="live"]{color:#078b83}
+    .nus-counter-status[data-status="offline"]{color:#b44742}
     .nus-developer-title svg{stroke:#b27b29}
     .nus-developer-name{
       margin:0;color:#173d5c;
@@ -375,7 +382,9 @@
     visitCounter.style.minHeight = '44px';
     visitCounter.setAttribute('aria-live', 'polite');
     visitCounter.setAttribute('aria-label', 'Tổng lượt truy cập, tính từ 300 lượt');
-    counterCard.append(counterTitle, visitCounter);
+    const counterStatus = element('p', 'nus-counter-status', 'Đang kiểm tra kết nối…');
+    counterStatus.setAttribute('aria-live', 'polite');
+    counterCard.append(counterTitle, visitCounter, counterStatus);
 
     const developerCard = element('div', 'nus-developer-card');
     const developerTitle = element('div', 'nus-developer-title');
@@ -409,6 +418,8 @@
         new Intl.NumberFormat('vi-VN').format(Math.floor(total)) + '+';
       visitCounter.dataset.status = 'live';
       visitCounter.title = 'Lượt khách truy cập duy nhất';
+      counterStatus.dataset.status = 'live';
+      counterStatus.textContent = 'Đã đồng bộ • mỗi khách chỉ tính một lần';
     }
 
     function loadCounterJsonpFallback() {
@@ -428,6 +439,8 @@
       const fallbackTimer = window.setTimeout(() => {
         visitCounter.dataset.status = 'offline';
         visitCounter.title = 'Dịch vụ đếm lượt truy cập hiện chưa phản hồi.';
+        counterStatus.dataset.status = 'offline';
+        counterStatus.textContent = 'Chưa kết nối được dịch vụ đếm lượt';
         finish();
       }, 10000);
 
@@ -437,6 +450,8 @@
         } catch (_) {
           visitCounter.dataset.status = 'offline';
           visitCounter.title = 'Dịch vụ đếm lượt truy cập trả về dữ liệu không hợp lệ.';
+          counterStatus.dataset.status = 'offline';
+          counterStatus.textContent = 'Dữ liệu bộ đếm không hợp lệ';
         }
         finish();
       };
@@ -444,6 +459,8 @@
       fallbackScript.onerror = () => {
         visitCounter.dataset.status = 'offline';
         visitCounter.title = 'Không kết nối được dịch vụ đếm lượt truy cập.';
+        counterStatus.dataset.status = 'offline';
+        counterStatus.textContent = 'Không kết nối được dịch vụ đếm lượt';
         finish();
       };
 
@@ -453,6 +470,8 @@
     }
 
     async function loadVisitorCounter() {
+      counterStatus.dataset.status = 'loading';
+      counterStatus.textContent = 'Đang đồng bộ dữ liệu…';
       let abortTimer = 0;
       try {
         const controller = new AbortController();
