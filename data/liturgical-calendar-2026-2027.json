@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T14:04:35.539439+00:00",
+  "sourceReadAt": "2026-12-18T14:07:26.275149+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -3676,6 +3676,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (24/1) Thứ Hai tuần III mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-iii-mua-chay/",
           "cycle": "(24/1) Thứ Hai tuần III mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -3697,6 +3698,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (25/1) Thứ Ba tuần III mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-iii-mua-chay/",
           "cycle": "(25/1) Thứ Ba tuần III mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -3718,6 +3720,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (26/1) Thứ Tư tuần III mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-iii-mua-chay/",
           "cycle": "(26/1) Thứ Tư tuần III mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -3743,6 +3746,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (27/1) Thứ Năm tuần III mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-iii-mua-chay/",
           "cycle": "(27/1) Thứ Năm tuần III mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -3771,6 +3775,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (28/1) Thứ Sáu tuần III mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-iii-mua-chay/",
           "cycle": "(28/1) Thứ Sáu tuần III mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -3829,6 +3834,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (29/1) Thứ Bảy tuần III mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-iii-mua-chay/",
           "cycle": "(29/1) Thứ Bảy tuần III mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -3857,6 +3863,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (30/1) Chúa Nhật IV Mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-iv-mua-chay-nam-b/",
           "cycle": "(30/1) Chúa Nhật IV Mùa Chay",
           "rank": "Chúa Nhật",
           "color": "Hồng",
@@ -3991,6 +3998,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (1/2) Thứ Hai tuần IV mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-iv-mua-chay/",
           "cycle": "(1/2) Thứ Hai tuần IV mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4016,6 +4024,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (2/2) Thứ Ba tuần IV mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-iv-mua-chay/",
           "cycle": "(2/2) Thứ Ba tuần IV mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4041,6 +4050,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (3/2) Thứ Tư tuần IV mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-iv-mua-chay/",
           "cycle": "(3/2) Thứ Tư tuần IV mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4062,6 +4072,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (4/2) Thứ Năm tuần IV mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-iv-mua-chay/",
           "cycle": "(4/2) Thứ Năm tuần IV mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4090,6 +4101,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (5/2) Thứ Sáu tuần IV mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-iv-mua-chay/",
           "cycle": "(5/2) Thứ Sáu tuần IV mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4111,6 +4123,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (6/2) Thứ Bảy tuần IV mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-iv-mua-chay/",
           "cycle": "(6/2) Thứ Bảy tuần IV mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4132,6 +4145,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (7/2) Chúa Nhật V Mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-v-mua-chay-nam-b/",
           "cycle": "(7/2) Chúa Nhật V Mùa Chay",
           "rank": "Chúa Nhật",
           "color": "Tím",
@@ -4266,6 +4280,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (8/2) Thứ Hai tuần V mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-v-mua-chay/",
           "cycle": "(8/2) Thứ Hai tuần V mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4287,6 +4302,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (9/2) Thứ Ba tuần V mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-v-mua-chay/",
           "cycle": "(9/2) Thứ Ba tuần V mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4308,6 +4324,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (10/2) Thứ Tư tuần V mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-v-mua-chay/",
           "cycle": "(10/2) Thứ Tư tuần V mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4333,6 +4350,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (11/2) Thứ Năm tuần V mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-v-mua-chay/",
           "cycle": "(11/2) Thứ Năm tuần V mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4361,6 +4379,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (12/2) Thứ Sáu tuần V mùa Chay",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/ngay-19-3-thanh-giuse-ban-tram-nam-duc-trinh-nu-maria/",
           "cycle": "(12/2) Thứ Sáu tuần V mùa Chay",
           "rank": "Trọng",
           "color": "Trắng",
@@ -4437,6 +4456,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (13/2) Thứ Bảy tuần V mùa Chay",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-v-mua-chay/",
           "cycle": "(13/2) Thứ Bảy tuần V mùa Chay",
           "rank": "Thường",
           "color": "Tím",
@@ -4480,6 +4500,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (14/2) CHÚA NHẬT LỄ LÁ",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/bai-doc-thanh-le-moi-ngay/chua-nhat-le-la-nam-b/",
           "cycle": "(14/2) CHÚA NHẬT LỄ LÁ",
           "rank": "Chúa Nhật",
           "color": "Đỏ",
@@ -4586,6 +4607,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (15/2) Thứ Hai tuần thánh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-hai-tuan-thanh/",
           "cycle": "(15/2) Thứ Hai tuần thánh",
           "rank": "Tuần thánh",
           "color": "Tím",
@@ -4614,6 +4636,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (16/2) Thứ Ba tuần thánh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-ba-tuan-thanh/",
           "cycle": "(16/2) Thứ Ba tuần thánh",
           "rank": "Tuần thánh",
           "color": "Tím",
@@ -4648,6 +4671,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (17/2) Thứ Tư tuần thánh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-tu-tuan-thanh/",
           "cycle": "(17/2) Thứ Tư tuần thánh",
           "rank": "Tuần thánh",
           "color": "Tím",
@@ -4682,6 +4706,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (18/2) Thứ Năm tuần thánh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-nam-tuan-thanh/",
           "cycle": "(18/2) Thứ Năm tuần thánh",
           "rank": "Tiệc ly",
           "color": "Trắng",
@@ -4880,6 +4905,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (19/2) Thứ Sáu tuần thánh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-sau-tuan-thanh/",
           "cycle": "(19/2) Thứ Sáu tuần thánh",
           "rank": "Tuần thánh",
           "color": "Đỏ",
@@ -5003,6 +5029,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (20/2) Thứ Bảy tuần thánh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-bay-tuan-thanh-canh-thuc-vuot-qua/#a2",
           "cycle": "(20/2) Thứ Bảy tuần thánh",
           "rank": "Canh thức vượt qua",
           "color": "Trắng",
@@ -5238,6 +5265,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (21/2) Chúa Nhật Phục Sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-phuc-sinh-nam-b/",
           "cycle": "(21/2) Chúa Nhật Phục Sinh",
           "rank": "Trọng",
           "color": "Trắng",
@@ -5363,6 +5391,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (22/2) Thứ Hai tuần Bát nhật Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-bat-nhat-phuc-sinh/",
           "cycle": "(22/2) Thứ Hai tuần Bát nhật Phục sinh",
           "rank": "Bát nhật Phục sinh",
           "color": "Trắng",
@@ -5391,6 +5420,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (23/2) Thứ Ba tuần Bát Nhật Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-bat-nhat-phuc-sinh/",
           "cycle": "(23/2) Thứ Ba tuần Bát Nhật Phục sinh",
           "rank": "Bát nhật Phục sinh",
           "color": "Trắng",
@@ -5412,6 +5442,7 @@
         {
           "day": 31,
           "heading": "Ngày 31 (24/2) Thứ Tư tuần Bát Nhật Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-bat-nhat-phuc-sinh/",
           "cycle": "(24/2) Thứ Tư tuần Bát Nhật Phục sinh",
           "rank": "Bát nhật Phục sinh",
           "color": "Trắng",
@@ -5447,8 +5478,7 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-ba-2027/"
+      }
     },
     {
       "year": 2027,
@@ -5468,6 +5498,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (25/2) Thứ Năm tuần Bát Nhật Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-bat-nhat-phuc-sinh/",
           "cycle": "(25/2) Thứ Năm tuần Bát Nhật Phục sinh",
           "rank": "Bát nhật Phục sinh",
           "color": "Trắng",
@@ -5493,6 +5524,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (26/2) Thứ Sáu tuần Bát Nhật Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-bat-nhat-phuc-sinh/",
           "cycle": "(26/2) Thứ Sáu tuần Bát Nhật Phục sinh",
           "rank": "Bát nhật Phục sinh",
           "color": "Trắng",
@@ -5530,6 +5562,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (27/2) Thứ Bảy tuần Bát Nhật Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-bat-nhat-phuc-sinh/",
           "cycle": "(27/2) Thứ Bảy tuần Bát Nhật Phục sinh",
           "rank": "Bát nhật Phục sinh",
           "color": "Trắng",
@@ -5558,6 +5591,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (28/2) Chúa Nhật II Phục Sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-ii-phuc-sinh-b-chua-nhat-long-chua-thuong-xot/",
           "cycle": "(28/2) Chúa Nhật II Phục Sinh",
           "rank": "Chúa Nhật",
           "color": "Trắng",
@@ -5636,6 +5670,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (29/2) Thứ Hai sau Chúa Nhật II Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-sau-chua-nhat-ii-phuc-sinh/",
           "cycle": "(29/2) Thứ Hai sau Chúa Nhật II Phục sinh",
           "rank": "Trọng",
           "color": "Trắng",
@@ -5688,6 +5723,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (30/2) Thứ Ba sau Chúa Nhật II Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-sau-chua-nhat-ii-phuc-sinh/",
           "cycle": "(30/2) Thứ Ba sau Chúa Nhật II Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5716,6 +5752,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (1/3) Thứ Tư sau Chúa Nhật II Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-sau-chua-nhat-ii-phuc-sinh/",
           "cycle": "(1/3) Thứ Tư sau Chúa Nhật II Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5753,6 +5790,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (2/3) Thứ Năm sau Chúa Nhật II Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-sau-chua-nhat-ii-phuc-sinh/",
           "cycle": "(2/3) Thứ Năm sau Chúa Nhật II Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5774,6 +5812,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (3/3) Thứ Sáu sau Chúa Nhật II Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-sau-chua-nhat-ii-phuc-sinh/",
           "cycle": "(3/3) Thứ Sáu sau Chúa Nhật II Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5795,6 +5834,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (4/3) Thứ Bảy sau Chúa Nhật II Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-ii-phuc-sinh/",
           "cycle": "(4/3) Thứ Bảy sau Chúa Nhật II Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5816,6 +5856,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (5/3) Chúa Nhật III Phục Sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-iii-phuc-sinh-nam-b/",
           "cycle": "(5/3) Chúa Nhật III Phục Sinh",
           "rank": "Chúa Nhật",
           "color": "Trắng",
@@ -5927,6 +5968,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (6/3) Thứ Hai sau Chúa nhật III Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-sau-chua-nhat-iii-phuc-sinh/",
           "cycle": "(6/3) Thứ Hai sau Chúa nhật III Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5948,6 +5990,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (7/3) Thứ Ba sau Chúa Nhật III Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-sau-chua-nhat-iii-phuc-sinh/",
           "cycle": "(7/3) Thứ Ba sau Chúa Nhật III Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5973,6 +6016,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (8/3) Thứ Tư sau Chúa Nhật III Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-sau-chua-nhat-iii-phuc-sinh/",
           "cycle": "(8/3) Thứ Tư sau Chúa Nhật III Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -5994,6 +6038,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (9/3) Thứ Năm sau Chúa Nhật III Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-sau-chua-nhat-iii-phuc-sinh/",
           "cycle": "(9/3) Thứ Năm sau Chúa Nhật III Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6015,6 +6060,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (10/3) Thứ Sáu sau Chúa Nhật III Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-sau-chua-nhat-iii-phuc-sinh/",
           "cycle": "(10/3) Thứ Sáu sau Chúa Nhật III Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6036,6 +6082,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (11/3) Thứ Bảy sau Chúa Nhật III Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-sau-chua-nhat-iii-phuc-sinh/",
           "cycle": "(11/3) Thứ Bảy sau Chúa Nhật III Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6057,6 +6104,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (12/3) Chúa Nhật IV Phục Sinh – Chúa Chiên Lành",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-iv-phuc-sinh-b-chua-chien-lanh/",
           "cycle": "(12/3) Chúa Nhật IV Phục Sinh – Chúa Chiên Lành",
           "rank": "Chúa Nhật",
           "color": "Trắng",
@@ -6180,6 +6228,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (13/3) Thứ Hai sau Chúa Nhật IV Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-sau-chua-nhat-iv-phuc-sinh/",
           "cycle": "(13/3) Thứ Hai sau Chúa Nhật IV Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6201,6 +6250,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (14/3) Thứ Ba sau Chúa Nhật IV Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-sau-chua-nhat-iv-phuc-sinh/",
           "cycle": "(14/3) Thứ Ba sau Chúa Nhật IV Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6222,6 +6272,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (15/3) Thứ Tư sau Chúa Nhật IV Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-sau-chua-nhat-iv-phuc-sinh/",
           "cycle": "(15/3) Thứ Tư sau Chúa Nhật IV Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6250,6 +6301,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (16/3) Thứ Năm sau Chúa Nhật IV Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-sau-chua-nhat-iv-phuc-sinh/",
           "cycle": "(16/3) Thứ Năm sau Chúa Nhật IV Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6271,6 +6323,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (17/3) Thứ Sáu sau Chúa nhật IV Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-sau-chua-nhat-iv-phuc-sinh/",
           "cycle": "(17/3) Thứ Sáu sau Chúa nhật IV Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6299,6 +6352,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (18/3) Thứ Bảy sau Chúa Nhật IV Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-sau-chua-nhat-iv-phuc-sinh/",
           "cycle": "(18/3) Thứ Bảy sau Chúa Nhật IV Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6327,6 +6381,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (19/3) Chúa Nhật V Phục Sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-v-phuc-sinh-nam-b/",
           "cycle": "(19/3) Chúa Nhật V Phục Sinh",
           "rank": "Chúa Nhật",
           "color": "Trắng",
@@ -6407,6 +6462,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (20/3) Thứ Hai sau Chúa Nhật V Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-sau-chua-nhat-v-phuc-sinh/",
           "cycle": "(20/3) Thứ Hai sau Chúa Nhật V Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6428,6 +6484,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (21/3) Thứ Ba sau Chúa Nhật V Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-sau-chua-nhat-v-phuc-sinh/",
           "cycle": "(21/3) Thứ Ba sau Chúa Nhật V Phục sinh",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -6456,6 +6513,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (22/3) Thứ Tư sau Chúa Nhật V Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-sau-chua-nhat-v-phuc-sinh/",
           "cycle": "(22/3) Thứ Tư sau Chúa Nhật V Phục sinh",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -6508,6 +6566,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (23/3) Thứ Năm sau Chúa Nhật V Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-sau-chua-nhat-v-phuc-sinh/",
           "cycle": "(23/3) Thứ Năm sau Chúa Nhật V Phục sinh",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -6544,6 +6603,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (24/3) Thứ Sáu sau Chúa Nhật V Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-sau-chua-nhat-v-phuc-sinh/",
           "cycle": "(24/3) Thứ Sáu sau Chúa Nhật V Phục sinh",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -6581,8 +6641,7 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-tu-2027/"
+      }
     },
     {
       "year": 2027,
@@ -6604,6 +6663,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (25/3) Thứ Bảy sau Chúa Nhật V Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-sau-chua-nhat-v-phuc-sinh/",
           "cycle": "(25/3) Thứ Bảy sau Chúa Nhật V Phục sinh",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -6685,6 +6745,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (26/3) Chúa Nhật VI Phục Sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-vi-phuc-sinh-nam-b/",
           "cycle": "(26/3) Chúa Nhật VI Phục Sinh",
           "rank": "Chúa Nhật",
           "color": "Trắng",
@@ -6784,6 +6845,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (27/3) Thứ Hai sau Chúa Nhật VI Phục sinh",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/chua-thanh-than-2/",
           "cycle": "(27/3) Thứ Hai sau Chúa Nhật VI Phục sinh",
           "rank": "Kính",
           "color": "Đỏ",
@@ -6809,6 +6871,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (28/3) Thứ Ba sau Chúa Nhật VI Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-sau-chua-nhat-vi-phuc-sinh/",
           "cycle": "(28/3) Thứ Ba sau Chúa Nhật VI Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6830,6 +6893,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (29/3) Thứ Tư sau Chúa Nhật VI Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-sau-chua-nhat-vi-phuc-sinh/",
           "cycle": "(29/3) Thứ Tư sau Chúa Nhật VI Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6861,6 +6925,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (1/4) Thứ Năm sau Chúa Nhật VI Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-sau-chua-nhat-vi-phuc-sinh/",
           "cycle": "(1/4) Thứ Năm sau Chúa Nhật VI Phục sinh",
           "rank": "Trọng",
           "color": "Trắng",
@@ -6928,6 +6993,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (2/4) Thứ Sáu sau Chúa Nhật VI Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-sau-chua-nhat-vi-phuc-sinh/",
           "cycle": "(2/4) Thứ Sáu sau Chúa Nhật VI Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6949,6 +7015,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (3/4) Thứ Bảy sau Chúa Nhật VI Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-sau-chua-nhat-vi-phuc-sinh/",
           "cycle": "(3/4) Thứ Bảy sau Chúa Nhật VI Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -6989,6 +7056,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (4/4) Chúa Nhật VII Phục Sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-vii-phuc-sinh-nam-b/",
           "cycle": "(4/4) Chúa Nhật VII Phục Sinh",
           "rank": "Chúa Nhật",
           "color": "Trắng",
@@ -7088,6 +7156,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (5/4) Thứ Hai sau Chúa Nhật VII Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-sau-chua-nhat-vii-phuc-sinh/",
           "cycle": "(5/4) Thứ Hai sau Chúa Nhật VII Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -7116,6 +7185,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (6/4) Thứ Ba sau Chúa Nhật VII Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-sau-chua-nhat-vii-phuc-sinh/",
           "cycle": "(6/4) Thứ Ba sau Chúa Nhật VII Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -7144,6 +7214,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (7/4) Thứ Tư sau Chúa Nhật VII Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-sau-chua-nhat-vii-phuc-sinh/",
           "cycle": "(7/4) Thứ Tư sau Chúa Nhật VII Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -7172,6 +7243,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (8/4) Thứ Năm sau Chúa Nhật VII Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-sau-chua-nhat-vii-phuc-sinh/",
           "cycle": "(8/4) Thứ Năm sau Chúa Nhật VII Phục sinh",
           "rank": "Thường",
           "color": "Trắng",
@@ -7197,6 +7269,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (9/4) Thứ Sáu sau Chúa Nhật VII Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-sau-chua-nhat-vii-phuc-sinh/",
           "cycle": "(9/4) Thứ Sáu sau Chúa Nhật VII Phục sinh",
           "rank": "Kính",
           "color": "Đỏ",
@@ -7225,6 +7298,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (10/4) Thứ Bảy sau Chúa Nhật VII Phục sinh",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-sau-chua-nhat-vii-phuc-sinh/",
           "cycle": "(10/4) Thứ Bảy sau Chúa Nhật VII Phục sinh",
           "rank": "Trọng",
           "color": "Đỏ",
@@ -7307,6 +7381,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (11/4) Chúa Nhật Chúa Thánh Thần Hiện Xuống",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/chua-nhat-chua-thanh-than-hien-xuong/",
           "cycle": "(11/4) Chúa Nhật Chúa Thánh Thần Hiện Xuống",
           "rank": "Trọng",
           "color": "Đỏ",
@@ -7415,6 +7490,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (12/4) Thứ Hai tuần VII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-vii-thuong-nien/",
           "cycle": "(12/4) Thứ Hai tuần VII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -7449,6 +7525,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (13/4) Thứ Ba tuần VII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-vii-thuong-nien/",
           "cycle": "(13/4) Thứ Ba tuần VII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7483,6 +7560,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (14/4) Thứ Tư tuần VII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-vii-thuong-nien/",
           "cycle": "(14/4) Thứ Tư tuần VII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7504,6 +7582,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (15/4) Thứ Năm tuần VII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-vii-thuong-nien/",
           "cycle": "(15/4) Thứ Năm tuần VII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7529,6 +7608,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (16/4) Thứ Sáu tuần VII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-vii-thuong-nien/",
           "cycle": "(16/4) Thứ Sáu tuần VII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7557,6 +7637,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (17/4) Thứ Bảy tuần VII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-vii-thuong-nien/",
           "cycle": "(17/4) Thứ Bảy tuần VII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7594,6 +7675,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (18/4) Chúa Nhật VIII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-viii-thuong-nien-nam-b/",
           "cycle": "(18/4) Chúa Nhật VIII Thường Niên",
           "rank": "Trọng",
           "color": "Trắng",
@@ -7669,6 +7751,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (19/4) Thứ Hai tuần VIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-viii-thuong-nien/",
           "cycle": "(19/4) Thứ Hai tuần VIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7690,6 +7773,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (20/4) Thứ Ba tuần VIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-viii-thuong-nien/",
           "cycle": "(20/4) Thứ Ba tuần VIII Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
@@ -7730,6 +7814,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (21/4) Thứ Tư tuần VIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-viii-thuong-nien/",
           "cycle": "(21/4) Thứ Tư tuần VIII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -7770,6 +7855,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (22/4) Thứ Năm tuần VIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-viii-thuong-nien/",
           "cycle": "(22/4) Thứ Năm tuần VIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7798,6 +7884,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (23/4) Thứ Sáu tuần VIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-viii-thuong-nien/",
           "cycle": "(23/4) Thứ Sáu tuần VIII Thường niên",
           "rank": "Thường",
           "color": "",
@@ -7824,6 +7911,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (24/4) Thứ Bảy tuần VIII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-viii-thuong-nien/",
           "cycle": "(24/4) Thứ Bảy tuần VIII Thường Niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -7852,6 +7940,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (25/4) Chúa Nhật IX Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-ix-thuong-nien-nam-b/",
           "cycle": "(25/4) Chúa Nhật IX Thường Niên",
           "rank": "Trọng",
           "color": "Trắng",
@@ -7970,6 +8059,7 @@
         {
           "day": 31,
           "heading": "Ngày 31 (26/4) Thứ Hai tuần IX Thường niên",
+          "sourceUrl": "https://www.tonggiaophanhanoi.org/thu-hai-tuan-ix-thuong-nien/",
           "cycle": "(26/4) Thứ Hai tuần IX Thường niên",
           "rank": "Kính",
           "color": "Trắng",
@@ -8016,8 +8106,7 @@
         "rank": 31,
         "color": 30,
         "readings": 31
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-nam-2027/"
+      }
     },
     {
       "year": 2027,
@@ -8039,6 +8128,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (27/4) Thứ Ba tuần IX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-ix-thuong-nien/",
           "cycle": "(27/4) Thứ Ba tuần IX Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -8073,6 +8163,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (28/4) Thứ Tư tuần IX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-ix-thuong-nien/",
           "cycle": "(28/4) Thứ Tư tuần IX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8110,6 +8201,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (29/4) Thứ Năm tuần IX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-ix-thuong-nien/",
           "cycle": "(29/4) Thứ Năm tuần IX Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -8147,6 +8239,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (30/4) Thứ Sáu tuần IX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-ix-thuong-nien/",
           "cycle": "(30/4) Thứ Sáu tuần IX Thường niên",
           "rank": "Trọng",
           "color": "Trắng",
@@ -8226,6 +8319,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (1/5) Thứ Bảy tuần IX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-ix-thuong-nien/",
           "cycle": "(1/5) Thứ Bảy tuần IX Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -8280,6 +8374,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (2/5) Chúa Nhật X Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-x-thuong-nien-nam-b/",
           "cycle": "(2/5) Chúa Nhật X Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -8376,6 +8471,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (3/5) Thứ Hai tuần X Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-x-thuong-nien/",
           "cycle": "(3/5) Thứ Hai tuần X Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
@@ -8410,6 +8506,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (4/5) Thứ Ba tuần X Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-x-thuong-nien/",
           "cycle": "(4/5) Thứ Ba tuần X Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8431,6 +8528,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (5/5) Thứ Tư tuần X Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-x-thuong-nien/",
           "cycle": "(5/5) Thứ Tư tuần X Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8459,6 +8557,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (6/5) Thứ Năm tuần X Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-x-thuong-nien/",
           "cycle": "(6/5) Thứ Năm tuần X Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8480,6 +8579,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (7/5) Thứ Sáu tuần X Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-x-thuong-nien/",
           "cycle": "(7/5) Thứ Sáu tuần X Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -8511,6 +8611,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (8/5) Thứ Bảy tuần X Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-x-thuong-nien/",
           "cycle": "(8/5) Thứ Bảy tuần X Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8536,6 +8637,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (9/5) Chúa Nhật XI Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xi-thuong-nien-nam-b/",
           "cycle": "(9/5) Chúa Nhật XI Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -8656,6 +8758,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (10/5) Thứ Hai tuần XI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xi-thuong-nien/",
           "cycle": "(10/5) Thứ Hai tuần XI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8677,6 +8780,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (11/5) Thứ Ba tuần XI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xi-thuong-nien/",
           "cycle": "(11/5) Thứ Ba tuần XI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8698,6 +8802,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (12/5) Thứ Tư tuần XI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xi-thuong-nien/",
           "cycle": "(12/5) Thứ Tư tuần XI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8744,6 +8849,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (13/5) Thứ Năm tuần XI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xi-thuong-nien/",
           "cycle": "(13/5) Thứ Năm tuần XI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8772,6 +8878,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (14/5) Thứ Sáu tuần XI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xi-thuong-nien/",
           "cycle": "(14/5) Thứ Sáu tuần XI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8793,6 +8900,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (15/5) Thứ Bảy tuần XI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xi-thuong-nien/",
           "cycle": "(15/5) Thứ Bảy tuần XI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8821,6 +8929,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (16/5) Chúa Nhật XII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xii-thuong-nien-b/",
           "cycle": "(16/5) Chúa Nhật XII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -8905,6 +9014,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (17/5) Thứ Hai tuần XII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xii-thuong-nien/",
           "cycle": "(17/5) Thứ Hai tuần XII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -8933,6 +9043,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (18/5) Thứ Ba tuần XII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xii-thuong-nien/",
           "cycle": "(18/5) Thứ Ba tuần XII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -8967,6 +9078,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (19/5) Thứ Tư tuần XII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xii-thuong-nien/",
           "cycle": "(19/5) Thứ Tư tuần XII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9001,6 +9113,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (20/5) Thứ Năm tuần XII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xii-thuong-nien/",
           "cycle": "(20/5) Thứ Năm tuần XII Thường niên",
           "rank": "Trọng",
           "color": "Trắng",
@@ -9032,6 +9145,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (21/5) Thứ Sáu tuần XII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xii-thuong-nien/",
           "cycle": "(21/5) Thứ Sáu tuần XII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9053,6 +9167,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (22/5) Thứ Bảy tuần XII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xii-thuong-nien/",
           "cycle": "(22/5) Thứ Bảy tuần XII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9090,6 +9205,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (23/5) Chúa Nhật XIII Thường Niên – Năm B",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xiii-thuong-nien-nam-b/",
           "cycle": "(23/5) Chúa Nhật XIII Thường Niên – Năm B",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -9177,6 +9293,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (24/5) Thứ Hai tuần XIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xiii-thuong-nien/",
           "cycle": "(24/5) Thứ Hai tuần XIII Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -9229,6 +9346,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (25/5) Thứ Ba tuần XIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xiii-thuong-nien/",
           "cycle": "(25/5) Thứ Ba tuần XIII Thường niên",
           "rank": "Trọng",
           "color": "Đỏ",
@@ -9266,6 +9384,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (26/5) Thứ Tư tuần XIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xiii-thuong-nien/",
           "cycle": "(26/5) Thứ Tư tuần XIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9303,8 +9422,7 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-sau-2027/"
+      }
     },
     {
       "year": 2027,
@@ -9326,6 +9444,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (27/5) Thứ Năm tuần XIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xiii-thuong-nien/",
           "cycle": "(27/5) Thứ Năm tuần XIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9351,6 +9470,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (28/5) Thứ Sáu tuần XIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xiii-thuong-nien/",
           "cycle": "(28/5) Thứ Sáu tuần XIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9379,6 +9499,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (29/5) Thứ Bảy tuần XIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xiii-thuong-nien/",
           "cycle": "(29/5) Thứ Bảy tuần XIII Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -9416,6 +9537,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (1/6) Chúa Nhật XIV Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xiv-thuong-nien-nam-b/",
           "cycle": "(1/6) Chúa Nhật XIV Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -9480,6 +9602,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (2/6) Thứ Hai tuần XIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xiv-thuong-nien/",
           "cycle": "(2/6) Thứ Hai tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9508,6 +9631,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (3/6) Thứ Ba tuần XIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xiv-thuong-nien/",
           "cycle": "(3/6) Thứ Ba tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9538,6 +9662,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (4/6) Thứ Tư tuần XIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xiv-thuong-nien/",
           "cycle": "(4/6) Thứ Tư tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9563,6 +9688,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (5/6) Thứ Năm tuần XIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xiv-thuong-nien/",
           "cycle": "(5/6) Thứ Năm tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9584,6 +9710,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (6/6) Thứ Sáu tuần XIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xiv-thuong-nien/",
           "cycle": "(6/6) Thứ Sáu tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9612,6 +9739,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (7/6) Thứ Bảy tuần XIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xiv-thuong-nien/",
           "cycle": "(7/6) Thứ Bảy tuần XIV Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
@@ -9646,6 +9774,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (8/6) Chúa Nhật XV Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xv-thuong-nien-nam-b/",
           "cycle": "(8/6) Chúa Nhật XV Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -9713,6 +9842,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (9/6) Thứ Hai tuần XV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xv-thuong-nien/",
           "cycle": "(9/6) Thứ Hai tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9750,6 +9880,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (10/6) Thứ Ba tuần XV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xv-thuong-nien/",
           "cycle": "(10/6) Thứ Ba tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9775,6 +9906,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (11/6) Thứ Tư tuần XV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xv-thuong-nien/",
           "cycle": "(11/6) Thứ Tư tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9803,6 +9935,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (12/6) Thứ Năm tuần XV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xv-thuong-nien/",
           "cycle": "(12/6) Thứ Năm tuần XV Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -9834,6 +9967,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (13/6) Thứ Sáu tuần XV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xv-thuong-nien/",
           "cycle": "(13/6) Thứ Sáu tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9859,6 +9993,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (14/6) Thứ Bảy tuần XV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xv-thuong-nien/",
           "cycle": "(14/6) Thứ Bảy tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9884,6 +10019,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (15/6) Chúa Nhật XVI Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xvi-thuong-nien-nam-b/",
           "cycle": "(15/6) Chúa Nhật XVI Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -9969,6 +10105,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (16/6) Thứ Hai tuần XVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xvi-thuong-nien/",
           "cycle": "(16/6) Thứ Hai tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -9990,6 +10127,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (17/6) Thứ Ba tuần XVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xvi-thuong-nien/",
           "cycle": "(17/6) Thứ Ba tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10018,6 +10156,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (18/6) Thứ Tư tuần XVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xvi-thuong-nien/",
           "cycle": "(18/6) Thứ Tư tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10049,6 +10188,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (19/6) Thứ Năm tuần XVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xvi-thuong-nien/",
           "cycle": "(19/6) Thứ Năm tuần XVI Thường niên",
           "rank": "Kính",
           "color": "Trắng",
@@ -10080,6 +10220,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (20/6) Thứ Sáu tuần XVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xvi-thuong-nien/",
           "cycle": "(20/6) Thứ Sáu tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10105,6 +10246,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (21/6) Thứ Bảy tuần XVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xvi-thuong-nien/",
           "cycle": "(21/6) Thứ Bảy tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10133,6 +10275,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (22/6) Chúa Nhật XVII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xvii-thuong-nien-nam-b/",
           "cycle": "(22/6) Chúa Nhật XVII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -10194,6 +10337,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (23/6) Thứ Hai tuần XVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xvii-thuong-nien/",
           "cycle": "(23/6) Thứ Hai tuần XVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -10225,6 +10369,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (24/6) Thứ Ba tuần XVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xvii-thuong-nien/",
           "cycle": "(24/6) Thứ Ba tuần XVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10246,6 +10391,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (25/6) Thứ Tư tuần XVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xvii-thuong-nien/",
           "cycle": "(25/6) Thứ Tư tuần XVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10271,6 +10417,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (26/6) Thứ Năm tuần XVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xvii-thuong-nien/",
           "cycle": "(26/6) Thứ Năm tuần XVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -10302,6 +10449,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (27/6) Thứ Sáu tuần XVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xvii-thuong-nien/",
           "cycle": "(27/6) Thứ Sáu tuần XVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10330,6 +10478,7 @@
         {
           "day": 31,
           "heading": "Ngày 31 (28/6) Thứ Bảy tuần XVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xvii-thuong-nien/",
           "cycle": "(28/6) Thứ Bảy tuần XVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -10367,8 +10516,7 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-bay-2027/"
+      }
     },
     {
       "year": 2027,
@@ -10390,6 +10538,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (29/6) Chúa Nhật XVIII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xviii-thuong-nien-nam-b/",
           "cycle": "(29/6) Chúa Nhật XVIII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -10466,6 +10615,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (1/7) Thứ Hai tuần XVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xviii-thuong-nien/",
           "cycle": "(1/7) Thứ Hai tuần XVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10494,6 +10644,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (2/7) Thứ Ba tuần XVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xviii-thuong-nien/",
           "cycle": "(2/7) Thứ Ba tuần XVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10515,6 +10666,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (3/7) Thứ Tư tuần XVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xviii-thuong-nien/",
           "cycle": "(3/7) Thứ Tư tuần XVIII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -10549,6 +10701,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (4/7) Thứ Năm tuần XVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xviii-thuong-nien/",
           "cycle": "(4/7) Thứ Năm tuần XVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10577,6 +10730,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (5/7) Thứ Sáu tuần XVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xviii-thuong-nien/",
           "cycle": "(5/7) Thứ Sáu tuần XVIII Thường niên",
           "rank": "Kính",
           "color": "Trắng",
@@ -10611,6 +10765,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (6/7) Thứ Bảy tuần XVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xviii-thuong-nien/",
           "cycle": "(6/7) Thứ Bảy tuần XVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10642,6 +10797,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (7/7) Chúa Nhật XIX Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xix-thuong-nien-nam-b/",
           "cycle": "(7/7) Chúa Nhật XIX Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -10709,6 +10865,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (8/7) Thứ Hai tuần XIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xix-thuong-nien/",
           "cycle": "(8/7) Thứ Hai tuần XIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10737,6 +10894,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (9/7) Thứ Ba tuần XIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xix-thuong-nien/",
           "cycle": "(9/7) Thứ Ba tuần XIX Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -10768,6 +10926,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (10/7) Thứ Tư tuần XIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xix-thuong-nien/",
           "cycle": "(10/7) Thứ Tư tuần XIX Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -10796,6 +10955,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (11/7) Thứ Năm tuần XIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xix-thuong-nien/",
           "cycle": "(11/7) Thứ Năm tuần XIX Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
@@ -10827,6 +10987,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (12/7) Thứ Sáu tuần XIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xix-thuong-nien/",
           "cycle": "(12/7) Thứ Sáu tuần XIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10852,6 +11013,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (13/7) Thứ Bảy tuần XIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xix-thuong-nien/",
           "cycle": "(13/7) Thứ Bảy tuần XIX Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -10892,6 +11054,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (14/7) Chúa Nhật XX Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xx-thuong-nien-nam-b/",
           "cycle": "(14/7) Chúa Nhật XX Thường Niên",
           "rank": "Trọng",
           "color": "Trắng",
@@ -10962,6 +11125,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (15/7) Thứ Hai tuần XX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xx-thuong-nien/",
           "cycle": "(15/7) Thứ Hai tuần XX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -10990,6 +11154,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (16/7) Thứ Ba tuần XX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xx-thuong-nien/",
           "cycle": "(16/7) Thứ Ba tuần XX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11011,6 +11176,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (17/7) Thứ Tư tuần XX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xx-thuong-nien/",
           "cycle": "(17/7) Thứ Tư tuần XX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11032,6 +11198,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (18/7) Thứ Năm tuần XX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xx-thuong-nien/",
           "cycle": "(18/7) Thứ Năm tuần XX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11057,6 +11224,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (19/7) Thứ Sáu tuần XX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xx-thuong-nien/",
           "cycle": "(19/7) Thứ Sáu tuần XX Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11088,6 +11256,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (20/7) Thứ Bảy tuần XX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xx-thuong-nien/",
           "cycle": "(20/7) Thứ Bảy tuần XX Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11119,6 +11288,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (21/7) Chúa Nhật XXI Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxi-thuong-nien-nam-b/",
           "cycle": "(21/7) Chúa Nhật XXI Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -11186,6 +11356,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (22/7) Thứ Hai tuần XXI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxi-thuong-nien/",
           "cycle": "(22/7) Thứ Hai tuần XXI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11211,6 +11382,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (23/7) Thứ Ba tuần XXI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxi-thuong-nien/",
           "cycle": "(23/7) Thứ Ba tuần XXI Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -11242,6 +11414,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (24/7) Thứ Tư tuần XXI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxi-thuong-nien/",
           "cycle": "(24/7) Thứ Tư tuần XXI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11270,6 +11443,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (25/7) Thứ Năm tuần XXI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxi-thuong-nien/",
           "cycle": "(25/7) Thứ Năm tuần XXI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11291,6 +11465,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (26/7) Thứ Sáu tuần XXI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxi-thuong-nien/",
           "cycle": "(26/7) Thứ Sáu tuần XXI Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11319,6 +11494,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (27/7) Thứ Bảy tuần XXI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxi-thuong-nien/",
           "cycle": "(27/7) Thứ Bảy tuần XXI Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11347,6 +11523,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (28/7) Chúa Nhật XXII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxii-thuong-nien-nam-b/",
           "cycle": "(28/7) Chúa Nhật XXII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -11414,6 +11591,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (29/7) Thứ Hai tuần XXII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxii-thuong-nien/",
           "cycle": "(29/7) Thứ Hai tuần XXII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11435,6 +11613,7 @@
         {
           "day": 31,
           "heading": "Ngày 31 (30/7) Thứ Ba tuần XXII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxii-thuong-nien/",
           "cycle": "(30/7) Thứ Ba tuần XXII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11464,8 +11643,7 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-tam-2027/"
+      }
     },
     {
       "year": 2027,
@@ -11487,6 +11665,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (1/8) Thứ Tư tuần XXII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxii-thuong-nien/",
           "cycle": "(1/8) Thứ Tư tuần XXII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11512,6 +11691,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (2/8) Thứ Năm tuần XXII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxii-thuong-nien/",
           "cycle": "(2/8) Thứ Năm tuần XXII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11540,6 +11720,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (3/8) Thứ Sáu tuần XXII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxii-thuong-nien/",
           "cycle": "(3/8) Thứ Sáu tuần XXII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11571,6 +11752,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (4/8) Thứ Bảy tuần XXII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxii-thuong-nien/",
           "cycle": "(4/8) Thứ Bảy tuần XXII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11599,6 +11781,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (5/8) Chúa Nhật XXIII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxiii-thuong-nien-nam-b/",
           "cycle": "(5/8) Chúa Nhật XXIII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -11668,6 +11851,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (6/8) Thứ Hai tuần XXIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxiii-thuong-nien/",
           "cycle": "(6/8) Thứ Hai tuần XXIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11689,6 +11873,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (7/8) Thứ Ba tuần XXIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxiii-thuong-nien/",
           "cycle": "(7/8) Thứ Ba tuần XXIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11714,6 +11899,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (8/8) Thứ Tư tuần XXIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxiii-thuong-nien/",
           "cycle": "(8/8) Thứ Tư tuần XXIII Thường niên",
           "rank": "Kính",
           "color": "Trắng",
@@ -11745,6 +11931,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (9/8) Thứ Năm tuần XXIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxiii-thuong-nien/",
           "cycle": "(9/8) Thứ Năm tuần XXIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11773,6 +11960,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (10/8) Thứ Sáu tuần XXIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxiii-thuong-nien/",
           "cycle": "(10/8) Thứ Sáu tuần XXIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11794,6 +11982,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (11/8) Thứ Bảy tuần XXIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxiii-thuong-nien/",
           "cycle": "(11/8) Thứ Bảy tuần XXIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -11819,6 +12008,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (12/8) Chúa Nhật XXIV Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxiv-thuong-nien-nam-b/",
           "cycle": "(12/8) Chúa Nhật XXIV Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -11883,6 +12073,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (13/8) Thứ Hai tuần XXIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxiv-thuong-nien/",
           "cycle": "(13/8) Thứ Hai tuần XXIV Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11914,6 +12105,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (14/8) Thứ Ba tuần XXIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxiv-thuong-nien/",
           "cycle": "(14/8) Thứ Ba tuần XXIV Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -11942,6 +12134,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (15/8) Thứ Tư tuần XXIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxiv-thuong-nien/",
           "cycle": "(15/8) Thứ Tư tuần XXIV Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -11973,6 +12166,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (16/8) Thứ Năm tuần XXIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxiv-thuong-nien/",
           "cycle": "(16/8) Thứ Năm tuần XXIV Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -12006,6 +12200,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (17/8) Thứ Sáu tuần XXIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxiv-thuong-nien/",
           "cycle": "(17/8) Thứ Sáu tuần XXIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12037,6 +12232,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (18/8) Thứ Bảy tuần XXIV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxiv-thuong-nien/",
           "cycle": "(18/8) Thứ Bảy tuần XXIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12065,6 +12261,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (19/8) Chúa Nhật XXV Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxv-thuong-nien-nam-b/",
           "cycle": "(19/8) Chúa Nhật XXV Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -12129,6 +12326,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (20/8) Thứ Hai tuần XXV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxv-thuong-nien/",
           "cycle": "(20/8) Thứ Hai tuần XXV Thường niên",
           "rank": "Nhớ",
           "color": "Đỏ",
@@ -12160,6 +12358,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (21/8) Thứ Ba tuần XXV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxv-thuong-nien/",
           "cycle": "(21/8) Thứ Ba tuần XXV Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -12191,6 +12390,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (22/8) Thứ Tư tuần XXV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxv-thuong-nien/",
           "cycle": "(22/8) Thứ Tư tuần XXV Thường niên",
           "rank": "Nhớ",
           "color": "Xanh",
@@ -12212,6 +12412,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (23/8) Thứ Năm tuần XXV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxv-thuong-nien/",
           "cycle": "(23/8) Thứ Năm tuần XXV Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -12240,6 +12441,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (24/8) Thứ Sáu tuần XXV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxv-thuong-nien/",
           "cycle": "(24/8) Thứ Sáu tuần XXV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12261,6 +12463,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (25/8) Thứ Bảy tuần XXV Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxv-thuong-nien/",
           "cycle": "(25/8) Thứ Bảy tuần XXV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12286,6 +12489,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (26/8) Chúa Nhật XXVI Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxvi-thuong-nien-nam-b/",
           "cycle": "(26/8) Chúa Nhật XXVI Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -12347,6 +12551,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (27/8) Thứ Hai tuần XXVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxvi-thuong-nien/",
           "cycle": "(27/8) Thứ Hai tuần XXVI Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -12375,6 +12580,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (28/8) Thứ Ba tuần XXVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxvi-thuong-nien/",
           "cycle": "(28/8) Thứ Ba tuần XXVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12403,6 +12609,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (29/8) Thứ Tư tuần XXVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxvi-thuong-nien/",
           "cycle": "(29/8) Thứ Tư tuần XXVI Thường niên",
           "rank": "Kính",
           "color": "Trắng",
@@ -12434,6 +12641,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (1/9) Thứ Năm tuần XXVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxvi-thuong-nien/",
           "cycle": "(1/9) Thứ Năm tuần XXVI Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -12468,8 +12676,7 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-chin-2027/"
+      }
     },
     {
       "year": 2027,
@@ -12491,6 +12698,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (2/9) Thứ Sáu tuần XXVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxvi-thuong-nien/",
           "cycle": "(2/9) Thứ Sáu tuần XXVI Thường niên",
           "rank": "Kính",
           "color": "Trắng",
@@ -12528,6 +12736,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (3/9) Thứ Bảy tuần XXVI Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxvi-thuong-nien/",
           "cycle": "(3/9) Thứ Bảy tuần XXVI Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -12562,6 +12771,7 @@
         {
           "day": 3,
           "heading": "Ngày 03 (4/9) Chúa Nhật XXVII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxvii-thuong-nien-nam-b/",
           "cycle": "(4/9) Chúa Nhật XXVII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -12651,6 +12861,7 @@
         {
           "day": 4,
           "heading": "Ngày 04 (5/9) Thứ Hai tuần XXVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxvii-thuong-nien/",
           "cycle": "(5/9) Thứ Hai tuần XXVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -12679,6 +12890,7 @@
         {
           "day": 5,
           "heading": "Ngày 05 (6/9) Thứ Ba tuần XXVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxvii-thuong-nien/",
           "cycle": "(6/9) Thứ Ba tuần XXVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12707,6 +12919,7 @@
         {
           "day": 6,
           "heading": "Ngày 06 (7/9) Thứ Tư tuần XXVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxvii-thuong-nien/",
           "cycle": "(7/9) Thứ Tư tuần XXVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12735,6 +12948,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (8/9) Thứ Năm tuần XXVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxvii-thuong-nien/",
           "cycle": "(8/9) Thứ Năm tuần XXVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -12763,6 +12977,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (9/9) Thứ Sáu tuần XXVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxvii-thuong-nien/",
           "cycle": "(9/9) Thứ Sáu tuần XXVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12784,6 +12999,7 @@
         {
           "day": 9,
           "heading": "Ngày 09 (10/9) Thứ Bảy tuần XXVII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxvii-thuong-nien/",
           "cycle": "(10/9) Thứ Bảy tuần XXVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12815,6 +13031,7 @@
         {
           "day": 10,
           "heading": "Ngày 10 (11/9) Chúa Nhật XXVIII Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxviii-thuong-nien-nam-b/",
           "cycle": "(11/9) Chúa Nhật XXVIII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -12876,6 +13093,7 @@
         {
           "day": 11,
           "heading": "Ngày 11 (12/9) Thứ Hai tuần XXVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxviii-thuong-nien/",
           "cycle": "(12/9) Thứ Hai tuần XXVIII Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
@@ -12912,6 +13130,7 @@
         {
           "day": 12,
           "heading": "Ngày 12 (13/9) Thứ Ba tuần XXVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxviii-thuong-nien/",
           "cycle": "(13/9) Thứ Ba tuần XXVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12933,6 +13152,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (14/9) Thứ Tư tuần XXVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxviii-thuong-nien/",
           "cycle": "(14/9) Thứ Tư tuần XXVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12954,6 +13174,7 @@
         {
           "day": 14,
           "heading": "Ngày 14 (15/9) Thứ Năm tuần XXVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxviii-thuong-nien/",
           "cycle": "(15/9) Thứ Năm tuần XXVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -12979,6 +13200,7 @@
         {
           "day": 15,
           "heading": "Ngày 15 (16/9) Thứ Sáu tuần XXVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxviii-thuong-nien/",
           "cycle": "(16/9) Thứ Sáu tuần XXVIII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
@@ -13007,6 +13229,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (17/9) Thứ Bảy tuần XXVIII Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxviii-thuong-nien/",
           "cycle": "(17/9) Thứ Bảy tuần XXVIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13038,6 +13261,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (18/9) Chúa Nhật XXIX Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxix-thuong-nien-nam-b/",
           "cycle": "(18/9) Chúa Nhật XXIX Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -13120,6 +13344,7 @@
         {
           "day": 18,
           "heading": "Ngày 18 (19/9) Thứ Hai tuần XXIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxix-thuong-nien/",
           "cycle": "(19/9) Thứ Hai tuần XXIX Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -13151,6 +13376,7 @@
         {
           "day": 19,
           "heading": "Ngày 19 (20/9) Thứ Ba tuần XXIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxix-thuong-nien/",
           "cycle": "(20/9) Thứ Ba tuần XXIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13179,6 +13405,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (21/9) Thứ Tư tuần XXIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxix-thuong-nien/",
           "cycle": "(21/9) Thứ Tư tuần XXIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13200,6 +13427,7 @@
         {
           "day": 21,
           "heading": "Ngày 21 (22/9) Thứ Năm tuần XXIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxix-thuong-nien/",
           "cycle": "(22/9) Thứ Năm tuần XXIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13221,6 +13449,7 @@
         {
           "day": 22,
           "heading": "Ngày 22 (23/9) Thứ Sáu tuần XXIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxix-thuong-nien/",
           "cycle": "(23/9) Thứ Sáu tuần XXIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13251,6 +13480,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (24/9) Thứ Bảy tuần XXIX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxix-thuong-nien/",
           "cycle": "(24/9) Thứ Bảy tuần XXIX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13282,6 +13512,7 @@
         {
           "day": 24,
           "heading": "Ngày 24 (25/9) Chúa Nhật XXX Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxx-thuong-nien-nam-b/",
           "cycle": "(25/9) Chúa Nhật XXX Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -13346,6 +13577,7 @@
         {
           "day": 25,
           "heading": "Ngày 25 (26/9) Thứ Hai tuần XXX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-hai-tuan-xxx-thuong-nien/",
           "cycle": "(26/9) Thứ Hai tuần XXX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13367,6 +13599,7 @@
         {
           "day": 26,
           "heading": "Ngày 26 (27/9) Thứ Ba tuần XXX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-ba-tuan-xxx-thuong-nien/",
           "cycle": "(27/9) Thứ Ba tuần XXX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13388,6 +13621,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (28/9) Thứ Tư tuần XXX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-tu-tuan-xxx-thuong-nien/",
           "cycle": "(28/9) Thứ Tư tuần XXX Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
@@ -13416,6 +13650,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (29/9) Thứ Năm tuần XXX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-nam-tuan-xxx-thuong-nien/",
           "cycle": "(29/9) Thứ Năm tuần XXX Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
@@ -13450,6 +13685,7 @@
         {
           "day": 29,
           "heading": "Ngày 29 (1/10) Thứ Sáu tuần XXX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-sau-tuan-xxx-thuong-nien/",
           "cycle": "(1/10) Thứ Sáu tuần XXX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13471,6 +13707,7 @@
         {
           "day": 30,
           "heading": "Ngày 30 (2/10) Thứ Bảy tuần XXX Thường niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/thu-bay-tuan-xxx-thuong-nien/",
           "cycle": "(2/10) Thứ Bảy tuần XXX Thường niên",
           "rank": "Thường",
           "color": "Xanh",
@@ -13496,6 +13733,7 @@
         {
           "day": 31,
           "heading": "Ngày 31 (3/10) Chúa Nhật XXXI Thường Niên",
+          "sourceUrl": "https://tonggiaophanhanoi.org/chua-nhat-xxxi-thuong-nien-nam-b/",
           "cycle": "(3/10) Chúa Nhật XXXI Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
@@ -13582,8 +13820,7 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-muoi-2027/"
+      }
     },
     {
       "year": 2027,
@@ -14622,9 +14859,9 @@
       "daysInMonth": 31,
       "complete": false,
       "sourceUrl": "https://www.tonggiaophanhanoi.org/thang-muoi-hai-2027/",
-      "pageTitle": "",
+      "pageTitle": "Tháng Mười Hai 2027 | Tổng Giáo Phận Hà Nội",
       "available": false,
-      "sourceIssue": "Không tải được trang nguồn sau 4 lần thử: 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-muoi-hai-2027/",
+      "sourceIssue": "Trang TGP Hà Nội ghi rõ: Chưa có dữ liệu cho tháng này.",
       "intentionTitle": "",
       "intentionText": "",
       "monthThemes": [],
