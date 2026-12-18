@@ -649,7 +649,37 @@ html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
 .option.kitchen .badge{background:linear-gradient(110deg,#ef7616,#ffa025);color:white}
 .option.kitchen .arrow{color:#ed7b19}
 .option.kitchen .halo{background:radial-gradient(circle,#ffe6b9 0%,transparent 72%)}
-</style></head>
+</style>
+<style id="nus-event-iframe-responsive-16x9">
+/* Khung sự kiện được cuộn độc lập; iframe nhận chiều cao thật từ nội dung con. */
+.event-section{
+  min-width:0!important;
+  min-height:0!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.event-section iframe{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  border:0!important;
+  align-self:flex-start!important;
+}
+@media(max-width:850px){
+  .event-section{height:auto!important;overflow:visible!important}
+  .event-section iframe{width:100%!important;max-width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){.event-section{scroll-behavior:auto}}
+</style>
+</head>
   <body>
     <main class="app">
       <section class="panel">
@@ -665,7 +695,7 @@ html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=7ff3e1b7"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=02286a15"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
