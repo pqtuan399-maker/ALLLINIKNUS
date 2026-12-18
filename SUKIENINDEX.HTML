@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d5c">
-  <meta name="description" content="Xem background sự kiện của Nhà Ứng Sinh Thánh Gioan. Cầu Nguyện — Tháng 10/2026.">
+  <meta name="description" content="Sự kiện, thống kê truy cập và lịch phụng vụ Công giáo 2026–2027 của Nhà Ứng Sinh Thánh Gioan.">
   <title>Background sự kiện | Nhà Ứng Sinh</title>
   <link rel="icon" href="background-assets/logo-nus.png" type="image/png">
   <style>
@@ -244,6 +244,7 @@
       border-top:1px solid #e7eef1;background:#fbfcfd;
     }
     .liturgical-colors{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .liturgical-color-label{color:#526c79;font-size:7px;font-weight:950;letter-spacing:.04em}
     .liturgical-color{
       display:inline-flex;align-items:center;gap:4px;
       color:#687b85;font-size:8px;font-weight:750;white-space:nowrap;
@@ -320,6 +321,7 @@
       .liturgical-frame{height:390px}
       .liturgical-footer{padding:7px 8px;gap:5px}
       .liturgical-colors{gap:5px}
+      .liturgical-color-label{font-size:6px}
       .liturgical-color{font-size:7px}
       .liturgical-source-link{font-size:8px}
       .nus-utility-row{gap:6px}
@@ -552,6 +554,7 @@
     liturgicalFrame.referrerPolicy = 'strict-origin-when-cross-origin';
     const liturgicalFooter = element('div', 'liturgical-footer');
     const colorLegend = element('div', 'liturgical-colors');
+    colorLegend.append(element('span', 'liturgical-color-label', 'MÀU ÁO LỄ'));
     [
       ['Trắng', '#ffffff'], ['Đỏ', '#c93c3c'], ['Xanh', '#23805b'], ['Tím', '#7651a4']
     ].forEach(([label, color]) => {
