@@ -134,6 +134,47 @@
       .embedded .youtube-heading{padding:11px 14px 7px}
     }
 
+    .nus-total-counter-panel{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      min-height:72px;
+      margin-top:14px;
+      padding:12px 16px;
+      border:1px solid #dbe6eb;
+      border-radius:16px;
+      background:
+        radial-gradient(circle at 100% 0%,rgba(35,151,142,.11),transparent 44%),
+        linear-gradient(140deg,#fff 0%,#f1f7f8 100%);
+      box-shadow:0 8px 22px rgba(23,61,92,.07),inset 0 1px 0 #fff;
+    }
+    .nus-total-counter-title{
+      display:flex;align-items:center;gap:9px;
+      color:#24485d;font-size:11px;font-weight:900;
+      letter-spacing:.09em;line-height:1.4;
+    }
+    .nus-total-counter-title svg{
+      width:20px;height:20px;fill:none;stroke:#168b83;
+      stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+    }
+    .nus-total-counter-panel .counterapi{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-width:112px;min-height:36px;padding:5px 10px;
+      border:1px solid rgba(23,61,92,.09);border-radius:999px;
+      background:rgba(255,255,255,.9);
+      color:#173d5c;font-size:16px;font-weight:900;
+      box-shadow:0 3px 10px rgba(23,61,92,.06);
+    }
+    .nus-total-counter-panel .counterapi a{
+      color:#173d5c!important;text-decoration:none!important;
+    }
+    .embedded .nus-total-counter-panel{margin-top:12px}
+    @media(max-width:480px){
+      .nus-total-counter-panel{min-height:64px;padding:10px 12px;gap:8px}
+      .nus-total-counter-title{font-size:9px;letter-spacing:.07em}
+      .nus-total-counter-panel .counterapi{min-width:96px;font-size:14px}
+    }
     /* Nhúng vào index.html: chỉ hiện thẻ sự kiện, ảnh mặc định 16:9. */
     body.embedded { background:transparent; }
     .embedded .masthead, .embedded .intro, .embedded footer { display:none; }
@@ -289,6 +330,36 @@
     youtubeActions.append(launchButton, youtubeFallback);
     youtubePanel.append(youtubeHeading, youtubeSubtitle, youtubeActions, youtubeStatus);
     document.getElementById('events').append(youtubePanel);
+
+    // Bộ đếm tổng lượt truy cập ALL LINK NUS — dùng lại namespace/key cũ để giữ số đã ghi nhận.
+    const visitPanel = element('section', 'nus-total-counter-panel');
+    visitPanel.setAttribute('aria-label', 'Tổng lượt truy cập ALL LINK NUS');
+    const visitTitle = element('div', 'nus-total-counter-title');
+    const visitEye = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    visitEye.setAttribute('viewBox', '0 0 24 24');
+    visitEye.setAttribute('aria-hidden', 'true');
+    visitEye.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
+    visitTitle.append(visitEye, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
+    const visitCounter = document.createElement('div');
+    visitCounter.className = 'counterapi';
+    visitCounter.setAttribute('ns', 'pqtuan399-maker-github-io-alllinknus');
+    visitCounter.setAttribute('action', 'view');
+    visitCounter.setAttribute('key', 'homepage');
+    visitCounter.setAttribute('label', 'lượt truy cập');
+    visitCounter.setAttribute('icon', 'eye');
+    visitCounter.setAttribute('noLink', 'true');
+    visitCounter.setAttribute('color', '#173d5c');
+    visitCounter.setAttribute('bg', 'rgba(255,255,255,.88)');
+    visitCounter.setAttribute('iconColor', '#168b83');
+    visitCounter.style.minHeight = '36px';
+    visitPanel.append(visitTitle, visitCounter);
+    document.getElementById('events').append(visitPanel);
+
+    // Tải bộ đếm trong chính iframe sự kiện: mỗi lần ALL LINK NUS mở lại sẽ ghi nhận một page view.
+    const counterScript = document.createElement('script');
+    counterScript.async = true;
+    counterScript.src = 'https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus';
+    document.body.appendChild(counterScript);
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
