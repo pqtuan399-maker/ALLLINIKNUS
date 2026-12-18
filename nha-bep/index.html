@@ -3160,4 +3160,141 @@ body{overflow-x:hidden}
 }
 </style>
 
+
+<style id="nus-meal-content-readable-v15">
+/* Meal summaries must remain fully readable in the normal page view.
+   Give the cards enough vertical room; do not force users into the
+   full-screen roster overlay just to read the meal notes. */
+@media(min-width:701px){
+  .day-block .meal-grid{
+    flex:0 0 auto!important;
+    align-items:stretch!important;
+    padding-top:clamp(8px,.65vw,13px)!important;
+    padding-bottom:clamp(9px,.7vw,14px)!important;
+  }
+  .day-block .meal-grid>.meal-card{
+    height:auto!important;
+    min-height:clamp(176px,19vh,218px)!important;
+    max-height:none!important;
+    overflow:visible!important;
+    justify-content:flex-start!important;
+    gap:clamp(6px,.45vw,9px)!important;
+    padding:clamp(8px,.62vw,13px)!important;
+  }
+  .day-block .meal-card .meal-card-head{
+    flex:0 0 auto!important;
+    min-height:34px;
+    gap:5px;
+  }
+  .day-block .meal-card .meal-metrics{
+    flex:0 0 auto!important;
+    min-height:54px;
+    gap:clamp(3px,.28vw,6px)!important;
+  }
+  .day-block .meal-card .meal-stat{
+    min-width:0;
+    padding:clamp(5px,.38vw,8px) clamp(3px,.28vw,6px)!important;
+  }
+  .day-block .meal-card .meal-seat-bar{
+    flex:0 0 auto!important;
+    min-height:35px;
+    margin-top:2px!important;
+    gap:5px 7px!important;
+    padding:clamp(6px,.42vw,9px)!important;
+  }
+}
+
+/* Restore every note character and separator: natural wrapping, no flex
+   shrinking, clipping, ellipsis or single-line constraint. */
+#today-meals .meal-card .meal-extras,
+#tomorrow-meals .meal-card .meal-extras{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  margin-top:5px!important;
+  padding-top:5px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  text-overflow:unset!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  line-height:1.32!important;
+}
+#today-meals .meal-card .meal-extras span,
+#tomorrow-meals .meal-card .meal-extras span{
+  display:inline!important;
+  flex:none!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  color:#d5e6f2!important;
+  font-family:"Oswald","Arial Narrow",Arial,sans-serif!important;
+  font-size:clamp(10px,.62vw,12px)!important;
+  font-style:italic!important;
+  font-weight:450!important;
+  letter-spacing:0!important;
+  line-height:1.32!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:unset!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#today-meals .meal-card .meal-extras span:not(:last-child)::after,
+#tomorrow-meals .meal-card .meal-extras span:not(:last-child)::after{
+  content:" · ";
+  display:inline!important;
+  color:#82a9bf!important;
+  font-style:normal!important;
+  font-weight:700!important;
+  white-space:pre!important;
+}
+
+/* A little more vertical breathing room where the screen is wide enough. */
+@media(min-width:1201px){
+  .day-block .meal-card .meal-heading{font-size:clamp(13px,.86vw,17px)!important}
+  .day-block .meal-card .meal-time{font-size:clamp(10px,.62vw,13px)!important}
+}
+@media(max-width:700px){
+  .day-block .meal-grid{
+    flex:0 0 auto!important;
+    align-items:stretch!important;
+    gap:8px!important;
+  }
+  .day-block .meal-grid>.meal-card{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    padding:10px 11px!important;
+    gap:7px!important;
+  }
+  .day-block .meal-card .meal-card-head{min-height:32px}
+  .day-block .meal-card .meal-metrics{min-height:54px}
+  .day-block .meal-card .meal-extras{
+    margin-top:4px!important;
+    padding-top:5px!important;
+    line-height:1.35!important;
+  }
+  .day-block .meal-card .meal-extras span{
+    font-size:clamp(10px,2.7vw,12px)!important;
+    line-height:1.35!important;
+  }
+}
+@media(max-width:390px){
+  .day-block .meal-card .meal-extras span{
+    font-size:10px!important;
+  }
+}
+</style>
+
 </body></html>
