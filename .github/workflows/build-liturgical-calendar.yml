@@ -4,9 +4,6 @@ on:
     paths:
       - ".github/workflows/build-liturgical-calendar.yml"
       - "scripts/build_liturgical_calendar.py"
-      - "SUKIENINDEX.HTML"
-      - "index.html"
-      - "nha-bep/index.html"
   workflow_dispatch:
 permissions:
   contents: write
