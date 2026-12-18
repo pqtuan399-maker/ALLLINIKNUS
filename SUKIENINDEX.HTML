@@ -294,7 +294,8 @@
       .nus-utility-row .nus-counter-loading{height:3px;margin-top:6px}
     }
     @media(max-width:340px){
-      .liturgical-intention-text{font-size:8px}
+      .liturgical-intention-title{font-size:12.5px}
+      .liturgical-intention-text{font-size:9.5px}
       .nus-utility-row{gap:3px}
       .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{padding-inline:4px}
       .nus-utility-row .youtube-heading{font-size:5px}
@@ -306,12 +307,14 @@
     .liturgical-content{min-width:0;padding:12px}
     .liturgical-month-summary{display:grid;gap:8px;margin-bottom:10px}
     .liturgical-intention{
-      padding:10px 12px;border:1px solid #e3ebed;border-left:3px solid #c49a45;
+      display:block;min-width:0;margin:0 0 4px;padding:12px 14px;
+      border:1px solid #e3ebed;border-left:4px solid #c49a45;
       border-radius:12px;background:linear-gradient(110deg,#fffaf0,#f6fbfc);
+      box-shadow:0 3px 9px rgba(25,57,72,.06);
     }
-    .liturgical-intention-kicker{margin:0 0 4px;color:#997127;font-size:8px;font-weight:950;letter-spacing:.09em;text-transform:uppercase}
-    .liturgical-intention-title{margin:0;color:#183d56;font-size:13px;font-weight:900;line-height:1.3}
-    .liturgical-intention-text{margin:5px 0 0;color:#627680;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+    .liturgical-intention-kicker{margin:0 0 5px;color:#997127;font-size:9px;font-weight:950;letter-spacing:.09em;line-height:1.3;text-transform:uppercase}
+    .liturgical-intention-title{margin:0;color:#183d56;font-size:clamp(15px,1.12vw,18px);font-weight:950;line-height:1.28;overflow-wrap:anywhere}
+    .liturgical-intention-text{margin:6px 0 0;color:#405c69;font-size:clamp(11px,.78vw,13px);font-weight:550;line-height:1.45;overflow-wrap:anywhere}
     .liturgical-summary-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .liturgical-summary-chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;background:#e9f5f1;color:#087c6c;font-size:8px;font-weight:900;white-space:nowrap}
     .liturgical-summary-season{color:#58707c;font-size:9px;font-weight:800}
@@ -443,9 +446,10 @@
       .liturgical-day-cycle{display:inline;color:#617784;font-size:8px}
       .liturgical-season-cell{font-size:8px}
       .liturgical-day-details p{font-size:9px}
-      .liturgical-intention{padding:9px 10px}
-      .liturgical-intention-title{font-size:12px}
-      .liturgical-intention-text{font-size:9px}
+      .liturgical-intention{padding:10px 11px}
+      .liturgical-intention-kicker{font-size:8px}
+      .liturgical-intention-title{font-size:14px}
+      .liturgical-intention-text{font-size:10.5px;line-height:1.42}
       .liturgical-summary-season{font-size:8px}
     }
     @media(max-width:420px){
@@ -624,7 +628,7 @@
     }
 
     /* FINAL CALENDAR CLEANUP + STRONGER DAY IDENTIFICATION */
-    .liturgical-intention,.liturgical-summary-chip,.liturgical-selected-day,
+    .liturgical-summary-chip,.liturgical-selected-day,
     .liturgical-month-notes{display:none!important}
     .liturgical-month-summary{margin:0 0 8px}
     .liturgical-day-cell{
@@ -1361,6 +1365,18 @@ html,body{width:100%;min-width:0;max-width:100%}
   body.embedded-fit .events>.liturgical-calendar .liturgical-month-summary{
     flex:0 0 auto;gap:2px;margin:0 0 3px;
   }
+  body.embedded-fit .events>.liturgical-calendar .liturgical-intention{
+    margin:0 0 3px;padding:7px 9px;border-left-width:3px;border-radius:8px;
+  }
+  body.embedded-fit .events>.liturgical-calendar .liturgical-intention-kicker{
+    margin-bottom:2px;font-size:clamp(7px,.52vw,8px);
+  }
+  body.embedded-fit .events>.liturgical-calendar .liturgical-intention-title{
+    font-size:clamp(12px,.88vw,15px);line-height:1.2;
+  }
+  body.embedded-fit .events>.liturgical-calendar .liturgical-intention-text{
+    margin-top:3px;font-size:clamp(9px,.62vw,11px);line-height:1.32;
+  }
   body.embedded-fit .events>.liturgical-calendar .liturgical-table-wrap{
     display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden;
   }
@@ -1711,27 +1727,70 @@ html,body{width:100%;min-width:0;max-width:100%}
       liturgicalHoverCard.style.visibility = '';
     }
 
-    function liturgicalSpecialObservances(day) {
-      const entries = Array.isArray(day && day.observances) ? day.observances : [];
-      const ignored = /^(?:ca vịnh\b|đọc\b|không cử hành\b|xứ\s|họ\s|cùng nhau\b|\d+\s*\/\s*h\.|t\.)/i;
-      const specialStart = /^(?:thánh\b|đức\b|chúa\b|lễ\b|mùa\b|ngày đại lễ\b|thứ\s+(?:hai|ba|tư|năm|sáu|bảy)\s+đầu tháng\b)/i;
-      const specialPhrase = /kỷ niệm|cung hiến|ngày truyền giáo|ngày đền tạ|kính thánh/i;
-      return entries
-        .map(value => String(value || '').replace(/\s+/g, ' ').trim())
-        .filter(value => value && !ignored.test(value) &&
-          (specialStart.test(value) || specialPhrase.test(value)) &&
-          !/^(?:,|hoặc\b)/i.test(value));
+    function isLiturgicalSpecialText(value) {
+      const text = String(value || '').replace(/\s+/g, ' ').trim();
+      if (!text || text.length > 260) return false;
+      const excluded = /^(?:ca vịnh\b|đọc\b|không cử hành\b|không đọc\b|lưu ý\b|hướng dẫn\b|mùa (?:vọng|chay|giáng sinh|thường niên)\b|ngày đại lễ\b|thánh lễ\b|xứ\s|họ\s|cùng nhau\b|\d+\s*\/\s*h\.|t\.)/i;
+      if (excluded.test(text)) return false;
+      if (/(?:chầu mình thánh|học giáo lý|bản hỏi thưa giáo lý|các giờ kinh phụng vụ|thánh lễ và các giờ kinh)/i.test(text)) return false;
+      const startsWithSpecial = /^(?:(?:\(tr\)|\(đ\))\s*)?(?:thánh\b|các thánh\b|đức\b|chúa\b|lễ\b|đại lễ\b|ngày thế giới\b|ngày cầu cho\b|thứ\s+(?:hai|ba|tư|năm|sáu|bảy)\s+đầu tháng\b)/i;
+      const specialPhrase = /kỷ niệm|cung hiến|ngày truyền giáo|ngày đền tạ|ngày các linh mục|ngày cầu cho đời thánh hiến/i;
+      return startsWithSpecial.test(text) || specialPhrase.test(text);
     }
 
-    function liturgicalDateLabel(year, monthNumber, dateNumber) {
+    function liturgicalSpecialObservances(day) {
+      const entries = (Array.isArray(day && day.observances) ? day.observances : [])
+        .map(value => String(value || '').replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+      const merged = [];
+      entries.forEach(value => {
+        if (/^(?:,|;|:|lễ\s+(?:nhớ|kính|trọng)\b|hoặc\b)/i.test(value) && merged.length) {
+          merged[merged.length - 1] += ' ' + value.replace(/^,\s*/, '').trim();
+        } else {
+          merged.push(value);
+        }
+      });
+
+      const result = [];
+      const seen = new Set();
+      const add = value => {
+        const text = String(value || '').replace(/\s+/g, ' ').trim()
+          .replace(/^,\s*/, '').replace(/\s+,/g, ',');
+        if (!isLiturgicalSpecialText(text)) return;
+        const key = text.toLocaleLowerCase('vi');
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push(text);
+        }
+      };
+
+      // Một số lễ đặc biệt nằm ngay trong tiêu đề ngày, không có dòng observances riêng.
+      let heading = String(day && day.heading || '')
+        .replace(/^Ngày\s+0?\d+\s*/, '')
+        .replace(/^\([^)]*\)\s*/, '')
+        .trim();
+      const weekdayPrefix = /^(?:Chúa Nhật|Chủ Nhật|Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy)\s*/i;
+      if (weekdayPrefix.test(heading)) {
+        const afterWeekday = heading.replace(weekdayPrefix, '').trim();
+        const eventMatch = afterWeekday.match(/^[.!:]\s*(.+)$/);
+        if (eventMatch) add(eventMatch[1]);
+      } else {
+        add(heading);
+      }
+
+      merged.forEach(add);
+      return result.slice(0, 6);
+    }
+
+    function liturgicalDateLabel(year, monthNumber, dateNumber, dayData) {
       const date = new Date(Date.UTC(year, monthNumber - 1, dateNumber, 12));
-      return new Intl.DateTimeFormat('vi-VN', {
-        timeZone: 'UTC',
-        weekday: 'long',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-      }).format(date).replace(/^./, letter => letter.toLocaleUpperCase('vi'));
+      const weekday = dayData && dayData.weekday
+        ? dayData.weekday
+        : new Intl.DateTimeFormat('vi-VN', { timeZone:'UTC', weekday:'long' })
+            .format(date).replace(/^./, letter => letter.toLocaleUpperCase('vi'));
+      return weekday + ', ' +
+        String(dateNumber).padStart(2, '0') + '/' +
+        String(monthNumber).padStart(2, '0') + '/' + String(year);
     }
 
     function showLiturgicalHoverCard(day, month, dateNumber, target) {
@@ -1742,12 +1801,12 @@ html,body{width:100%;min-width:0;max-width:100%}
       liturgicalHoverCard.append(element(
         'div',
         'liturgical-hover-date',
-        liturgicalDateLabel(Number(month.year), Number(month.month), dateNumber)
+        liturgicalDateLabel(Number(month.year), Number(month.month), dateNumber, day)
       ));
 
       if (day) {
+        liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'MÀU ÁO LỄ'));
         if (day.color) {
-          liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'MÀU ÁO LỄ'));
           const meta = element('div', 'liturgical-hover-meta');
           const chip = element('span', 'liturgical-hover-chip');
           const dot = element('span', 'liturgical-hover-color-dot');
@@ -1757,12 +1816,15 @@ html,body{width:100%;min-width:0;max-width:100%}
           chip.append(dot, document.createTextNode(day.color));
           meta.append(chip);
           liturgicalHoverCard.append(meta);
+        } else {
+          liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
+            'Nguồn TGP Hà Nội chưa xác minh được màu áo lễ cho ngày này.'));
         }
 
+        liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'BÀI ĐỌC'));
         const readings = (Array.isArray(day.readings) ? day.readings : [])
           .map(value => String(value || '').trim()).filter(Boolean);
         if (readings.length) {
-          liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'BÀI ĐỌC'));
           const readingList = element('div', 'liturgical-hover-readings');
           readings.forEach(value => readingList.append(element('p', '', value)));
           liturgicalHoverCard.append(readingList);
@@ -1774,13 +1836,19 @@ html,body{width:100%;min-width:0;max-width:100%}
             sourceLink.setAttribute('aria-label', 'Mở bài đọc đầy đủ của ngày ' + dateNumber + ' trên website Tổng Giáo phận Hà Nội');
             liturgicalHoverCard.append(sourceLink);
           }
+        } else {
+          liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
+            'Nguồn TGP Hà Nội chưa cung cấp bài đọc cho ngày này.'));
         }
 
+        liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'BẬC LỄ'));
         if (day.rank) {
-          liturgicalHoverCard.append(element('div', 'liturgical-hover-section-title', 'BẬC LỄ'));
           const meta = element('div', 'liturgical-hover-meta');
           meta.append(element('span', 'liturgical-hover-chip', day.rank));
           liturgicalHoverCard.append(meta);
+        } else {
+          liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
+            'Nguồn TGP Hà Nội chưa cung cấp bậc lễ cho ngày này.'));
         }
 
         const specialObservances = liturgicalSpecialObservances(day);
@@ -1790,6 +1858,9 @@ html,body{width:100%;min-width:0;max-width:100%}
           specialObservances.forEach(value => noteList.append(element('p', '', value)));
           liturgicalHoverCard.append(noteList);
         }
+      } else {
+        liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
+          'Nguồn TGP Hà Nội hiện chưa công bố nội dung phụng vụ cho ngày này. Không tự suy đoán dữ liệu.'));
       }
 
       liturgicalHoverCard.hidden = false;
@@ -1974,6 +2045,25 @@ html,body{width:100%;min-width:0;max-width:100%}
       previousMonthButton.disabled = liturgicalMonthIndex === 0;
       nextMonthButton.disabled = liturgicalMonthIndex === liturgicalMonths.length - 1;
       liturgicalMonthSummary.replaceChildren();
+
+      const intentionTitle = String(month.intentionTitle || '').trim();
+      const intentionText = String(month.intentionText || '').trim();
+      if (intentionTitle || intentionText) {
+        const intentionCard = element('section', 'liturgical-intention');
+        intentionCard.setAttribute('aria-label', 'Cầu nguyện theo ý Đức Thánh Cha');
+        intentionCard.append(element(
+          'p',
+          'liturgical-intention-kicker',
+          'CẦU NGUYỆN THEO Ý ĐỨC THÁNH CHA'
+        ));
+        if (intentionTitle) {
+          intentionCard.append(element('h3', 'liturgical-intention-title', intentionTitle));
+        }
+        if (intentionText) {
+          intentionCard.append(element('p', 'liturgical-intention-text', intentionText));
+        }
+        liturgicalMonthSummary.append(intentionCard);
+      }
 
       const seasonText = (month.seasonSummary || []).join(' · ');
       if (seasonText) {
