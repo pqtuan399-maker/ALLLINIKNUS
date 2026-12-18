@@ -1003,6 +1003,18 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
     $('offline-saved-at').textContent=savedTime();
   }
 
+  // Keep both roster panels truthful when no valid live or cached data exists.
+  function setRosterNotice(message){
+    for(const id of ['today-roster','tomorrow-roster']){
+      const panel=$(id);
+      if(!panel)continue;
+      const notice=document.createElement('div');
+      notice.className='pending';
+      notice.textContent=message;
+      panel.replaceChildren(notice);
+    }
+  }
+
   const savedScroll={
     today:{vertical:0,horizontal:0},
     tomorrow:{vertical:0,horizontal:0}
@@ -1807,7 +1819,10 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
     const revision=firebaseStream.snapshotRevision;
     mainPending=new Promise(resolve=>{
       busy=true;
-      if(!current)status('ĐANG KẾT NỐI API...');
+      if(!current){
+        status('ĐANG KẾT NỐI API...');
+        setRosterNotice('Đang tải danh sách phục vụ hôm nay và ngày mai…');
+      }
       const callback='NUSBEP_CB_'+(++seq)+'_'+Math.floor(Math.random()*100000);
       const element=document.createElement('script');
       let ended=false;
@@ -1816,8 +1831,14 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
         fails++;
         isDataUnavailable=!current||fails>=2;
         updateOfflineUI();
-        if(isDataUnavailable)status('API GIÁN ĐOẠN · ĐANG TỰ KẾT NỐI',true);
-        else status('ĐANG THỬ LẠI API · DỮ LIỆU GẦN NHẤT');
+        if(isDataUnavailable){
+          status('API GIÁN ĐOẠN · ĐANG TỰ KẾT NỐI',true);
+          if(!current)setRosterNotice(navigator.onLine===false
+            ?'Mất kết nối Internet. Hai danh sách sẽ tự tải lại khi có mạng.'
+            :'Chưa kết nối được máy chủ. Đang tự động thử kết nối lại…');
+        }else{
+          status('ĐANG THỬ LẠI API · DỮ LIỆU GẦN NHẤT');
+        }
         $('state').title='API V7: '+reason+'. Liên tiếp '+fails+' lần lỗi. Sẽ tiếp tục tự thử lại.';
         if(fails===1){
           clearTimeout(retryTimer);
@@ -1920,6 +1941,7 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
   window.addEventListener('offline',()=>{
     isDataUnavailable=true;
     updateOfflineUI();
+    if(!current)setRosterNotice('Mất kết nối Internet. Hai danh sách sẽ tự tải lại khi có mạng.');
     status('MẤT MẠNG · DỮ LIỆU ĐÃ LƯU',true);
     setCode8Status('Mất kết nối Internet · chờ tự đồng bộ lại.',true);
   });
