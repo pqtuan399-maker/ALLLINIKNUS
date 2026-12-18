@@ -36,18 +36,18 @@ def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value.replace("\xa0", " ").replace("\u200b", "")).strip()
 
 def extract_content(soup: BeautifulSoup):
-    selectors = [
-        ".entry-content", ".post-content", ".article-content",
-        "article .content", "article"
-    ]
-    for selector in selectors:
-        node = soup.select_one(selector)
-        if node:
-            # Remove widgets, sharing controls, comments and navigation embedded inside content.
-            for unwanted in node.select("script,style,form,.sharedaddy,.jp-relatedposts,.post-navigation,.navigation"):
-                unwanted.decompose()
-            return node
-    return soup.body or soup
+    # The TGP month article mixes linked date headings with ordinary text
+    # blocks. The theme's .entry-content selector only returned the linked
+    # date/readings subset, so use the complete visible body after removing
+    # navigation, scripts, widgets and footer chrome.
+    node = soup.body or soup
+    for unwanted in node.select(
+        "script,style,form,header,nav,footer,aside,.site-header,.site-footer,"
+        ".main-navigation,.secondary,.sidebar,.widget-area,.sharedaddy,"
+        ".jp-relatedposts,.post-navigation,.navigation"
+    ):
+        unwanted.decompose()
+    return node
 
 def paragraph_lines(node):
     # TGP renders each date as a linked heading, followed by separate text nodes.
@@ -73,7 +73,7 @@ def parse_month(year, month, label, slug, session):
 
     expected_year = str(year)
     wrong_year = (year == 2026 and month == 11 and
-                  ("2025 - 2026" in joined or "2025 - 2026" in page_title or "2025–2026" in joined))
+                  ("2025 - 2026" in joined or "2025-2026" in joined or "2025–2026" in joined))
     no_data = "Chưa có dữ liệu cho tháng này" in joined
 
     record = {
@@ -174,7 +174,7 @@ def parse_month(year, month, label, slug, session):
     )
     seasons = []
     for day in record["days"]:
-        text = day["heading"] + " " + " ".join(day["notes"])
+        text = day["heading"]
         for season in ("Mùa Vọng", "Mùa Giáng Sinh", "Mùa Chay", "Mùa Phục Sinh", "Thường niên", "Tuần Bát Nhật"):
             if season in text and season not in seasons:
                 seasons.append(season)
