@@ -1,0 +1,19 @@
+{
+  "nusPublicPresence": {
+    "connections": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.provider == 'anonymous' && auth.uid == $uid",
+        "$sessionId": {
+          ".validate": "newData.hasChildren(['connectedAt'])",
+          "connectedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
