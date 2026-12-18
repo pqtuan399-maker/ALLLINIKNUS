@@ -431,7 +431,7 @@
     function updateCounterStatus() {
       if (totalReady && activeReady) {
         counterStatus.dataset.status = 'live';
-        counterStatus.textContent = 'Đã kết nối • lượt truy cập tính một lần mỗi trình duyệt; online trong 8 phút gần nhất';
+        counterStatus.textContent = 'Đã kết nối • lượt truy cập tính một lần mỗi trình duyệt; online realtime qua Firebase';
       } else if (totalReady) {
         counterStatus.dataset.status = 'warning';
         counterStatus.textContent = 'Tổng lượt đã kết nối • số online chưa phản hồi';
