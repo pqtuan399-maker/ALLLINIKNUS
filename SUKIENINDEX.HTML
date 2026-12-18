@@ -813,11 +813,19 @@
       }
       const summaryMeta = element('div', 'liturgical-summary-meta');
       const seasonText = (month.seasonSummary || []).join(' · ') || 'Xem từng ngày trong bảng lịch';
+      const coverageLabel = !month.available
+        ? 'Chưa có dữ liệu chính thức'
+        : (month.complete === false
+          ? 'Nguồn hiện có ' + month.days.length + '/' + (month.daysInMonth || month.days.length) + ' ngày'
+          : month.days.length + ' ngày có dữ liệu');
       summaryMeta.append(
-        element('span', 'liturgical-summary-chip', month.available ? (month.days.length + ' ngày có dữ liệu') : 'Chưa có dữ liệu đầy đủ'),
+        element('span', 'liturgical-summary-chip', coverageLabel),
         element('span', 'liturgical-summary-season', 'Mùa phụng vụ: ' + seasonText)
       );
       liturgicalMonthSummary.append(summaryMeta);
+      if (month.available && month.sourceIssue) {
+        liturgicalMonthSummary.append(element('div', 'liturgical-source-warning', month.sourceIssue));
+      }
       if (month.monthThemes && month.monthThemes.length) {
         const themes = element('div', 'liturgical-theme-tags');
         month.monthThemes.forEach(item => themes.append(element('span', 'liturgical-theme-tag', item)));
