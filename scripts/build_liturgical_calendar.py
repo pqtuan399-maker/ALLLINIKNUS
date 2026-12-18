@@ -222,6 +222,7 @@ def parse_month(year, month, label, slug, session, existing_month=None):
 
     current = None
     waiting_for_color_value = False
+    pending_reading_label = ""
     for line in lines[first_day_index:]:
         if line.lower().startswith("views:"):
             break
@@ -242,6 +243,7 @@ def parse_month(year, month, label, slug, session, existing_month=None):
                 "sourceText": [line],
             }
             waiting_for_color_value = False
+            pending_reading_label = ""
             continue
 
         if current is None:
@@ -271,8 +273,14 @@ def parse_month(year, month, label, slug, session, existing_month=None):
 
         current["notes"].append(line)
 
-        if SCRIPTURE_RE.match(line) or SUGGESTED_RE.match(line):
-            current["readings"].append(line)
+        if SCRIPTURE_RE.match(line):
+            reading = line
+            if pending_reading_label:
+                reading = pending_reading_label + ": " + line
+            current["readings"].append(reading)
+            pending_reading_label = ""
+        elif SUGGESTED_RE.match(line):
+            pending_reading_label = line.rstrip(":").strip()
         elif not is_color_name(line):
             # Preserve the source celebration and local diocesan notes; the
             # full unabridged lines remain available in sourceText as well.
