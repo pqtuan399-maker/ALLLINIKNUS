@@ -91,6 +91,15 @@ def is_color_name(line: str) -> bool:
 def parse_month(year, month, label, slug, session, existing_month=None):
     url = BASE + slug
     days_in_month = calendar.monthrange(year, month)[1]
+
+    # Months whose saved daily links are already complete need no refresh.
+    # This reduces load on the official TGP website and avoids repeated 520s.
+    if existing_month and existing_month.get("available") and existing_month.get("days"):
+        saved_days = existing_month.get("days", [])
+        if all(day.get("sourceUrl") for day in saved_days):
+            print(f"SKIP: {label}: all {len(saved_days)} saved day links are already present.")
+            return existing_month
+
     record = {
         "year": year,
         "month": month,
@@ -111,28 +120,24 @@ def parse_month(year, month, label, slug, session, existing_month=None):
 
     response = None
     last_error = None
+    retry_delays = (5, 10, 15)
     for attempt in range(4):
         try:
-            response = session.get(url, timeout=60)
+            response = session.get(url, timeout=40)
             response.raise_for_status()
             break
         except requests.RequestException as exc:
             last_error = exc
             response = None
-            if attempt < 3:
-                time.sleep(2 * (attempt + 1))
+            if attempt < len(retry_delays):
+                time.sleep(retry_delays[attempt])
     if response is None:
         # Preserve a previously verified source snapshot when TGP temporarily
         # returns 520/5xx or rate-limits the importer. Never replace good
         # calendar data with an empty month just because one refresh failed.
         if existing_month and existing_month.get("available") and existing_month.get("days"):
-            cached = dict(existing_month)
-            cached["refreshIssue"] = (
-                "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc "
-                "trước đó từ nguồn TGP Hà Nội. " + str(last_error)
-            )
             print(f"WARNING: {label}: retaining verified local snapshot after refresh failure.")
-            return cached
+            return dict(existing_month)
         record["sourceIssue"] = (
             "Không tải được trang nguồn sau 4 lần thử: " + str(last_error)
         )
@@ -416,10 +421,6 @@ def main():
             )
             if should_keep_previous:
                 preserved = dict(previous_month)
-                preserved["refreshIssue"] = (
-                    current_month.get("sourceIssue")
-                    or "Nguồn mới trả về ít ngày hơn bản đã xác minh; tiếp tục dùng bản đầy đủ đã lưu."
-                )
                 current_month = preserved
                 print(
                     f"WARNING: {label}: retaining verified snapshot "
@@ -428,7 +429,7 @@ def main():
                 )
 
         months.append(current_month)
-        time.sleep(0.6)
+        time.sleep(3)
 
     result = {
         "title": "Lịch Phụng vụ Công giáo 2026–2027",
