@@ -236,7 +236,7 @@
           <div class="nus-counter-metric">
             <p class="nus-counter-metric-label">ĐANG TRUY CẬP</p>
             <div id="nus-active-counter" class="nus-counter-value"
-              aria-label="Số khách đang online" title="Khách được ghi nhận trong 8 phút gần nhất">—</div>
+              aria-label="Số khách đang online" title="Phiên kết nối Firebase đang hoạt động">—</div>
           </div>
         </div>
         <p id="nus-counter-status" class="nus-counter-status" aria-live="polite">Đang kết nối dịch vụ đếm…</p>
@@ -253,6 +253,7 @@
     <noscript>Vui lòng bật JavaScript trong trình duyệt để xem background sự kiện.</noscript>
   </main>
   <footer><div class="shell">Nhà Ứng Sinh Thánh Gioan · Background sự kiện</div></footer>
+  <script src="nha-bep/firebase-config.js"></script>
   <script>
     // =============================================================
     // THÊM / SỬA SỰ KIỆN TẠI ĐÂY.
@@ -494,32 +495,105 @@
       }
     }
 
-    // AIThongKe cung cấp huy hiệu số người online; số online tính theo cửa sổ 8 phút.
-    const activeLink = element('a', 'nus-active-link');
-    activeLink.href = 'https://aithongke.com/en/s';
-    activeLink.target = '_blank';
-    activeLink.rel = 'noopener noreferrer';
-    activeLink.title = 'Xem thống kê người đang online';
-    const activeBadge = element('img', 'nus-active-badge');
-    activeBadge.src = 'https://aithongke.com/n.svg';
-    activeBadge.alt = 'Số người đang online';
-    activeBadge.height = 23;
-    activeBadge.addEventListener('load', () => {
-      activeReady = true;
-      updateCounterStatus();
-    }, { once:true });
-    activeBadge.addEventListener('error', () => {
-      activeCounter.dataset.status = 'offline';
-      if (totalReady) {
-        counterStatus.dataset.status = 'warning';
-        counterStatus.textContent = 'Tổng lượt đã kết nối • huy hiệu online chưa tải được';
-      } else {
-        counterStatus.dataset.status = 'offline';
-        counterStatus.textContent = 'Chưa kết nối được một hoặc nhiều dịch vụ đếm';
+    // Firebase Realtime Presence: cập nhật tức thời, không dùng cửa sổ 8 phút.
+    // Mỗi tab có một session riêng; Firebase tự xóa session khi mất kết nối.
+    async function startRealtimePresence() {
+      const config = window.NUS_FIREBASE_CONFIG;
+      if (!config || !config.apiKey || !config.databaseURL || !config.projectId || !config.appId) {
+        throw new Error('Thiếu cấu hình Firebase Web App.');
       }
-    }, { once:true });
-    activeLink.append(activeBadge);
-    activeCounter.replaceChildren(activeLink);
+
+      const firebaseBase = 'https://www.gstatic.com/firebasejs/13.1.0/';
+      const [appSdk, databaseSdk, authSdk] = await Promise.all([
+        import(firebaseBase + 'firebase-app.js'),
+        import(firebaseBase + 'firebase-database.js'),
+        import(firebaseBase + 'firebase-auth.js')
+      ]);
+
+      const appName = 'nus-public-presence';
+      const existingApp = appSdk.getApps().find(item => item.name === appName);
+      const app = existingApp || appSdk.initializeApp({
+        apiKey: config.apiKey,
+        authDomain: config.authDomain || undefined,
+        databaseURL: config.databaseURL,
+        projectId: config.projectId,
+        appId: config.appId
+      }, appName);
+
+      const auth = authSdk.getAuth(app);
+      const database = databaseSdk.getDatabase(app);
+      counterStatus.dataset.status = 'loading';
+      counterStatus.textContent = 'Đang kết nối Firebase realtime…';
+
+      // Anonymous Auth chỉ dùng cho hiện diện công khai, không đăng nhập nhà bếp.
+      await authSdk.signInAnonymously(auth);
+      const uid = auth.currentUser && auth.currentUser.uid;
+      if (!uid) throw new Error('Firebase chưa cấp mã phiên ẩn danh.');
+
+      const allConnectionsRef = databaseSdk.ref(database, 'nusPublicPresence/connections');
+      const connectedRef = databaseSdk.ref(database, '.info/connected');
+      let isConnecting = false;
+
+      databaseSdk.onValue(allConnectionsRef, snapshot => {
+        let count = 0;
+        snapshot.forEach(userSnapshot => {
+          userSnapshot.forEach(() => { count += 1; });
+        });
+        activeCounter.textContent = new Intl.NumberFormat('vi-VN').format(count);
+        activeCounter.dataset.status = 'live';
+        activeReady = true;
+        updateCounterStatus();
+      }, error => {
+        activeCounter.textContent = '—';
+        activeCounter.dataset.status = 'offline';
+        counterStatus.dataset.status = 'offline';
+        counterStatus.textContent = 'Firebase từ chối đọc số online: ' +
+          String(error && error.message || error);
+      });
+
+      databaseSdk.onValue(connectedRef, async snapshot => {
+        const connected = snapshot.val() === true;
+        if (!connected) {
+          isConnecting = false;
+          counterStatus.dataset.status = 'warning';
+          counterStatus.textContent = 'Đang kết nối lại Firebase…';
+          return;
+        }
+        if (isConnecting) return;
+        isConnecting = true;
+        try {
+          // Mỗi tab có khóa riêng; đăng ký tự xóa phía máy chủ trước khi ghi.
+          const sessionRef = databaseSdk.push(
+            databaseSdk.ref(database, 'nusPublicPresence/connections/' + uid)
+          );
+          await databaseSdk.onDisconnect(sessionRef).remove();
+          await databaseSdk.set(sessionRef, {
+            connectedAt: databaseSdk.serverTimestamp()
+          });
+          isConnecting = false;
+          activeReady = true;
+          updateCounterStatus();
+        } catch (error) {
+          isConnecting = false;
+          counterStatus.dataset.status = 'offline';
+          counterStatus.textContent = 'Firebase chưa cấp quyền hiện diện: ' +
+            String(error && error.message || error);
+        }
+      });
+    }
+
+    startRealtimePresence().catch(error => {
+      activeCounter.textContent = '—';
+      activeCounter.dataset.status = 'offline';
+      counterStatus.dataset.status = 'offline';
+      const code = String(error && error.code || '');
+      if (code === 'auth/operation-not-allowed') {
+        counterStatus.textContent = 'Cần bật Anonymous Authentication trong Firebase';
+      } else {
+        counterStatus.textContent = 'Chưa kết nối được Firebase realtime: ' +
+          String(error && error.message || error);
+      }
+    });
 
     loadTotalVisitors();
     const totalRefreshTimer = window.setInterval(loadTotalVisitors, 60000);
