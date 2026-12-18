@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T08:59:34.361617+00:00",
+  "sourceReadAt": "2026-12-18T09:02:43.189090+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -3558,8 +3558,7 @@
         "rank": 28,
         "color": 28,
         "readings": 24
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-hai-2027/"
+      }
     },
     {
       "year": 2027,
@@ -10265,8 +10264,7 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      },
-      "refreshIssue": "Lần tải mới gặp lỗi tạm thời; đang giữ bản dữ liệu đã đọc trước đó từ nguồn TGP Hà Nội. 520 Server Error: <none> for url: https://www.tonggiaophanhanoi.org/thang-bay-2027/"
+      }
     },
     {
       "year": 2027,
