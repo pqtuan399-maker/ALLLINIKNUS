@@ -65,14 +65,7 @@
       text-transform:uppercase;
     }
     .youtube-heading svg{color:#e62117;width:22px;height:22px}
-    .youtube-subtitle{
-      margin:0 18px 12px;
-      color:#71808a;
-      font-size:11px;
-      font-style:italic;
-      line-height:1.5;
-    }
-    .youtube-actions{
+        .youtube-actions{
       display:flex;
       align-items:center;
       gap:10px;
@@ -113,67 +106,69 @@
       text-decoration:none;
     }
     .youtube-fallback.is-visible{display:inline-flex}
-    .youtube-popup-status{
-      min-height:16px;
-      margin:0 18px 13px;
-      color:#6d7d86;
-      font-size:10px;
-      font-style:italic;
-      line-height:1.45;
-    }
-    .embedded .youtube-panel{border-radius:16px;box-shadow:0 8px 22px rgba(23,61,92,.08)}
+        .embedded .youtube-panel{border-radius:16px;box-shadow:0 8px 22px rgba(23,61,92,.08)}
     .embedded .youtube-heading{padding:12px 16px 7px}
-    .embedded .youtube-subtitle{margin-inline:16px}
     .embedded .youtube-actions{padding-inline:16px}
-    .embedded .youtube-popup-status{margin-inline:16px}
     @media(max-width:480px){
       .youtube-heading{padding:12px 14px 7px;font-size:11px}
-      .youtube-subtitle{margin-inline:14px}
       .youtube-actions{padding-inline:14px}
-      .youtube-popup-status{margin-inline:14px}
       .embedded .youtube-heading{padding:11px 14px 7px}
     }
 
-    .nus-total-counter-panel{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      min-height:72px;
+    .nus-bottom-meta{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      gap:10px;
       margin-top:14px;
-      padding:12px 16px;
-      border:1px solid #dbe6eb;
-      border-radius:16px;
+    }
+    .nus-counter-card,.nus-developer-card{
+      display:flex;flex-direction:column;justify-content:center;
+      min-width:0;min-height:82px;padding:12px 14px;
+      border:1px solid #dbe6eb;border-radius:15px;
       background:
-        radial-gradient(circle at 100% 0%,rgba(35,151,142,.11),transparent 44%),
+        radial-gradient(circle at 100% 0%,rgba(35,151,142,.10),transparent 48%),
         linear-gradient(140deg,#fff 0%,#f1f7f8 100%);
       box-shadow:0 8px 22px rgba(23,61,92,.07),inset 0 1px 0 #fff;
     }
-    .nus-total-counter-title{
-      display:flex;align-items:center;gap:9px;
-      color:#24485d;font-size:11px;font-weight:900;
-      letter-spacing:.09em;line-height:1.4;
+    .nus-counter-title,.nus-developer-title{
+      display:flex;align-items:center;gap:8px;
+      margin:0 0 8px;color:#24485d;
+      font-size:10px;font-weight:900;
+      letter-spacing:.075em;line-height:1.35;
     }
-    .nus-total-counter-title svg{
-      width:20px;height:20px;fill:none;stroke:#168b83;
-      stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+    .nus-counter-title svg,.nus-developer-title svg{
+      width:18px;height:18px;flex:0 0 18px;
+      fill:none;stroke:#168b83;stroke-width:1.9;
+      stroke-linecap:round;stroke-linejoin:round;
     }
-    .nus-total-counter-panel .counterapi{
-      display:inline-flex;align-items:center;justify-content:center;
-      min-width:112px;min-height:36px;padding:5px 10px;
-      border:1px solid rgba(23,61,92,.09);border-radius:999px;
-      background:rgba(255,255,255,.9);
+    .nus-counter-card .counterapi{
+      display:flex;align-items:center;justify-content:flex-start;
+      min-height:34px!important;
       color:#173d5c;font-size:16px;font-weight:900;
-      box-shadow:0 3px 10px rgba(23,61,92,.06);
     }
-    .nus-total-counter-panel .counterapi a{
+    .nus-counter-card .counterapi a{
       color:#173d5c!important;text-decoration:none!important;
     }
-    .embedded .nus-total-counter-panel{margin-top:12px}
+    .nus-developer-title svg{stroke:#b27b29}
+    .nus-developer-name{
+      margin:0;color:#173d5c;
+      font-size:11px;font-weight:850;line-height:1.45;
+      overflow-wrap:anywhere;
+    }
+    .nus-developer-contact{
+      margin:4px 0 0;color:#637783;
+      font-size:10px;font-style:italic;line-height:1.4;
+    }
     @media(max-width:480px){
-      .nus-total-counter-panel{min-height:64px;padding:10px 12px;gap:8px}
-      .nus-total-counter-title{font-size:9px;letter-spacing:.07em}
-      .nus-total-counter-panel .counterapi{min-width:96px;font-size:14px}
+      .nus-bottom-meta{gap:7px}
+      .nus-counter-card,.nus-developer-card{min-height:76px;padding:10px}
+      .nus-counter-title,.nus-developer-title{font-size:9px;gap:6px}
+      .nus-counter-card .counterapi{font-size:14px}
+      .nus-developer-name{font-size:10px}
+      .nus-developer-contact{font-size:9px}
+    }
+    @media(max-width:340px){
+      .nus-bottom-meta{grid-template-columns:1fr}
     }
     /* Nhúng vào index.html: chỉ hiện thẻ sự kiện, ảnh mặc định 16:9. */
     body.embedded { background:transparent; }
@@ -268,8 +263,8 @@
       document.getElementById('events').append(card);
     }
 
-    // Cửa sổ YouTube độc lập: mở trang YouTube thật bên ngoài ALL LINK NUS.
-    const YOUTUBE_URL = 'https://www.youtube.com/watch?v=f8ooearzKuA&t=230s';
+    // Cửa sổ YouTube độc lập: video bắt đầu từ 00:00.
+    const YOUTUBE_URL = 'https://www.youtube.com/watch?v=f8ooearzKuA';
     const youtubePanel = element('section', 'youtube-panel');
     youtubePanel.setAttribute('aria-label', 'Cửa sổ YouTube Nhà Ứng Sinh');
 
@@ -280,10 +275,7 @@
     youtubeIcon.innerHTML = '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>';
     youtubeHeading.append(youtubeIcon, document.createTextNode('YOUTUBE NUS'));
 
-    const youtubeSubtitle = element('p', 'youtube-subtitle',
-      'Mở YouTube trong cửa sổ riêng; trang ALL LINK NUS vẫn nằm phía sau.');
     const youtubeActions = element('div', 'youtube-actions');
-
     const launchButton = element('button', 'youtube-launch');
     launchButton.type = 'button';
     launchButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>MỞ CỬA SỔ YOUTUBE';
@@ -293,73 +285,67 @@
     youtubeFallback.target = '_blank';
     youtubeFallback.rel = 'noopener noreferrer';
 
-    const youtubeStatus = element('p', 'youtube-popup-status',
-      'Video được mở tại thời điểm 03:50. Bạn có thể tìm kiếm và chọn video khác ngay trong YouTube.');
-    youtubeStatus.setAttribute('aria-live', 'polite');
-
     launchButton.addEventListener('click', () => {
       const popupWidth = 560;
       const popupHeight = 700;
       const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - popupWidth) / 2));
       const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - popupHeight) / 2));
       const features = [
-        'popup=yes',
-        'width=' + popupWidth,
-        'height=' + popupHeight,
-        'left=' + left,
-        'top=' + top,
-        'resizable=yes',
-        'scrollbars=yes',
-        'toolbar=yes',
-        'location=yes',
-        'menubar=yes',
-        'status=yes'
+        'popup=yes','width=' + popupWidth,'height=' + popupHeight,
+        'left=' + left,'top=' + top,'resizable=yes','scrollbars=yes',
+        'toolbar=yes','location=yes','menubar=yes','status=yes'
       ].join(',');
-
       const youtubeWindow = window.open(YOUTUBE_URL, 'NUS_YOUTUBE_WINDOW', features);
       if (youtubeWindow) {
         youtubeWindow.focus();
-        youtubeStatus.textContent = 'Cửa sổ YouTube đã mở. Bạn có thể di chuyển, thay đổi kích thước hoặc thu nhỏ cửa sổ.';
         youtubeFallback.classList.remove('is-visible');
       } else {
-        youtubeStatus.textContent = 'Trình duyệt đã chặn cửa sổ bật lên. Hãy cho phép pop-up hoặc mở YouTube trong tab mới.';
         youtubeFallback.classList.add('is-visible');
       }
     });
 
     youtubeActions.append(launchButton, youtubeFallback);
-    youtubePanel.append(youtubeHeading, youtubeSubtitle, youtubeActions, youtubeStatus);
+    youtubePanel.append(youtubeHeading, youtubeActions);
     document.getElementById('events').append(youtubePanel);
 
-    // Bộ đếm tổng lượt truy cập ALL LINK NUS — dùng lại namespace/key cũ để giữ số đã ghi nhận.
-    const visitPanel = element('section', 'nus-total-counter-panel');
-    visitPanel.setAttribute('aria-label', 'Tổng lượt truy cập ALL LINK NUS');
-    const visitTitle = element('div', 'nus-total-counter-title');
-    const visitEye = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    visitEye.setAttribute('viewBox', '0 0 24 24');
-    visitEye.setAttribute('aria-hidden', 'true');
-    visitEye.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
-    visitTitle.append(visitEye, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
-    const visitCounter = document.createElement('div');
-    visitCounter.className = 'counterapi';
-    visitCounter.setAttribute('ns', 'pqtuan399-maker-github-io-alllinknus');
-    visitCounter.setAttribute('action', 'view');
+    // Bộ đếm hiển thị cạnh thông tin nhà phát triển.
+    const bottomMeta = element('section', 'nus-bottom-meta');
+    bottomMeta.setAttribute('aria-label', 'Thông tin lượt truy cập và nhà phát triển');
+
+    const counterCard = element('div', 'nus-counter-card');
+    const counterTitle = element('div', 'nus-counter-title');
+    const eyeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    eyeIcon.setAttribute('viewBox', '0 0 24 24');
+    eyeIcon.setAttribute('aria-hidden', 'true');
+    eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
+    counterTitle.append(eyeIcon, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
+
+    // Theo cú pháp nhúng chính thức của CounterAPI.com.
+    const visitCounter = element('div', 'counterapi', 'Đang tải...');
     visitCounter.setAttribute('key', 'homepage');
+    visitCounter.setAttribute('behavior', 'view');
     visitCounter.setAttribute('label', 'lượt truy cập');
     visitCounter.setAttribute('icon', 'eye');
     visitCounter.setAttribute('noLink', 'true');
     visitCounter.setAttribute('color', '#173d5c');
     visitCounter.setAttribute('bg', 'rgba(255,255,255,.88)');
     visitCounter.setAttribute('iconColor', '#168b83');
-    visitCounter.style.minHeight = '36px';
-    visitPanel.append(visitTitle, visitCounter);
-    document.getElementById('events').append(visitPanel);
+    visitCounter.style.minHeight = '44px';
+    counterCard.append(counterTitle, visitCounter);
 
-    // Tải bộ đếm trong chính iframe sự kiện: mỗi lần ALL LINK NUS mở lại sẽ ghi nhận một page view.
-    const counterScript = document.createElement('script');
-    counterScript.async = true;
-    counterScript.src = 'https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus';
-    document.body.appendChild(counterScript);
+    const developerCard = element('div', 'nus-developer-card');
+    const developerTitle = element('div', 'nus-developer-title');
+    const developerIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    developerIcon.setAttribute('viewBox', '0 0 24 24');
+    developerIcon.setAttribute('aria-hidden', 'true');
+    developerIcon.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+    developerTitle.append(developerIcon, document.createTextNode('NHÀ PHÁT TRIỂN'));
+    const developerName = element('p', 'nus-developer-name', 'Francisco Javier Phạm Quốc Tuấn');
+    const developerContact = element('p', 'nus-developer-contact', 'Zalo: 0845507399');
+    developerCard.append(developerTitle, developerName, developerContact);
+
+    bottomMeta.append(counterCard, developerCard);
+    document.getElementById('events').append(bottomMeta);
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
@@ -377,5 +363,6 @@
       reportHeight();
     }
   </script>
+  <script async src="https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus"></script>
 </body>
 </html>
