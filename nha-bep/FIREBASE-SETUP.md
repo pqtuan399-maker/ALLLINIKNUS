@@ -57,6 +57,19 @@ Muốn thật sự gần như ngay lập tức: mã nguồn thực sự thay đ�
 - Màn hình phải đang mở và có mạng để nhận trực tiếp; trình duyệt điện thoại có thể tạm dừng trang chạy nền. Phát chuông trên iOS cần một lần nhấn **Bật**.
 - Để dừng đồng bộ nguồn, chạy `nusFirebaseUninstallMinuteTrigger()`. Để quay về V7 ngay, đổi `enabled:false` trong `firebase-config.js`.
 
+## Hiện diện khách truy cập (ALL LINK NUS)
+
+Để số **ĐANG TRUY CẬP** cập nhật realtime, tách riêng khỏi dữ liệu nội bộ `nusKitchen`:
+
+1. Trong Firebase Authentication → Sign-in method, bật **Anonymous**. Cơ chế này chỉ cấp UID ngẫu nhiên cho phiên truy cập công khai; không thay thế đăng nhập Google của nhân sự nhà bếp.
+2. Trong Realtime Database → Rules, **giữ nguyên toàn bộ nhánh hiện có** và hợp nhất nhánh `nusPublicPresence` từ tệp `firebase-public-presence-rules.fragment.json`. Không thay toàn bộ rules bằng fragment này.
+3. Nhánh công khai chỉ chứa UID ngẫu nhiên và timestamp kết nối, không chứa họ tên, email hoặc dữ liệu bữa ăn. Mỗi UID chỉ được ghi vào nhánh của chính nó; chỉ đọc được dữ liệu hiện diện để tính số lượng.
+4. Trang `SUKIENINDEX.HTML` dùng Firebase `onValue` để nhận số phiên đang kết nối và `onDisconnect().remove()` để máy chủ tự xóa phiên khi kết nối đóng. Đây là push realtime, không phải heartbeat 8 phút hoặc polling mỗi giây.
+
+**Độ trễ:** mục tiêu là cập nhật gần như tức thời (xấp xỉ 1 giây khi mạng ổn định). Firebase vẫn cần thời gian phát hiện một kết nối mạng bị rớt đột ngột; không thể đảm bảo cứng 1.000 ms trong mọi mạng/trình duyệt.
+
+**Bảo mật:** không mở quyền ghi ở gốc database; chỉ cấp ghi cho người dùng anonymous vào đúng UID của họ. Không áp dụng rules này lên `nusKitchen`.
+
 ## Những gì CHƯA thực hiện
 
 - Chưa tạo Firebase project/database vì chưa có kết nối Firebase của chủ sở hữu.
