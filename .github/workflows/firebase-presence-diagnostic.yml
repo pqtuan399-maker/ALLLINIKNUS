@@ -1,0 +1,80 @@
+name: Firebase public presence diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/firebase-presence-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Anonymous Auth, RTDB read/write, and live connection count
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, re, time, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          config_text = Path('nha-bep/firebase-config.js').read_text(encoding='utf-8')
+          match = re.search(r'Object\.freeze\(\s*(\{[\s\S]*?\})\s*\)', config_text)
+          if not match:
+              raise SystemExit('CONFIG_PARSE_FAILED')
+          config = json.loads(match.group(1))
+          api_key = config['apiKey']
+          db_url = config['databaseURL'].rstrip('/')
+          def request(url, method='GET', payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request(url, data=data, method=method, headers={'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as res:
+                      raw = res.read().decode()
+                      return json.loads(raw) if raw else None
+              except urllib.error.HTTPError as exc:
+                  body = exc.read().decode(errors='replace')
+                  try:
+                      message = json.loads(body).get('error', {}).get('message', 'HTTP_'+str(exc.code))
+                  except Exception:
+                      message = 'HTTP_'+str(exc.code)
+                  raise RuntimeError(str(message))
+          try:
+              auth = request('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+urllib.parse.quote(api_key), 'POST', {'returnSecureToken': True})
+          except Exception as exc:
+              raise SystemExit('ANONYMOUS_AUTH_FAILED: '+str(exc))
+          token = auth['idToken']; uid = auth['localId']
+          root = db_url+'/nusPublicPresence/connections.json?auth='+urllib.parse.quote(token)
+          try:
+              before = request(root)
+          except Exception as exc:
+              raise SystemExit('RTDB_READ_FAILED: '+str(exc))
+          def count_sessions(data):
+              if not isinstance(data, dict): return 0, 0
+              users = 0; sessions = 0
+              for _, value in data.items():
+                  if isinstance(value, dict):
+                      users += 1
+                      sessions += len(value)
+              return users, sessions
+          users_before, sessions_before = count_sessions(before)
+          probe = '_github_diag_'+str(int(time.time()*1000))
+          probe_url = db_url+'/nusPublicPresence/connections/'+urllib.parse.quote(uid)+'/'+probe+'.json?auth='+urllib.parse.quote(token)
+          try:
+              request(probe_url, 'PUT', {'connectedAt': int(time.time()*1000)})
+          except Exception as exc:
+              raise SystemExit('RTDB_WRITE_FAILED: '+str(exc))
+          try:
+              after = request(root)
+              users_after, sessions_after = count_sessions(after)
+              request(probe_url, 'DELETE')
+          except Exception as exc:
+              try: request(probe_url, 'DELETE')
+              except Exception: pass
+              raise SystemExit('RTDB_VERIFY_OR_CLEANUP_FAILED: '+str(exc))
+          print('ANONYMOUS_AUTH: OK')
+          print('RTDB_READ: OK')
+          print('RTDB_WRITE_AND_DELETE: OK')
+          print('LIVE_UID_BUCKETS_BEFORE_TEST: '+str(users_before))
+          print('LIVE_SESSIONS_BEFORE_TEST: '+str(sessions_before))
+          print('SESSIONS_DURING_TEST: '+str(sessions_after))
+          print('PROBE_CLEANUP: completed')
+          PY
