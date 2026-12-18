@@ -281,7 +281,7 @@
       font-size:clamp(7px,.72vw,10px);letter-spacing:-.025em;line-height:1.4;
     }
     .nus-utility-row .nus-developer-contact{white-space:nowrap;font-size:9px}
-    @media(max-width:760px){
+    @media(max-width:430px){
       .nus-utility-row{grid-template-columns:1fr;gap:8px}
       .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{
         min-height:0;height:auto;padding:12px 14px;border-radius:14px;
@@ -294,6 +294,15 @@
       .nus-utility-row .nus-counter-metric-label{font-size:8px}
       .nus-utility-row .nus-counter-card .nus-counter-value{font-size:21px}
       .nus-utility-row .nus-developer-name{font-size:11px;letter-spacing:0}
+    }
+    @media(min-width:431px) and (max-width:760px){
+      .nus-utility-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{padding:7px;min-height:105px}
+      .nus-utility-row .nus-counter-title,.nus-utility-row .nus-developer-title,.nus-utility-row .youtube-heading{font-size:clamp(6px,1.3vw,8px)}
+      .nus-utility-row .nus-developer-name{font-size:clamp(6px,1.35vw,8px);letter-spacing:-.04em}
+      .nus-utility-row .nus-counter-metric-label{font-size:6px}
+      .nus-utility-row .nus-counter-card .nus-counter-value{font-size:clamp(14px,2.4vw,18px)}
+      .nus-utility-row .youtube-launch{font-size:clamp(6px,1.35vw,8px);padding-inline:3px}
     }
     @media(max-width:640px){
       .liturgical-content{padding:9px}
