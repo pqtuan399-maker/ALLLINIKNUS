@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T09:13:45.463331+00:00",
+  "sourceReadAt": "2026-12-18T09:34:27.725726+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -18,9 +18,9 @@
       "daysInMonth": 30,
       "complete": false,
       "sourceUrl": "https://www.tonggiaophanhanoi.org/thang-muoi-mot-2026/",
-      "pageTitle": "Tháng Mười Một - 2026 | TGP Hà Nội",
+      "pageTitle": "",
       "available": false,
-      "sourceIssue": "Liên kết tháng 11/2026 trên TGP Hà Nội hiện mở lịch niên 2025–2026. Không dùng dữ liệu của niên lịch cũ.",
+      "sourceIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn.",
       "intentionTitle": "",
       "intentionText": "",
       "monthThemes": [],
@@ -1145,7 +1145,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -3565,7 +3566,8 @@
         "rank": 28,
         "color": 28,
         "readings": 28
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -14491,7 +14493,8 @@
         "rank": 27,
         "color": 27,
         "readings": 27
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -14500,9 +14503,9 @@
       "daysInMonth": 31,
       "complete": false,
       "sourceUrl": "https://www.tonggiaophanhanoi.org/thang-muoi-hai-2027/",
-      "pageTitle": "Tháng Mười Hai 2027 | Tổng Giáo Phận Hà Nội",
+      "pageTitle": "",
       "available": false,
-      "sourceIssue": "Trang TGP Hà Nội ghi rõ: Chưa có dữ liệu cho tháng này.",
+      "sourceIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn.",
       "intentionTitle": "",
       "intentionText": "",
       "monthThemes": [],
