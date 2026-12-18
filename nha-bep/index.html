@@ -492,22 +492,15 @@ html,body,button,input,select,textarea{font-family:"Oswald","Arial Narrow",Arial
 </style><style id="nus-roster-meal-groups-v11">
 /* Visual boundaries for the roster's 2 / 3 / 3 meal columns.
    Scrolling, eight-column widths and shared row heights remain unchanged. */
-.day-block .roster-head-row .roster-label:nth-child(3),
-.day-block .roster-head-row .roster-label:nth-child(6),
-.day-block .roster-totals .roster-total:nth-child(3),
-.day-block .roster-totals .roster-total:nth-child(6),
-.day-block .roster-row .roster-name:nth-child(3),
-.day-block .roster-row .roster-name:nth-child(6){
-  border-left:2px solid #61849a;
-}
+.day-block .roster-head-row [data-meal-start],
+.day-block .roster-totals [data-meal-start],
+.day-block .roster-row .roster-name[data-meal-start]{border-left:2px solid #61849a}
 .day-block .roster-head-row .roster-label:nth-child(2),
 .day-block .roster-head-row .roster-label:nth-child(5),
 .day-block .roster-totals .roster-total:nth-child(2),
 .day-block .roster-totals .roster-total:nth-child(5),
 .day-block .roster-row .roster-name:nth-child(2),
-.day-block .roster-row .roster-name:nth-child(5){
-  border-right:1px solid #527488;
-}
+.day-block .roster-row .roster-name:nth-child(5){border-right:0}
 /* Only TODAY'S active meal group is raised; tomorrow is informational. */
 #today-roster .roster-label,
 #today-roster .roster-name,
@@ -768,56 +761,11 @@ html,body,button,input,select,textarea{font-family:"Oswald","Arial Narrow",Arial
 #today-roster .roster-total.roster-meal-active:nth-child(6){
   border-left:3px solid #70e6d2!important;
 }
-#today-roster .roster-label.roster-meal-active:nth-child(2),
-#today-roster .roster-label.roster-meal-active:nth-child(5),
-#today-roster .roster-label.roster-meal-active:nth-child(8),
-#today-roster .roster-row .roster-name.roster-meal-active:nth-child(2),
-#today-roster .roster-row .roster-name.roster-meal-active:nth-child(5),
-#today-roster .roster-row .roster-name.roster-meal-active:nth-child(8),
-#today-roster .roster-total.roster-meal-active:nth-child(2),
-#today-roster .roster-total.roster-meal-active:nth-child(5),
-#today-roster .roster-total.roster-meal-active:nth-child(8){
-  border-right:3px solid #70e6d2!important;
-}
 #today-roster .roster-meal-active.roster-empty{color:#afd7d6}
 .day-block.today .meal-card.meal-active .meal-heading{color:#f0fffc}
-/* Continue the 2 | 3 | 3 divisions through unused list height.
-   Static backgrounds add no rows and cannot shift names, totals or scroll position. */
-.day-block .roster-columns{
-  --roster-group-dividers:linear-gradient(90deg,
-    transparent 25%,#608ea4 25%,#608ea4 calc(25% + 3px),
-    transparent calc(25% + 3px),transparent 62.5%,
-    #608ea4 62.5%,#608ea4 calc(62.5% + 3px),transparent calc(62.5% + 3px));
-  background-image:var(--roster-group-dividers);
-}
-#today-roster[data-active-meal-group="morning"]{
-  --active-group-start:0%;--active-group-end:25%;
-}
-#today-roster[data-active-meal-group="lunch"]{
-  --active-group-start:25%;--active-group-end:62.5%;
-}
-#today-roster[data-active-meal-group="dinner"]{
-  --active-group-start:62.5%;--active-group-end:100%;
-}
-#today-roster[data-active-meal-group] .roster-columns{
-  background-image:
-    linear-gradient(90deg,
-      transparent var(--active-group-start),#70e6d2 var(--active-group-start),
-      #70e6d2 calc(var(--active-group-start) + 3px),
-      transparent calc(var(--active-group-start) + 3px),
-      transparent calc(var(--active-group-end) - 3px),
-      #70e6d2 calc(var(--active-group-end) - 3px),#70e6d2 var(--active-group-end),
-      transparent var(--active-group-end)),
-    var(--roster-group-dividers),
-    linear-gradient(90deg,
-      transparent var(--active-group-start),#254b5b var(--active-group-start),
-      #254b5b var(--active-group-end),transparent var(--active-group-end));
-}
-/* Leave room for a system scrollbar even on a 320px phone viewport. */
-@media(max-width:650px){html,body{min-width:0}}
-@media(prefers-reduced-motion:reduce){
- #today-roster .roster-meal-active{transition:none}
-}
+/* Cell borders provide the 2|3|3 dividers once; no gradient overlays. */
+.day-block .roster-columns,#today-roster[data-active-meal-group] .roster-columns{background-image:none!important;}
+
 </style><style id="nus-meal-fullscreen-roster-v3">
 /* Full-screen meal roster: fixed headers/totals, vertical row scrolling. */
 .meal-roster-overlay[hidden]{display:none!important}
@@ -850,6 +798,55 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
 .meal-roster-footer{min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;background:#102538;border-top:1px solid #31556c;color:#a9c3d4;font-size:11px;font-weight:650}
 @media(max-width:650px){.meal-roster-overlay{padding:0}.meal-roster-window{border-radius:0;border:0}.meal-roster-topbar{min-height:56px;padding:8px 10px;gap:7px}.meal-roster-close{min-width:76px;padding:9px 10px;font-size:12px}.meal-roster-column-head{min-height:42px;padding:6px 3px;font-size:12px}.meal-roster-full-row{min-height:40px}.meal-roster-full-cell{min-height:40px;padding:6px 5px;font-size:12px}.meal-roster-total{min-height:44px}.meal-roster-footer{font-size:10px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.meal-roster-full-scroll{scroll-behavior:auto}}
+</style>
+<style id="nus-table-overlap-fix-v15">
+.day-block .roster-row{
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  grid-auto-rows:minmax(31px,auto);align-items:stretch;min-width:0;
+}
+.day-block .roster-row .roster-name{
+  display:grid;align-content:center;justify-content:stretch;
+  box-sizing:border-box;min-width:0;min-height:31px;height:auto;margin:0;
+  padding:5px 5px;line-height:1.32;white-space:normal;
+  word-break:normal;overflow-wrap:anywhere;overflow:hidden;text-overflow:clip;
+  font-size:clamp(10px,.68vw,13px);
+}
+.day-block .roster-row .roster-name:nth-child(2),
+.day-block .roster-row .roster-name:nth-child(5){border-right:0!important}
+.day-block .roster-head-row .roster-label:nth-child(2),
+.day-block .roster-head-row .roster-label:nth-child(5),
+.day-block .roster-totals .roster-total:nth-child(2),
+.day-block .roster-totals .roster-total:nth-child(5){border-right:0!important}
+.day-block .roster-head-row .roster-label{box-sizing:border-box;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.15;padding:5px 3px}
+.day-block .roster-head-row [data-meal-start],
+.day-block .roster-totals [data-meal-start],
+.day-block .roster-row .roster-name[data-meal-start]{border-left:2px solid #61849a!important}
+.day-block .roster-columns,#today-roster[data-active-meal-group] .roster-columns{background-image:none!important}
+#today-roster .roster-row .roster-name.roster-meal-active:nth-child(1),
+#today-roster .roster-row .roster-name.roster-meal-active:nth-child(3),
+#today-roster .roster-row .roster-name.roster-meal-active:nth-child(6),
+#today-roster .roster-head-row .roster-label.roster-meal-active:nth-child(1),
+#today-roster .roster-head-row .roster-label.roster-meal-active:nth-child(3),
+#today-roster .roster-head-row .roster-label.roster-meal-active:nth-child(6),
+#today-roster .roster-totals .roster-total.roster-meal-active:nth-child(1),
+#today-roster .roster-totals .roster-total.roster-meal-active:nth-child(3),
+#today-roster .roster-totals .roster-total.roster-meal-active:nth-child(6){border-left:3px solid #70e6d2!important}
+.meal-roster-column-head,.meal-roster-full-cell{
+  display:grid;align-content:center;min-width:0;box-sizing:border-box;
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;
+}
+@media(max-width:650px){
+  .day-block .meal-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .day-block .meal-card{min-height:0!important;padding:10px!important}
+  .day-block .meal-card .meal-heading{white-space:normal;overflow-wrap:anywhere}
+  .day-block .roster-row .roster-name{min-height:34px;padding:6px 5px;font-size:12px;line-height:1.34}
+  .day-block .roster-head-row .roster-label{font-size:11px;line-height:1.15;padding:5px 2px}
+}
+@media(max-width:380px){
+  .day-block .roster-row .roster-name{font-size:11px;padding:5px 3px}
+  .day-block .roster-head-row .roster-label{font-size:10px}
+  .meal-roster-full-cell{padding:6px 4px;font-size:11px}
+}
 </style>
 </head><body>
 <main class="app">
@@ -1183,7 +1180,6 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
     const mealGroup=index=>index<2?'morning':index<5?'lunch':'dinner';
     const mealCellAttributes=index=>{
       const start=index===2?' data-meal-start="lunch"':index===5?' data-meal-start="dinner"':'';
-      const end=index===1?' data-meal-end="morning"':index===4?' data-meal-end="lunch"':'';
       return start+end;
     };
     const headers=day.headings.map((h,index)=>
@@ -2351,7 +2347,6 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
       'body .day-block .roster-row .roster-name{background:'+surface+' !important;background-image:none !important;color:'+contrastText(surface)+' !important;-webkit-text-fill-color:'+contrastText(surface)+' !important;border-color:'+border+' !important;}',
       'body .day-block .roster-row:nth-child(even) .roster-name{background:'+card+' !important;}',
       'body .day-block .roster-head-row [data-meal-start],body .day-block .roster-row .roster-name[data-meal-start],body .day-block .roster-totals [data-meal-start]{border-left:2px solid '+border+' !important;}',
-      'body .day-block .roster-head-row [data-meal-end],body .day-block .roster-row .roster-name[data-meal-end],body .day-block .roster-totals [data-meal-end]{border-right:1px solid '+border+' !important;}',
       'body .day-block .roster-totals,body .day-block .roster-totals .roster-total{background:'+surface+' !important;background-image:none !important;color:'+contrastText(surface)+' !important;-webkit-text-fill-color:'+contrastText(surface)+' !important;border-color:'+border+' !important;box-shadow:inset 0 1px #ffffff20 !important;}',
       'body #today-roster .roster-head-row .roster-label.roster-meal-active,body #today-roster .roster-row .roster-name.roster-meal-active,body #today-roster .roster-totals .roster-total.roster-meal-active{background:'+selected+' !important;background-image:none !important;color:'+selectedText+' !important;-webkit-text-fill-color:'+selectedText+' !important;border-color:'+accent+' !important;box-shadow:inset 0 1px #ffffff26 !important;}',
       'body .day-block .roster-controls{background:'+raised+' !important;background-image:none !important;color:'+muted+' !important;-webkit-text-fill-color:'+muted+' !important;border-color:'+border+' !important;}',
@@ -2369,8 +2364,6 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
       'body .day-block-head,body .tile-head{font-weight:'+headingWeight+' !important;}',
       'body button:focus-visible,body a:focus-visible,body .roster-scroll:focus-visible{outline:3px solid '+accent+' !important;outline-offset:2px !important;}',
       'body hr{border-color:'+border+' !important;}',
-      'body #today-roster .roster-columns{--roster-group-dividers:linear-gradient(90deg,transparent 25%,'+border+' 25%,'+border+' calc(25% + 2px),transparent calc(25% + 2px),transparent 62.5%,'+border+' 62.5%,'+border+' calc(62.5% + 2px),transparent calc(62.5% + 2px)) !important;}',
-      'body #today-roster[data-active-meal-group] .roster-columns{background-image:linear-gradient(90deg,transparent var(--active-group-start),'+accent+' var(--active-group-start),'+accent+' calc(var(--active-group-start) + 3px),transparent calc(var(--active-group-start) + 3px),transparent calc(var(--active-group-end) - 3px),'+accent+' calc(var(--active-group-end) - 3px),'+accent+' var(--active-group-end),transparent var(--active-group-end)),var(--roster-group-dividers),linear-gradient(90deg,transparent var(--active-group-start),'+surface+' var(--active-group-start),'+surface+' var(--active-group-end),transparent var(--active-group-end)) !important;}',
       'body :where(:not(#nus-theme-control):not(#nus-theme-control *)){font-style:normal !important;}'
     ];
     return css.join('\n');
