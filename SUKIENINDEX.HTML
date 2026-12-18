@@ -1275,7 +1275,7 @@ html,body{width:100%;min-width:0;max-width:100%}
 }
 .embedded .events>.event{
   grid-column:1;grid-row:1;grid-area:topic;
-  width:min(100%,430px);max-width:100%;
+  width:min(100%,clamp(260px,52%,360px));max-width:100%;
   justify-self:center;align-self:center;
   min-width:0;margin-inline:auto;
 }
@@ -1335,7 +1335,7 @@ html,body{width:100%;min-width:0;max-width:100%}
   }
   body.embedded-fit .events>.event{
     grid-column:1;grid-row:1;grid-area:topic;
-    width:min(100%,430px);max-width:100%;
+    width:min(100%,clamp(260px,52%,360px));max-width:100%;
     justify-self:center;align-self:center;
   }
   body.embedded-fit .events>.liturgical-calendar{
@@ -1371,7 +1371,7 @@ html,body{width:100%;min-width:0;max-width:100%}
     min-height:14px;font-size:clamp(5px,.42vw,6.5px);
   }
   body.embedded-fit .events>.liturgical-calendar .liturgical-month-grid{
-    align-content:stretch;grid-auto-rows:minmax(0,1fr);gap:2px;min-height:0;
+    flex:1 1 auto;width:100%;height:100%;align-content:stretch;grid-auto-rows:minmax(0,1fr);gap:2px;min-height:0;
   }
   body.embedded-fit .events>.liturgical-calendar .liturgical-day-cell{
     min-height:0;aspect-ratio:1/1;padding:2px;gap:1px;border-radius:5px;
@@ -1397,7 +1397,7 @@ html,body{width:100%;min-width:0;max-width:100%}
   body.embedded-fit .events>.liturgical-calendar .liturgical-swatch{width:6px;height:6px}
 }
 @media(min-width:350px) and (max-height:760px){
-  body.embedded-fit .events>.event{width:min(100%,340px)}
+  body.embedded-fit .events>.event{width:min(100%,300px)}
   body.embedded-fit .events>.event>.event-content{padding:3px 6px!important}
   body.embedded-fit .events>.event .event-title{font-size:clamp(7px,.68vw,10px)!important}
   body.embedded-fit .events>#nus-bottom-meta>.nus-counter-card,
