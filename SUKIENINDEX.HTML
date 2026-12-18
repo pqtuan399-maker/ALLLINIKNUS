@@ -926,6 +926,44 @@
     }
 
   </style>
+
+<style id="nus-event-image-frame-16x9">
+/* Khung ảnh chủ đề luôn giữ tỷ lệ 16:9, ảnh gốc hiển thị trọn vẹn, không bị cắt. */
+.events > .event > .event-image-frame{
+  display:block!important;
+  position:relative;
+  width:100%!important;
+  max-width:100%;
+  aspect-ratio:16 / 9!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden;
+  background:#eaf1f4;
+}
+.events > .event > .event-image-frame > .event-image{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+.liturgical-day-reading.is-missing{color:#b34d46!important;font-weight:850!important}
+.liturgical-day-cell{isolation:isolate}
+.liturgical-day-reading{flex:0 1 auto;max-width:100%;text-overflow:clip}
+@media(max-width:760px){
+  .events > .event > .event-image-frame{border-radius:0}
+  .events > .event > .event-image-frame > .event-image{object-fit:contain!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .events > .event > .event-image-frame > .event-image{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -1070,7 +1108,14 @@
      img.decoding = 'async';
 }
 
+      if (!isVideo) {
+        img.loading = 'eager';
+        img.fetchPriority = 'high';
+      }
       img.src = event.image;
+      img.addEventListener('load', () => window.dispatchEvent(new Event('resize')), { once:true });
+      const imageFrame = element('div', 'event-image-frame');
+      imageFrame.append(img);
       const content = element('div', 'event-content');
       const info = element('div');
       const date = element('div', 'event-label');
@@ -1078,7 +1123,7 @@
       const title = element('h2', 'event-title', event.title);
       info.append(date, title);
       content.append(info);
-      card.append(img, content);
+      card.append(imageFrame, content);
       document.getElementById('events').append(card);
 
       fitEventTitle(title);
@@ -1240,13 +1285,25 @@
           cell.append(element('span', 'liturgical-day-short', summary || 'Ngày thường'));
 
           if (day.rank) cell.append(element('span', 'liturgical-day-rank', day.rank));
-          if (Array.isArray(day.readings) && day.readings.length) {
-            const readingText = day.readings.join(' · ');
-            const readingElement = element('span', 'liturgical-day-reading', readingText);
-            readingElement.title = readingText;
-            readingElement.setAttribute('aria-label', 'Bài đọc: ' + readingText);
-            cell.append(readingElement);
-          }
+          const readings = Array.isArray(day.readings)
+            ? day.readings.map(value => String(value || '').trim()).filter(Boolean)
+            : [];
+          const readingText = readings.length
+            ? readings.join(' · ')
+            : 'Chưa có bài đọc trong dữ liệu nguồn';
+          const readingElement = element('span', 'liturgical-day-reading', readingText);
+          if (!readings.length) readingElement.classList.add('is-missing');
+          readingElement.title = readings.length
+            ? 'Bài đọc đầy đủ: ' + readingText
+            : 'Nguồn lịch chưa cung cấp bài đọc cho ngày này.';
+          readingElement.setAttribute('aria-label', 'Bài đọc: ' + readingText);
+          cell.append(readingElement);
+          cell.title = [
+            liturgicalTitle(day),
+            day.rank ? 'Bậc lễ: ' + day.rank : '',
+            day.color ? 'Màu áo: ' + day.color : '',
+            readings.length ? 'Bài đọc: ' + readingText : 'Chưa có bài đọc trong dữ liệu nguồn'
+          ].filter(Boolean).join(' • ');
         } else {
           cell.append(element('span', 'liturgical-day-short',
             month.available ? 'Chưa có dữ liệu' : 'Chưa cập nhật'));
