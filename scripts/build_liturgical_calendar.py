@@ -223,7 +223,7 @@ def parse_month(year, month, label, slug, session, existing_month=None):
     # Detect the wrong liturgical year before returning for a missing article
     # heading. The November 2026 URL has previously resolved to the 2025–2026
     # calendar, which must never be imported as 2026–2027 data.
-    page_evidence = page_title + "\\n" + "\\n".join(body_lines)
+    page_evidence = page_title + " " + " ".join(body_lines)
     if year == 2026 and month == 11 and any(
         token in page_evidence
         for token in ("2025 - 2026", "2025-2026", "2025–2026")
