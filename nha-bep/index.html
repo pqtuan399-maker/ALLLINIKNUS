@@ -848,6 +848,105 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
   .meal-roster-full-cell{padding:6px 4px;font-size:11px}
 }
 </style>
+
+<style id="nus-kitchen-responsive-grid-guardrails">
+/* CSS only: giữ nguyên dữ liệu, API, đồng bộ và các thao tác của nhà bếp. */
+.day-block,.day-block .roster,.day-block .roster-grid,.day-block .roster-inner,
+.day-block .roster-scroll,.day-block .roster-columns{min-width:0}
+.day-block .roster-grid{
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+.day-block .roster-inner{min-width:920px!important;width:max(100%,920px)!important}
+.day-block .roster-head-row,
+.day-block .roster-columns,
+.day-block .roster-totals{
+  display:grid!important;
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  gap:0!important;
+}
+.day-block .roster-row{
+  display:grid!important;
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  gap:0!important;
+  min-width:0;
+  margin:0!important;
+  border:0!important;
+}
+.day-block .roster-head-row .roster-label,
+.day-block .roster-row .roster-name,
+.day-block .roster-totals .roster-total{
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-overflow:clip!important;
+  box-shadow:none!important;
+}
+.day-block .roster-row .roster-name{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:32px!important;
+  height:auto!important;
+  padding:5px 6px!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  border-right:1px solid #34516a!important;
+  border-bottom:1px solid #34516a!important;
+}
+.day-block .roster-row .roster-name:last-child,
+.day-block .roster-head-row .roster-label:last-child,
+.day-block .roster-totals .roster-total:last-child{border-right:0!important}
+.day-block .roster-head-row .roster-label{
+  min-height:42px!important;
+  height:auto!important;
+  padding:5px 4px!important;
+  white-space:normal!important;
+  line-height:1.2!important;
+  border-right:1px solid #8da8bc!important;
+  border-bottom:2px solid #368e98!important;
+}
+.day-block .roster-totals .roster-total{
+  min-height:42px!important;
+  height:auto!important;
+  border-right:1px solid #395672!important;
+}
+.day-block .roster-list-column{min-width:0!important;border-right:0!important}
+.day-block .roster-scroll{overflow-y:auto!important;overflow-x:hidden!important}
+.day-block .meal-grid,.day-block .meal-card,.day-block .meal-lines,
+.day-block .meal-line,.day-block .meal-extras{min-width:0;max-width:100%}
+.day-block .meal-card{height:auto!important;overflow:auto!important}
+.day-block .meal-line,.day-block .meal-extras span{
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+@media(max-width:1100px){
+  .day-pair{grid-template-columns:minmax(0,1fr)!important}
+  .day-block .roster{min-width:0!important}
+}
+@media(max-width:650px){
+  .app{width:100%;max-width:100%;padding:8px!important}
+  .header,.brand,.toolbar,.day-alert-head,.alert-actions{min-width:0;max-width:100%}
+  .day-block .roster-inner{min-width:920px!important}
+  .day-block .roster-row .roster-name{font-size:11px!important;min-height:34px!important;padding:5px 4px!important}
+  .day-block .roster-head-row .roster-label{font-size:11px!important}
+  .day-block .meal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .day-block .meal-card{min-width:0!important}
+}
+@media(max-width:360px){
+  .brand h1{font-size:14px!important;overflow-wrap:anywhere}
+  .day-block .meal-grid{gap:4px!important;padding:5px!important}
+  .day-block .meal-card{padding:6px 4px!important}
+  .day-block .meal-card .meal-line{font-size:9px!important}
+}
+</style>
 </head><body>
 <main class="app">
 <header class="header"><div class="brand"><div class="logo nus-brand-logo"><img src="../logo-nha-ung-sinh.png" alt="Logo Nhà Ứng Sinh Thánh Gioan – Tổng Giáo phận Hà Nội" loading="eager" decoding="async"></div><div><h1>NUS • MÀN HÌNH NHÀ BẾP</h1><p id="week">“Ở lại với Người” (x. Ga 1,39)</p></div></div><div class="toolbar"><span class="badge" id="state" title="Website kiểm tra API V7 mỗi 3 giây khi trang đang mở; nguồn Google Sheets có thể cập nhật chậm hơn.">ĐANG KIỂM TRA KẾT NỐI...</span><div class="clock"><strong id="time">--:--:--</strong><span id="day">Giờ Việt Nam</span></div><div id="nus-theme-control">
