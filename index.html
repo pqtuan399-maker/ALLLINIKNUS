@@ -323,6 +323,107 @@ h1{
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* NÂNG CẤP THẺ: màu nhận diện riêng, bề mặt nhiều lớp và độ sâu rõ ràng */
+.option{
+  border-color:var(--card-border,rgba(30,54,70,.11));
+  background:
+    radial-gradient(circle at 100% 0%,var(--card-glow,rgba(255,255,255,0)) 0,transparent 48%),
+    linear-gradient(145deg,rgba(255,255,255,.98) 0%,var(--card-tint,#f3f7f8) 100%);
+  box-shadow:
+    0 2px 4px rgba(17,42,58,.035),
+    0 9px 22px rgba(17,42,58,.075),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.option::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:0;top:18%;bottom:18%;
+  width:4px;border-radius:0 8px 8px 0;
+  background:var(--card-accent,#78909c);
+  opacity:.9;
+  transition:top .25s ease,opacity .25s ease;
+}
+.option::before{
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.82),transparent 58%),
+    radial-gradient(circle at 92% 88%,var(--card-glow,rgba(255,255,255,0)),transparent 55%);
+}
+.option:active{box-shadow:0 3px 10px rgba(17,42,58,.09),inset 0 1px 0 rgba(255,255,255,.9)}
+@media(hover:hover){
+  .option:hover{
+    transform:translateY(-6px);
+    border-color:var(--card-border-hover,var(--card-accent,#078b83));
+    box-shadow:0 17px 32px rgba(17,42,58,.14),0 4px 10px rgba(17,42,58,.06),inset 0 1px 0 rgba(255,255,255,.98);
+  }
+  .option:hover::after{top:8%;opacity:1}
+}
+.regular{--card-accent:#078b83;--card-tint:#e8f8f5;--card-glow:rgba(28,190,166,.20);--card-border:rgba(8,139,131,.17);--card-border-hover:#13a995}
+.urgent{--card-accent:#d94c50;--card-tint:#fff0ee;--card-glow:rgba(242,106,96,.20);--card-border:rgba(217,76,80,.18);--card-border-hover:#e76562}
+.kitchen{--card-accent:#e77919;--card-tint:#fff4e6;--card-glow:rgba(255,173,54,.22);--card-border:rgba(231,121,25,.20);--card-border-hover:#f39a35}
+.public-info{--card-accent:#2874c7;--card-tint:#eef5ff;--card-glow:rgba(68,139,226,.18);--card-border:rgba(40,116,199,.17);--card-border-hover:#4c91dc}
+.drive{--card-accent:#735dbb;--card-tint:#f2efff;--card-glow:rgba(139,116,220,.18);--card-border:rgba(115,93,187,.17);--card-border-hover:#8d78d4}
+.music{--card-accent:#b37a27;--card-tint:#fff7e9;--card-glow:rgba(231,178,75,.20);--card-border:rgba(179,122,39,.18);--card-border-hover:#ca9844}
+.option .icon-wrap{z-index:0}
+.app-icon{
+  outline:1px solid rgba(255,255,255,.92);
+  outline-offset:1px;
+}
+.resource-grid .option{
+  min-height:120px;
+  box-shadow:0 3px 7px rgba(17,42,58,.04),0 9px 20px rgba(17,42,58,.065),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.resource-grid .option .icon-wrap{
+  width:50px;height:50px;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(235,242,246,.86));
+  box-shadow:0 5px 13px rgba(23,48,65,.10);
+}
+.resource-grid .option .app-icon{
+  width:42px;height:42px;border-radius:11px;
+}
+.tgp-link{
+  --accent:#b47a20;
+  --glow:rgba(210,157,57,.3);
+  --card-accent:#1672a8;
+  --card-tint:#edf6fb;
+  --card-glow:rgba(27,132,183,.18);
+  --card-border:rgba(32,112,158,.21);
+  --card-border-hover:#277fae;
+  background:
+    radial-gradient(circle at 96% 5%,rgba(221,180,91,.22),transparent 43%),
+    linear-gradient(145deg,#fff 0%,#edf7fb 54%,#fff8e9 100%);
+}
+.tgp-link .icon-wrap{
+  width:58px;height:58px;padding:5px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:17px;
+  background:linear-gradient(145deg,#fff,#f5f8fa);
+  box-shadow:0 7px 18px rgba(18,57,78,.12),inset 0 1px 0 #fff;
+}
+.tgp-link .app-icon{
+  width:46px;height:46px;object-fit:contain;
+  border:0;outline:0;border-radius:8px;
+  background:transparent;box-shadow:none;
+}
+.tgp-link .kicker{color:#94691f}
+.tgp-link .title{color:#18374d}
+.tgp-link .description{color:#647781}
+.tgp-link .arrow{color:#176b98;background:rgba(255,255,255,.88)}
+.resource-grid .tgp-link .icon-wrap{width:50px;height:50px;padding:4px}
+.resource-grid .tgp-link .app-icon{width:40px;height:40px;object-fit:contain}
+@media(max-width:850px){
+  .resource-grid .option{
+    min-height:146px;
+    box-shadow:0 4px 9px rgba(17,42,58,.045),0 10px 22px rgba(17,42,58,.075),inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .resource-grid .tgp-link .icon-wrap{width:50px;height:50px;padding:4px}
+  .resource-grid .tgp-link .app-icon{width:40px;height:40px;object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){.option::after{transition:none}}
+
   </style>
   <style id="nus-kitchen-card-style">
 .option.kitchen{--accent:#ee7b19;--accent-2:#ffae31;--soft:#fff5e9}
@@ -603,7 +704,7 @@ h1{
             >
               <div class="icon-wrap">
                 <span class="halo" aria-hidden="true"></span>
-                <img class="app-icon" src="background-assets/logo-nus.png" alt="Logo Nhà Ứng Sinh">
+                <img class="app-icon" src="https://www.tonggiaophanhanoi.org/wp-content/uploads/2023/07/Logo-TGP-HN_png-800x800.png" alt="Logo chính thức Tổng Giáo phận Hà Nội" loading="lazy" decoding="async">
               </div>
               <div class="copy">
                 <div class="kicker">Tổng Giáo phận Hà Nội</div>
