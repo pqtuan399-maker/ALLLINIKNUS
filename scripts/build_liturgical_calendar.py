@@ -350,7 +350,32 @@ def main():
     months = []
     for year, month, label, slug in MONTHS:
         print(f"Fetching {label}: {BASE + slug}")
-        months.append(parse_month(year, month, label, slug, session, existing_months.get((year, month))))
+        previous_month = existing_months.get((year, month))
+        current_month = parse_month(year, month, label, slug, session, previous_month)
+
+        # Never overwrite a verified month with an empty or shorter refresh result.
+        # A month is only replaced by a complete new snapshot or a source result
+        # with at least as many available days as the saved snapshot.
+        if previous_month and previous_month.get("available") and previous_month.get("days"):
+            previous_count = len(previous_month.get("days", []))
+            current_count = len(current_month.get("days", []))
+            previous_complete = bool(previous_month.get("complete"))
+            current_complete = bool(current_month.get("complete"))
+            should_keep_previous = (
+                not current_month.get("available")
+                or current_count < previous_count
+                or (previous_complete and not current_complete)
+            )
+            if should_keep_previous:
+                preserved = dict(previous_month)
+                preserved["refreshIssue"] = (
+                    current_month.get("sourceIssue")
+                    or "Nguồn mới trả về ít ngày hơn bản đã xác minh; tiếp tục dùng bản đầy đủ đã lưu."
+                )
+                current_month = preserved
+                print(f"WARNING: {label}: retaining verified {previous_count}-day snapshot.")
+
+        months.append(current_month)
         time.sleep(0.6)
 
     result = {
