@@ -192,6 +192,185 @@
       .nus-bottom-meta{grid-template-columns:1fr}
     }
 
+
+    /* LỊCH THÁNG DẠNG Ô VUÔNG 7 CỘT */
+    .liturgical-weekdays,.liturgical-month-grid{
+      display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+      gap:clamp(2px,.45vw,6px);min-width:0;
+    }
+    .liturgical-weekdays{margin:0 0 5px}
+    .liturgical-weekday{
+      display:grid;place-items:center;min-width:0;min-height:24px;
+      border-radius:7px;background:#eaf1f3;color:#536d79;
+      font-size:clamp(7px,.62vw,9px);font-weight:950;letter-spacing:.04em;
+    }
+    .liturgical-day-empty{aspect-ratio:1/1;min-width:0}
+    .liturgical-day-cell{
+      position:relative;display:flex;flex-direction:column;align-items:stretch;
+      justify-content:flex-start;gap:clamp(2px,.35vw,5px);
+      min-width:0;min-height:0;aspect-ratio:1/1;padding:clamp(4px,.62vw,9px);
+      overflow:hidden;border:1px solid #dce6eb;border-radius:clamp(7px,1vw,13px);
+      background:linear-gradient(150deg,#fff 0%,#f5f9fa 100%);
+      color:#25465a;text-align:left;cursor:pointer;
+      box-shadow:0 2px 6px rgba(22,55,74,.045);
+      transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+    }
+    .liturgical-day-cell:hover:not(:disabled){
+      border-color:#70aeb0;background:#f0faf8;box-shadow:0 4px 12px rgba(20,104,104,.10)
+    }
+    .liturgical-day-cell.is-selected{
+      border:2px solid #168c83;background:linear-gradient(145deg,#e8f8f4,#f6fbfb);
+      box-shadow:inset 0 0 0 1px #fff,0 4px 12px rgba(14,130,119,.12);
+      padding:calc(clamp(4px,.62vw,9px) - 1px);
+    }
+    .liturgical-day-cell.is-sunday:not(.is-selected){background:linear-gradient(145deg,#fffaf0,#fff)}
+    .liturgical-day-cell:disabled{cursor:default;background:#f0f3f4;border-style:dashed;opacity:.72}
+    .liturgical-day-cell-top{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0}
+    .liturgical-day-number{display:block;color:#176d82;font-size:clamp(12px,1.2vw,19px);font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
+    .liturgical-day-dot{display:block;width:clamp(7px,.7vw,11px);height:clamp(7px,.7vw,11px);flex:0 0 auto;border:1px solid #aebbc2;border-radius:50%;box-shadow:0 0 0 2px #fff}
+    .liturgical-missing-mark{color:#aeb9be;font-size:10px}
+    .liturgical-day-short{
+      display:-webkit-box;min-width:0;overflow:hidden;
+      color:#546d79;font-size:clamp(7px,.72vw,10px);font-weight:650;line-height:1.23;
+      overflow-wrap:anywhere;word-break:normal;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+    }
+    .liturgical-day-rank{
+      display:block;width:fit-content;max-width:100%;margin-top:auto;
+      padding:2px 5px;border-radius:99px;background:#eaf0f2;color:#667b85;
+      font-size:clamp(6px,.58vw,8px);font-weight:850;line-height:1.15;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .liturgical-selected-day{
+      min-width:0;margin-top:12px;padding:12px 14px;
+      border:1px solid #dae7e9;border-left:3px solid #b98c35;
+      border-radius:13px;background:linear-gradient(135deg,#fff 0%,#f7faf9 100%);
+      box-shadow:0 4px 12px rgba(25,57,72,.045);
+    }
+    .liturgical-selected-heading{display:flex;align-items:center;gap:10px;min-width:0}
+    .liturgical-selected-date{
+      display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+      border-radius:12px;background:#e5f2f2;color:#126b79;font-size:19px;
+      font-weight:950;font-variant-numeric:tabular-nums;
+    }
+    .liturgical-selected-copy{min-width:0}
+    .liturgical-selected-month{margin:0 0 3px;color:#8b733f;font-size:8px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+    .liturgical-selected-title{margin:0;color:#183e56;font-size:clamp(12px,1.1vw,16px);font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+    .liturgical-selected-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+    .liturgical-detail-chip{
+      display:inline-flex;align-items:center;gap:4px;max-width:100%;
+      padding:4px 7px;border-radius:99px;background:#edf3f4;color:#4e6c78;
+      font-size:8px;font-weight:850;line-height:1.25;overflow-wrap:anywhere;
+    }
+    .liturgical-detail-color{background:#f8f2e7;color:#876b35}
+    .liturgical-readings{margin-top:9px;padding:8px 10px;border-radius:9px;background:#edf6f7}
+    .liturgical-readings strong{display:block;margin-bottom:4px;color:#317a7a;font-size:8px;letter-spacing:.08em}
+    .liturgical-readings p{margin:0 0 3px;color:#3b5968;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+    .liturgical-source-details{margin-top:9px}
+    .liturgical-source-details summary{color:#176c91;font-size:9px;font-weight:900;cursor:pointer}
+    .liturgical-source-details[open] summary{margin-bottom:7px}
+    .liturgical-day-details p{overflow-wrap:anywhere;word-break:normal}
+    .liturgical-source-warning{overflow-wrap:anywhere}
+    /* A moving activity rail replaces the long Realtime status sentence. */
+    .nus-counter-status-sr{
+      position:absolute!important;width:1px!important;height:1px!important;
+      padding:0!important;margin:-1px!important;overflow:hidden!important;
+      clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+    }
+    .nus-counter-loading{
+      position:relative;display:block;width:100%;height:5px;margin-top:9px;
+      overflow:hidden;border-radius:99px;background:#e6eef0;
+    }
+    .nus-counter-loading span{
+      display:block;width:32%;height:100%;border-radius:inherit;
+      background:linear-gradient(90deg,#078b83,#5cc5b5,#078b83);
+      animation:nus-counter-sweep 1.25s ease-in-out infinite alternate;
+      will-change:transform;
+    }
+    @keyframes nus-counter-sweep{from{transform:translateX(-4%)}to{transform:translateX(218%)}}
+    #nus-counter-status[data-status="offline"]+.nus-counter-loading span{
+      background:linear-gradient(90deg,#bb5550,#e69b73,#bb5550);
+    }
+    #nus-counter-status[data-status="warning"]+.nus-counter-loading span{
+      background:linear-gradient(90deg,#b68a34,#f0ca69,#b68a34);
+    }
+    .nus-utility-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.65vw,10px)}
+    .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{
+      min-width:0;max-width:100%;overflow:hidden;
+    }
+    .nus-utility-row .youtube-heading,.nus-utility-row .nus-counter-title,.nus-utility-row .nus-developer-title{
+      min-width:0;white-space:nowrap;flex-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .nus-utility-row .youtube-launch{
+      display:flex;align-items:center;justify-content:center;min-width:0;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .nus-utility-row .nus-developer-name{
+      display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      overflow-wrap:normal;word-break:normal;
+    }
+    .nus-utility-row .nus-counter-loading{width:100%;height:4px;margin-top:8px}
+    @media(max-width:760px){
+      .liturgical-content{padding:8px}
+      .liturgical-weekday{min-height:20px;font-size:clamp(6px,1.1vw,8px)}
+      .liturgical-day-cell{padding:5px;gap:3px}
+      .liturgical-day-number{font-size:clamp(11px,2.2vw,16px)}
+      .liturgical-day-short{-webkit-line-clamp:2;font-size:clamp(6px,1.15vw,8px)}
+      .liturgical-day-rank{font-size:6px;padding:2px 4px}
+      .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{
+        min-height:110px;padding:8px 7px;
+      }
+      .nus-utility-row .nus-counter-metric-label{font-size:clamp(5px,.8vw,7px)}
+      .nus-utility-row .nus-counter-card .nus-counter-value{font-size:clamp(13px,2.2vw,18px)}
+      .nus-utility-row #nus-active-counter::after{font-size:7px}
+      .nus-utility-row .nus-developer-name{font-size:clamp(6px,1.1vw,8px);letter-spacing:-.03em}
+      .nus-utility-row .nus-developer-contact{font-size:8px}
+      .nus-utility-row .youtube-heading{font-size:clamp(6px,1.1vw,8px)}
+      .nus-utility-row .youtube-launch{font-size:clamp(6px,1vw,8px);padding-inline:3px}
+    }
+    @media(max-width:480px){
+      .liturgical-weekdays,.liturgical-month-grid{gap:2px}
+      .liturgical-weekday{min-height:18px;font-size:6px;border-radius:4px}
+      .liturgical-day-cell{border-radius:6px;padding:3px;gap:2px}
+      .liturgical-day-number{font-size:clamp(11px,3.4vw,14px)}
+      .liturgical-day-short,.liturgical-day-rank{display:none}
+      .liturgical-day-dot{width:7px;height:7px}
+      .liturgical-day-cell-top{align-items:center}
+      .liturgical-selected-day{padding:9px}
+      .liturgical-selected-date{width:36px;height:36px;flex-basis:36px;font-size:17px}
+      .liturgical-selected-title{font-size:12px}
+      .liturgical-detail-chip{font-size:7px}
+      .liturgical-readings p,.liturgical-day-details p{font-size:9px}
+      .nus-utility-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+      .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{
+        min-height:104px;padding:6px 5px;border-radius:10px;
+      }
+      .nus-utility-row .youtube-heading,.nus-utility-row .nus-counter-title,.nus-utility-row .nus-developer-title{
+        font-size:clamp(5.5px,1.7vw,7px);letter-spacing:0;gap:3px;
+      }
+      .nus-utility-row .youtube-heading svg,.nus-utility-row .nus-counter-title svg,.nus-utility-row .nus-developer-title svg{
+        width:12px;height:12px;flex-basis:12px;
+      }
+      .nus-utility-row .youtube-launch{min-height:31px;padding:4px 2px;font-size:6px;gap:3px}
+      .nus-utility-row .youtube-launch svg{width:11px;height:11px;flex:0 0 11px}
+      .nus-utility-row .nus-counter-metrics{gap:3px}
+      .nus-utility-row .nus-counter-metric{padding:5px 3px}
+      .nus-utility-row .nus-counter-metric-label{font-size:5px;gap:1px}
+      .nus-utility-row .nus-counter-metric-label svg{width:8px;height:8px;flex-basis:8px}
+      .nus-utility-row .nus-counter-card .nus-counter-value{font-size:clamp(12px,3.5vw,16px)}
+      .nus-utility-row #nus-active-counter::after{font-size:6px}
+      .nus-utility-row .nus-developer-name{font-size:clamp(5.5px,1.7vw,7px);letter-spacing:-.04em}
+      .nus-utility-row .nus-developer-contact{font-size:7px}
+      .nus-utility-row .nus-counter-loading{height:3px;margin-top:6px}
+    }
+    @media(max-width:340px){
+      .liturgical-intention-text{font-size:8px}
+      .nus-utility-row{gap:3px}
+      .nus-utility-row .youtube-panel,.nus-utility-row .nus-counter-card,.nus-utility-row .nus-developer-card{padding-inline:4px}
+      .nus-utility-row .youtube-heading{font-size:5px}
+      .nus-utility-row .nus-counter-title,.nus-utility-row .nus-developer-title{font-size:5px}
+      .nus-utility-row .nus-developer-contact{font-size:6px}
+    }
+
     /* BẢNG LỊCH NỘI BỘ – DỮ LIỆU JSON ĐÃ TÁCH TỪ TRANG GỐC */
     .liturgical-content{min-width:0;padding:12px}
     .liturgical-month-summary{display:grid;gap:8px;margin-bottom:10px}
@@ -547,7 +726,10 @@
               aria-label="Số khách đang online" title="Phiên kết nối Firebase đang hoạt động">—</div>
           </div>
         </div>
-        <p id="nus-counter-status" class="nus-counter-status" aria-live="polite">Đang kết nối dịch vụ đếm…</p>
+        <p id="nus-counter-status" class="nus-counter-status-sr" aria-live="polite">Đang kết nối dịch vụ đếm…</p>
+        <div class="nus-counter-loading" role="progressbar" aria-label="Trạng thái kết nối Realtime đang hoạt động">
+          <span></span>
+        </div>
       </div>
       <div class="nus-developer-card">
         <div class="nus-developer-title">
