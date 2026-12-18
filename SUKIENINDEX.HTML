@@ -1771,9 +1771,8 @@ html,body{width:100%;min-width:0;max-width:100%}
         .trim();
       const weekdayPrefix = /^(?:Chúa Nhật|Chủ Nhật|Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy)\s*/i;
       if (weekdayPrefix.test(heading)) {
-        const afterWeekday = heading.replace(weekdayPrefix, '').trim();
-        const eventMatch = afterWeekday.match(/^[.!:]\s*(.+)$/);
-        if (eventMatch) add(eventMatch[1]);
+        const afterWeekday = heading.replace(weekdayPrefix, '').replace(/^[.!:]\s*/, '').trim();
+        add(afterWeekday);
       } else {
         add(heading);
       }
