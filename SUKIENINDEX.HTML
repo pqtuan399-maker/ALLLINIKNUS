@@ -906,6 +906,25 @@
       }
     }
 
+
+    /* Scripture citations stay legible inside every square day cell. */
+    .liturgical-day-reading{
+      display:-webkit-box!important;min-width:0;max-width:100%;overflow:hidden;
+      color:#385968;font-size:clamp(6px,.62vw,8.5px);font-weight:700;line-height:1.22;
+      overflow-wrap:anywhere;word-break:normal;-webkit-line-clamp:3!important;-webkit-box-orient:vertical;
+    }
+    .liturgical-day-cell:focus-visible .liturgical-day-reading{
+      -webkit-line-clamp:unset!important;display:block!important;overflow:visible;
+      background:#fff;color:#153f55;padding:3px;border-radius:4px;
+      box-shadow:0 2px 8px rgba(20,58,78,.16);
+    }
+    @media(max-width:760px){
+      .liturgical-day-reading{font-size:clamp(5.5px,.9vw,7px);-webkit-line-clamp:3!important}
+    }
+    @media(max-width:480px){
+      .liturgical-day-reading{display:-webkit-box!important;font-size:5.4px;-webkit-line-clamp:2!important;line-height:1.08}
+    }
+
   </style>
 </head>
 <body>
@@ -1222,7 +1241,11 @@
 
           if (day.rank) cell.append(element('span', 'liturgical-day-rank', day.rank));
           if (Array.isArray(day.readings) && day.readings.length) {
-            cell.append(element('span', 'liturgical-day-reading', day.readings.join(' · ')));
+            const readingText = day.readings.join(' · ');
+            const readingElement = element('span', 'liturgical-day-reading', readingText);
+            readingElement.title = readingText;
+            readingElement.setAttribute('aria-label', 'Bài đọc: ' + readingText);
+            cell.append(readingElement);
           }
         } else {
           cell.append(element('span', 'liturgical-day-short',
