@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T08:39:15.156136+00:00",
+  "sourceReadAt": "2026-12-18T08:42:16.740358+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -9215,9 +9215,7 @@
       "sourceIssue": null,
       "intentionTitle": "Cầu cho ông bà và người cao tuổi",
       "intentionText": "Chúng ta hãy cầu nguyện để tất cả chúng ta, những thành viên của Hội Thánh, biết trân trọng kho tàng đức tin và sự khôn ngoan mà ông bà và người cao tuổi trao lại, đồng thời sẵn lòng học hỏi từ kinh nghiệm của các ngài.",
-      "monthThemes": [
-        "Tháng Năm (T), Tháng Sáu (T) – Đinh Mùi"
-      ],
+      "monthThemes": [],
       "seasonSummary": [
         "Thường niên"
       ],
@@ -9225,7 +9223,7 @@
         {
           "day": 1,
           "heading": "Ngày 01 (27/5) Thứ Năm tuần XIII Thường niên",
-          "cycle": "Thứ Năm tuần XIII Thường niên",
+          "cycle": "(27/5) Thứ Năm tuần XIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9250,7 +9248,7 @@
         {
           "day": 2,
           "heading": "Ngày 02 (28/5) Thứ Sáu tuần XIII Thường niên",
-          "cycle": "Thứ Sáu tuần XIII Thường niên",
+          "cycle": "(28/5) Thứ Sáu tuần XIII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9278,11 +9276,12 @@
         {
           "day": 3,
           "heading": "Ngày 03 (29/5) Thứ Bảy tuần XIII Thường niên",
-          "cycle": "Thứ Bảy tuần XIII Thường niên",
+          "cycle": "(29/5) Thứ Bảy tuần XIII Thường niên",
           "rank": "Kính",
           "color": "Đỏ",
           "observances": [
-            "THÁNH TÔ-MA TÔNG ĐỒ, lễ kính.",
+            "THÁNH TÔ-MA TÔNG ĐỒ",
+            ", lễ kính.",
             "Thứ Bảy đầu tháng, ngày đền tạ trái tim vô nhiễm Đức Mẹ.",
             "Thánh Phi-lip-phê Phan Văn Minh, Linh mục (1853), Tử đạo.",
             "Không cử hành lễ nào khác, trừ lễ an táng."
@@ -9291,7 +9290,8 @@
             "Ep 2, 19-22, Ga 20, 24-29"
           ],
           "notes": [
-            "THÁNH TÔ-MA TÔNG ĐỒ, lễ kính.",
+            "THÁNH TÔ-MA TÔNG ĐỒ",
+            ", lễ kính.",
             "Thứ Bảy đầu tháng, ngày đền tạ trái tim vô nhiễm Đức Mẹ.",
             "Thánh Phi-lip-phê Phan Văn Minh, Linh mục (1853), Tử đạo.",
             "Không cử hành lễ nào khác, trừ lễ an táng.",
@@ -9299,7 +9299,8 @@
           ],
           "sourceText": [
             "Ngày 03 (29/5) Thứ Bảy tuần XIII Thường niên",
-            "THÁNH TÔ-MA TÔNG ĐỒ, lễ kính.",
+            "THÁNH TÔ-MA TÔNG ĐỒ",
+            ", lễ kính.",
             "Thứ Bảy đầu tháng, ngày đền tạ trái tim vô nhiễm Đức Mẹ.",
             "Thánh Phi-lip-phê Phan Văn Minh, Linh mục (1853), Tử đạo.",
             "Không cử hành lễ nào khác, trừ lễ an táng.",
@@ -9312,15 +9313,24 @@
         {
           "day": 4,
           "heading": "Ngày 04 (1/6) Chúa Nhật XIV Thường Niên",
-          "cycle": "Chúa Nhật XIV Thường Niên",
+          "cycle": "(1/6) Chúa Nhật XIV Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
           "observances": [
             "Ca vịnh tuần II.",
             "Thánh Giu-se Nguyễn Đình Uyển, Thầy giảng (1838), Tử đạo.",
             "Không cử hành lễ thánh Ê-li-sa-bet Bồ Đào Nha và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Xuy Xá và Bến Cuối (Đồng Vàng) chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 546–548."
+            "Xứ Xuy Xá và Bến Cuối (Đồng Vàng) chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "546/ H. Khi nào việc điều hòa sinh sản phù hợp với luân lý?",
+            "T. Việc điều hòa sinh sản phù hợp với luân lý khi có lý do chính đáng và sử dụng những phương pháp tự nhiên như tiết dục định kỳ và áp dụng vào thời kỳ không thể thụ thai. [497]",
+            "547/ H. Những phương pháp điều hòa sinh sản nào không phù hợp với luân lý?",
+            "T. Đó là những phương pháp nhân tạo như triệt sản hoặc ngăn cản sự thụ thai. [498]",
+            "548/ H. Vì sao thụ tinh và thụ thai nhân tạo không hợp với luân lý?",
+            "T. Vì nó tách rời việc sinh sản với hành vi vợ chồng, do người khác can dự vào. [499]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "readings": [
             "Ed 2, 2-5, 2 Cr 12, 7-10, Mc 6, 1-6"
@@ -9329,42 +9339,63 @@
             "Ca vịnh tuần II.",
             "Thánh Giu-se Nguyễn Đình Uyển, Thầy giảng (1838), Tử đạo.",
             "Không cử hành lễ thánh Ê-li-sa-bet Bồ Đào Nha và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Xuy Xá và Bến Cuối (Đồng Vàng) chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 546–548.",
-            "Ed 2, 2-5, 2 Cr 12, 7-10, Mc 6, 1-6"
+            "Ed 2, 2-5, 2 Cr 12, 7-10, Mc 6, 1-6",
+            "Xứ Xuy Xá và Bến Cuối (Đồng Vàng) chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "546/ H. Khi nào việc điều hòa sinh sản phù hợp với luân lý?",
+            "T. Việc điều hòa sinh sản phù hợp với luân lý khi có lý do chính đáng và sử dụng những phương pháp tự nhiên như tiết dục định kỳ và áp dụng vào thời kỳ không thể thụ thai. [497]",
+            "547/ H. Những phương pháp điều hòa sinh sản nào không phù hợp với luân lý?",
+            "T. Đó là những phương pháp nhân tạo như triệt sản hoặc ngăn cản sự thụ thai. [498]",
+            "548/ H. Vì sao thụ tinh và thụ thai nhân tạo không hợp với luân lý?",
+            "T. Vì nó tách rời việc sinh sản với hành vi vợ chồng, do người khác can dự vào. [499]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "sourceText": [
             "Ngày 04 (1/6) Chúa Nhật XIV Thường Niên",
             "Ca vịnh tuần II.",
             "Thánh Giu-se Nguyễn Đình Uyển, Thầy giảng (1838), Tử đạo.",
             "Không cử hành lễ thánh Ê-li-sa-bet Bồ Đào Nha và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Xuy Xá và Bến Cuối (Đồng Vàng) chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 546–548.",
             "Bậc lễ: Chúa Nhật",
             "Màu phụng vụ:",
             "Xanh",
-            "Ed 2, 2-5, 2 Cr 12, 7-10, Mc 6, 1-6"
+            "Ed 2, 2-5, 2 Cr 12, 7-10, Mc 6, 1-6",
+            "Xứ Xuy Xá và Bến Cuối (Đồng Vàng) chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "546/ H. Khi nào việc điều hòa sinh sản phù hợp với luân lý?",
+            "T. Việc điều hòa sinh sản phù hợp với luân lý khi có lý do chính đáng và sử dụng những phương pháp tự nhiên như tiết dục định kỳ và áp dụng vào thời kỳ không thể thụ thai. [497]",
+            "547/ H. Những phương pháp điều hòa sinh sản nào không phù hợp với luân lý?",
+            "T. Đó là những phương pháp nhân tạo như triệt sản hoặc ngăn cản sự thụ thai. [498]",
+            "548/ H. Vì sao thụ tinh và thụ thai nhân tạo không hợp với luân lý?",
+            "T. Vì nó tách rời việc sinh sản với hành vi vợ chồng, do người khác can dự vào. [499]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ]
         },
         {
           "day": 5,
           "heading": "Ngày 05 (2/6) Thứ Hai tuần XIV Thường niên",
-          "cycle": "Thứ Hai tuần XIV Thường niên",
+          "cycle": "(2/6) Thứ Hai tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "(Tr) Thánh An-tôn Ma-ri-a Da-ca-ri-a, linh mục."
+            "(Tr) Thánh An-tôn Ma-ri-a Da-ca-ri-a,",
+            "linh mục."
           ],
           "readings": [
             "St 28, 10-22a, Mt 9, 18-26"
           ],
           "notes": [
-            "(Tr) Thánh An-tôn Ma-ri-a Da-ca-ri-a, linh mục.",
+            "(Tr) Thánh An-tôn Ma-ri-a Da-ca-ri-a,",
+            "linh mục.",
             "St 28, 10-22a, Mt 9, 18-26"
           ],
           "sourceText": [
             "Ngày 05 (2/6) Thứ Hai tuần XIV Thường niên",
-            "(Tr) Thánh An-tôn Ma-ri-a Da-ca-ri-a, linh mục.",
+            "(Tr) Thánh An-tôn Ma-ri-a Da-ca-ri-a,",
+            "linh mục.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9374,22 +9405,27 @@
         {
           "day": 6,
           "heading": "Ngày 06 (3/6) Thứ Ba tuần XIV Thường niên",
-          "cycle": "Thứ Ba tuần XIV Thường niên",
+          "cycle": "(3/6) Thứ Ba tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "(Đ) Thánh Ma-ri-a Go-ret-ti, Trinh nữ, Tử đạo."
+            "(Đ)",
+            "Thánh Ma-ri-a Go-ret-ti, Trinh nữ, Tử đạo"
           ],
           "readings": [
             "St 32, 22-32 (Gr 23-33), Mt 9, 32-38"
           ],
           "notes": [
-            "(Đ) Thánh Ma-ri-a Go-ret-ti, Trinh nữ, Tử đạo.",
+            "(Đ)",
+            "Thánh Ma-ri-a Go-ret-ti, Trinh nữ, Tử đạo",
+            ".",
             "St 32, 22-32 (Gr 23-33), Mt 9, 32-38"
           ],
           "sourceText": [
             "Ngày 06 (3/6) Thứ Ba tuần XIV Thường niên",
-            "(Đ) Thánh Ma-ri-a Go-ret-ti, Trinh nữ, Tử đạo.",
+            "(Đ)",
+            "Thánh Ma-ri-a Go-ret-ti, Trinh nữ, Tử đạo",
+            ".",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9399,7 +9435,7 @@
         {
           "day": 7,
           "heading": "Ngày 07 (4/6) Thứ Tư tuần XIV Thường niên",
-          "cycle": "Thứ Tư tuần XIV Thường niên",
+          "cycle": "(4/6) Thứ Tư tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9424,7 +9460,7 @@
         {
           "day": 8,
           "heading": "Ngày 08 (5/6) Thứ Năm tuần XIV Thường niên",
-          "cycle": "Thứ Năm tuần XIV Thường niên",
+          "cycle": "(5/6) Thứ Năm tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [],
@@ -9445,22 +9481,25 @@
         {
           "day": 9,
           "heading": "Ngày 09 (6/6) Thứ Sáu tuần XIV Thường niên",
-          "cycle": "Thứ Sáu tuần XIV Thường niên",
+          "cycle": "(6/6) Thứ Sáu tuần XIV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "(Đ) Thánh Au-gut-ti-nô Zhao Rong, Linh mục và các bạn tử đạo tại Trung Hoa."
+            "(Đ) Thánh Au-gut-ti-nô Zhao Rong, Linh",
+            "mục và các bạn tử đạo tại Trung Hoa."
           ],
           "readings": [
             "St 46, 1-7. 28-30, Mt 10, 16-23"
           ],
           "notes": [
-            "(Đ) Thánh Au-gut-ti-nô Zhao Rong, Linh mục và các bạn tử đạo tại Trung Hoa.",
+            "(Đ) Thánh Au-gut-ti-nô Zhao Rong, Linh",
+            "mục và các bạn tử đạo tại Trung Hoa.",
             "St 46, 1-7. 28-30, Mt 10, 16-23"
           ],
           "sourceText": [
             "Ngày 09 (6/6) Thứ Sáu tuần XIV Thường niên",
-            "(Đ) Thánh Au-gut-ti-nô Zhao Rong, Linh mục và các bạn tử đạo tại Trung Hoa.",
+            "(Đ) Thánh Au-gut-ti-nô Zhao Rong, Linh",
+            "mục và các bạn tử đạo tại Trung Hoa.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9470,12 +9509,13 @@
         {
           "day": 10,
           "heading": "Ngày 10 (7/6) Thứ Bảy tuần XIV Thường niên",
-          "cycle": "Thứ Bảy tuần XIV Thường niên",
+          "cycle": "(7/6) Thứ Bảy tuần XIV Thường niên",
           "rank": "Nhớ (hoặc Kính)",
           "color": "Đỏ",
           "observances": [
             "(Tr) Lễ Đức Mẹ ngày thứ bảy.",
-            "Thánh Phê-rô Nguyễn Khắc Tự, Thầy giảng (1840), Tử đạo, lễ nhớ (hoặc lễ kính.",
+            "Thánh Phê-rô Nguyễn Khắc Tự, Thầy giảng (1840), Tử đạo",
+            ", lễ nhớ (hoặc lễ kính).",
             "Thánh An-tôn Nguyễn Hữu Quỳnh (Năm Quỳnh), Trùm họ (1840), Tử đạo."
           ],
           "readings": [
@@ -9483,14 +9523,16 @@
           ],
           "notes": [
             "(Tr) Lễ Đức Mẹ ngày thứ bảy.",
-            "Thánh Phê-rô Nguyễn Khắc Tự, Thầy giảng (1840), Tử đạo, lễ nhớ (hoặc lễ kính.",
+            "Thánh Phê-rô Nguyễn Khắc Tự, Thầy giảng (1840), Tử đạo",
+            ", lễ nhớ (hoặc lễ kính).",
             "Thánh An-tôn Nguyễn Hữu Quỳnh (Năm Quỳnh), Trùm họ (1840), Tử đạo.",
             "St 49, 29-33; 50, 15-24, Mt 10, 24-33"
           ],
           "sourceText": [
             "Ngày 10 (7/6) Thứ Bảy tuần XIV Thường niên",
             "(Tr) Lễ Đức Mẹ ngày thứ bảy.",
-            "Thánh Phê-rô Nguyễn Khắc Tự, Thầy giảng (1840), Tử đạo, lễ nhớ (hoặc lễ kính.",
+            "Thánh Phê-rô Nguyễn Khắc Tự, Thầy giảng (1840), Tử đạo",
+            ", lễ nhớ (hoặc lễ kính).",
             "Thánh An-tôn Nguyễn Hữu Quỳnh (Năm Quỳnh), Trùm họ (1840), Tử đạo.",
             "Bậc lễ: Nhớ (hoặc Kính)",
             "Màu phụng vụ:",
@@ -9501,56 +9543,101 @@
         {
           "day": 11,
           "heading": "Ngày 11 (8/6) Chúa Nhật XV Thường Niên",
-          "cycle": "Chúa Nhật XV Thường Niên",
+          "cycle": "(8/6) Chúa Nhật XV Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
           "observances": [
             "Ca vịnh tuần III.",
-            "Không cử hành lễ thánh Bê-nê-đíc-tô, Viện phụ và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đàn Giản và Hạ Đoạn chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 549–551."
+            "Không cử hành lễ",
+            "thánh Bê-nê-đíc-tô, Viện phụ",
+            "và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
+            "Xứ Đàn Giản và Hạ Đoạn chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "549/ H. Con cái phải được nhìn nhận thế nào?",
+            "T. Con cái phải được nhìn nhận như một tặng phẩm tuyệt hảo của Thiên Chúa và phải được tôn trọng như một nhân vị ngay từ lúc được thụ thai. [500]",
+            "550/ H. Vợ chồng có thể làm gì nếu không có con?",
+            "T. Họ có thể sống quảng đại qua việc bảo trợ hay nhận con nuôi, hoặc tham gia những công tác phục vụ tha nhân. [501]",
+            "551/ H. Những tội nào phạm đến phẩm giá của hôn nhân?",
+            "T. Những tội phạm đến phẩm giá của hôn nhân là ngoại tình, ly dị, đa thê, loạn luân, tự do sống chung ngoài hôn nhân hoặc ăn ở với nhau trước hôn nhân. [502]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "readings": [
             "Am 7, 12-15, Ep 1, 3-10 {hoặc 3-14}, Mc 6, 7-13"
           ],
           "notes": [
             "Ca vịnh tuần III.",
-            "Không cử hành lễ thánh Bê-nê-đíc-tô, Viện phụ và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đàn Giản và Hạ Đoạn chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 549–551.",
-            "Am 7, 12-15, Ep 1, 3-10 {hoặc 3-14}, Mc 6, 7-13"
+            "Không cử hành lễ",
+            "thánh Bê-nê-đíc-tô, Viện phụ",
+            "và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
+            "Am 7, 12-15, Ep 1, 3-10 {hoặc 3-14}, Mc 6, 7-13",
+            "Xứ Đàn Giản và Hạ Đoạn chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "549/ H. Con cái phải được nhìn nhận thế nào?",
+            "T. Con cái phải được nhìn nhận như một tặng phẩm tuyệt hảo của Thiên Chúa và phải được tôn trọng như một nhân vị ngay từ lúc được thụ thai. [500]",
+            "550/ H. Vợ chồng có thể làm gì nếu không có con?",
+            "T. Họ có thể sống quảng đại qua việc bảo trợ hay nhận con nuôi, hoặc tham gia những công tác phục vụ tha nhân. [501]",
+            "551/ H. Những tội nào phạm đến phẩm giá của hôn nhân?",
+            "T. Những tội phạm đến phẩm giá của hôn nhân là ngoại tình, ly dị, đa thê, loạn luân, tự do sống chung ngoài hôn nhân hoặc ăn ở với nhau trước hôn nhân. [502]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "sourceText": [
             "Ngày 11 (8/6) Chúa Nhật XV Thường Niên",
             "Ca vịnh tuần III.",
-            "Không cử hành lễ thánh Bê-nê-đíc-tô, Viện phụ và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đàn Giản và Hạ Đoạn chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 549–551.",
+            "Không cử hành lễ",
+            "thánh Bê-nê-đíc-tô, Viện phụ",
+            "và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
             "Bậc lễ: Chúa Nhật",
             "Màu phụng vụ:",
             "Xanh",
-            "Am 7, 12-15, Ep 1, 3-10 {hoặc 3-14}, Mc 6, 7-13"
+            "Am 7, 12-15, Ep 1, 3-10 {hoặc 3-14}, Mc 6, 7-13",
+            "Xứ Đàn Giản và Hạ Đoạn chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "549/ H. Con cái phải được nhìn nhận thế nào?",
+            "T. Con cái phải được nhìn nhận như một tặng phẩm tuyệt hảo của Thiên Chúa và phải được tôn trọng như một nhân vị ngay từ lúc được thụ thai. [500]",
+            "550/ H. Vợ chồng có thể làm gì nếu không có con?",
+            "T. Họ có thể sống quảng đại qua việc bảo trợ hay nhận con nuôi, hoặc tham gia những công tác phục vụ tha nhân. [501]",
+            "551/ H. Những tội nào phạm đến phẩm giá của hôn nhân?",
+            "T. Những tội phạm đến phẩm giá của hôn nhân là ngoại tình, ly dị, đa thê, loạn luân, tự do sống chung ngoài hôn nhân hoặc ăn ở với nhau trước hôn nhân. [502]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ]
         },
         {
           "day": 12,
           "heading": "Ngày 12 (9/6) Thứ Hai tuần XV Thường niên",
-          "cycle": "Thứ Hai tuần XV Thường niên",
+          "cycle": "(9/6) Thứ Hai tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "Thánh I-nha-xi-ô Del-ga-go Y, Giám mục (1838); Thánh Phê-rô Hoàng Khanh, Linh mục (1842); và Thánh Anê Lê Thị Thành (Bà Đê), Giáo dân (1841), Tử đạo."
+            "Thánh I-nha-xi-ô Del-ga-go Y, Giám mục",
+            "(1838); Thánh Phê-rô Hoàng Khanh,",
+            "Linh mục (1842); và Thánh Anê Lê",
+            "Thị Thành (Bà Đê), Giáo dân (1841),",
+            "Tử đạo."
           ],
           "readings": [
             "Xh 1, 8-14. 22, Mt 10, 34 – 11, 1"
           ],
           "notes": [
-            "Thánh I-nha-xi-ô Del-ga-go Y, Giám mục (1838); Thánh Phê-rô Hoàng Khanh, Linh mục (1842); và Thánh Anê Lê Thị Thành (Bà Đê), Giáo dân (1841), Tử đạo.",
+            "Thánh I-nha-xi-ô Del-ga-go Y, Giám mục",
+            "(1838); Thánh Phê-rô Hoàng Khanh,",
+            "Linh mục (1842); và Thánh Anê Lê",
+            "Thị Thành (Bà Đê), Giáo dân (1841),",
+            "Tử đạo.",
             "Xh 1, 8-14. 22, Mt 10, 34 – 11, 1"
           ],
           "sourceText": [
             "Ngày 12 (9/6) Thứ Hai tuần XV Thường niên",
-            "Thánh I-nha-xi-ô Del-ga-go Y, Giám mục (1838); Thánh Phê-rô Hoàng Khanh, Linh mục (1842); và Thánh Anê Lê Thị Thành (Bà Đê), Giáo dân (1841), Tử đạo.",
+            "Thánh I-nha-xi-ô Del-ga-go Y, Giám mục",
+            "(1838); Thánh Phê-rô Hoàng Khanh,",
+            "Linh mục (1842); và Thánh Anê Lê",
+            "Thị Thành (Bà Đê), Giáo dân (1841),",
+            "Tử đạo.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9560,7 +9647,7 @@
         {
           "day": 13,
           "heading": "Ngày 13 (10/6) Thứ Ba tuần XV Thường niên",
-          "cycle": "Thứ Ba tuần XV Thường niên",
+          "cycle": "(10/6) Thứ Ba tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9585,22 +9672,25 @@
         {
           "day": 14,
           "heading": "Ngày 14 (11/6) Thứ Tư tuần XV Thường niên",
-          "cycle": "Thứ Tư tuần XV Thường niên",
+          "cycle": "(11/6) Thứ Tư tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "(Tr) Thánh Ca-mi-lô Len-li (Camillus de Lellis), Linh mục."
+            "(Tr) Thánh Ca-mi-lô Len-li (Camillus de",
+            "Lellis), Linh mục."
           ],
           "readings": [
             "Xh 3, 1-6. 9-12, Mt 11, 25-27"
           ],
           "notes": [
-            "(Tr) Thánh Ca-mi-lô Len-li (Camillus de Lellis), Linh mục.",
+            "(Tr) Thánh Ca-mi-lô Len-li (Camillus de",
+            "Lellis), Linh mục.",
             "Xh 3, 1-6. 9-12, Mt 11, 25-27"
           ],
           "sourceText": [
             "Ngày 14 (11/6) Thứ Tư tuần XV Thường niên",
-            "(Tr) Thánh Ca-mi-lô Len-li (Camillus de Lellis), Linh mục.",
+            "(Tr) Thánh Ca-mi-lô Len-li (Camillus de",
+            "Lellis), Linh mục.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9610,24 +9700,27 @@
         {
           "day": 15,
           "heading": "Ngày 15 (12/6) Thứ Năm tuần XV Thường niên",
-          "cycle": "Thứ Năm tuần XV Thường niên",
+          "cycle": "(12/6) Thứ Năm tuần XV Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
           "observances": [
-            "Thánh Bô-na-ven-tu-ra, Giám mục, Tiến sĩ Hội Thánh, lễ nhớ.",
+            "Thánh Bô-na-ven-tu-ra, Giám mục, Tiến sĩ Hội Thánh",
+            ", lễ nhớ.",
             "Thánh Phê-rô Nguyễn Bá Tuần, Linh mục (1838); và Thánh An-rê Nguyễn Kim Thông (Năm Thuông), Thầy giảng (1855), Tử đạo."
           ],
           "readings": [
             "Xh 3, 13-20, Mt 11, 28-30"
           ],
           "notes": [
-            "Thánh Bô-na-ven-tu-ra, Giám mục, Tiến sĩ Hội Thánh, lễ nhớ.",
+            "Thánh Bô-na-ven-tu-ra, Giám mục, Tiến sĩ Hội Thánh",
+            ", lễ nhớ.",
             "Thánh Phê-rô Nguyễn Bá Tuần, Linh mục (1838); và Thánh An-rê Nguyễn Kim Thông (Năm Thuông), Thầy giảng (1855), Tử đạo.",
             "Xh 3, 13-20, Mt 11, 28-30"
           ],
           "sourceText": [
             "Ngày 15 (12/6) Thứ Năm tuần XV Thường niên",
-            "Thánh Bô-na-ven-tu-ra, Giám mục, Tiến sĩ Hội Thánh, lễ nhớ.",
+            "Thánh Bô-na-ven-tu-ra, Giám mục, Tiến sĩ Hội Thánh",
+            ", lễ nhớ.",
             "Thánh Phê-rô Nguyễn Bá Tuần, Linh mục (1838); và Thánh An-rê Nguyễn Kim Thông (Năm Thuông), Thầy giảng (1855), Tử đạo.",
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
@@ -9638,7 +9731,7 @@
         {
           "day": 16,
           "heading": "Ngày 16 (13/6) Thứ Sáu tuần XV Thường niên",
-          "cycle": "Thứ Sáu tuần XV Thường niên",
+          "cycle": "(13/6) Thứ Sáu tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9663,7 +9756,7 @@
         {
           "day": 17,
           "heading": "Ngày 17 (14/6) Thứ Bảy tuần XV Thường niên",
-          "cycle": "Thứ Bảy tuần XV Thường niên",
+          "cycle": "(14/6) Thứ Bảy tuần XV Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9688,16 +9781,31 @@
         {
           "day": 18,
           "heading": "Ngày 18 (15/6) Chúa Nhật XVI Thường Niên",
-          "cycle": "Chúa Nhật XVI Thường Niên",
+          "cycle": "(15/6) Chúa Nhật XVI Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
           "observances": [
             "Ca vịnh tuần IV.",
             "Chúa Nhật III trong tháng, ngày truyền giáo của giáo phận.",
-            "Thánh Đa-minh Đinh Văn Đạt, Quân nhân (1839), Tử đạo.",
+            "Thánh Đa-minh Đinh Văn Đạt, Quân nhân (1839),",
+            "Tử đạo.",
             "Không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đại Phú, họ Hoà Mục và họ Khánh Thôn chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 552–553."
+            "Xứ Đại Phú, họ Hoà Mục và họ Khánh Thôn chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "552/ H. Điều răn thứ bảy dạy chúng ta sự gì?",
+            "T. Điều răn thứ năm dạy chúng ta sống công bằng theo ba nghĩa này:",
+            "- Một là tôn trọng của cải người khác, vì mỗi người được quyền có của cải riêng;",
+            "- Hai là để bảo đảm nhân phẩm và nhu cầu cuộc sống, gọi là quyền tư hữu;",
+            "- Ba là tôn trọng tính toàn vẹn của công trình tạo dựng. [503-505]",
+            "553/ H. Điều răn thứ bảy đòi buộc những gì?",
+            "T. Điều răn thứ bảy đòi buộc những điều này:",
+            "- Một là tôn trọng của cải người khác;",
+            "- Hai là giữ các lời hứa đã cam kết;",
+            "- Ba là đền bù thiệt hại đã gây ra và trả lại cho người khác những gì đã lấy;",
+            "- Bốn là sử dụng khôn ngoan và chừng mực những tài nguyên thiên nhiên. [506]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "readings": [
             "Gr 23, 1-6, Ep 2, 13-18, Mc 6, 30-34"
@@ -9705,30 +9813,60 @@
           "notes": [
             "Ca vịnh tuần IV.",
             "Chúa Nhật III trong tháng, ngày truyền giáo của giáo phận.",
-            "Thánh Đa-minh Đinh Văn Đạt, Quân nhân (1839), Tử đạo.",
+            "Thánh Đa-minh Đinh Văn Đạt, Quân nhân (1839),",
+            "Tử đạo.",
             "Không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đại Phú, họ Hoà Mục và họ Khánh Thôn chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 552–553.",
-            "Gr 23, 1-6, Ep 2, 13-18, Mc 6, 30-34"
+            "Gr 23, 1-6, Ep 2, 13-18, Mc 6, 30-34",
+            "Xứ Đại Phú, họ Hoà Mục và họ Khánh Thôn chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "552/ H. Điều răn thứ bảy dạy chúng ta sự gì?",
+            "T. Điều răn thứ năm dạy chúng ta sống công bằng theo ba nghĩa này:",
+            "- Một là tôn trọng của cải người khác, vì mỗi người được quyền có của cải riêng;",
+            "- Hai là để bảo đảm nhân phẩm và nhu cầu cuộc sống, gọi là quyền tư hữu;",
+            "- Ba là tôn trọng tính toàn vẹn của công trình tạo dựng. [503-505]",
+            "553/ H. Điều răn thứ bảy đòi buộc những gì?",
+            "T. Điều răn thứ bảy đòi buộc những điều này:",
+            "- Một là tôn trọng của cải người khác;",
+            "- Hai là giữ các lời hứa đã cam kết;",
+            "- Ba là đền bù thiệt hại đã gây ra và trả lại cho người khác những gì đã lấy;",
+            "- Bốn là sử dụng khôn ngoan và chừng mực những tài nguyên thiên nhiên. [506]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "sourceText": [
             "Ngày 18 (15/6) Chúa Nhật XVI Thường Niên",
             "Ca vịnh tuần IV.",
             "Chúa Nhật III trong tháng, ngày truyền giáo của giáo phận.",
-            "Thánh Đa-minh Đinh Văn Đạt, Quân nhân (1839), Tử đạo.",
+            "Thánh Đa-minh Đinh Văn Đạt, Quân nhân (1839),",
+            "Tử đạo.",
             "Không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đại Phú, họ Hoà Mục và họ Khánh Thôn chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 552–553.",
             "Bậc lễ: Chúa Nhật",
             "Màu phụng vụ:",
             "Xanh",
-            "Gr 23, 1-6, Ep 2, 13-18, Mc 6, 30-34"
+            "Gr 23, 1-6, Ep 2, 13-18, Mc 6, 30-34",
+            "Xứ Đại Phú, họ Hoà Mục và họ Khánh Thôn chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "552/ H. Điều răn thứ bảy dạy chúng ta sự gì?",
+            "T. Điều răn thứ năm dạy chúng ta sống công bằng theo ba nghĩa này:",
+            "- Một là tôn trọng của cải người khác, vì mỗi người được quyền có của cải riêng;",
+            "- Hai là để bảo đảm nhân phẩm và nhu cầu cuộc sống, gọi là quyền tư hữu;",
+            "- Ba là tôn trọng tính toàn vẹn của công trình tạo dựng. [503-505]",
+            "553/ H. Điều răn thứ bảy đòi buộc những gì?",
+            "T. Điều răn thứ bảy đòi buộc những điều này:",
+            "- Một là tôn trọng của cải người khác;",
+            "- Hai là giữ các lời hứa đã cam kết;",
+            "- Ba là đền bù thiệt hại đã gây ra và trả lại cho người khác những gì đã lấy;",
+            "- Bốn là sử dụng khôn ngoan và chừng mực những tài nguyên thiên nhiên. [506]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ]
         },
         {
           "day": 19,
           "heading": "Ngày 19 (16/6) Thứ Hai tuần XVI Thường niên",
-          "cycle": "Thứ Hai tuần XVI Thường niên",
+          "cycle": "(16/6) Thứ Hai tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [],
@@ -9749,7 +9887,7 @@
         {
           "day": 20,
           "heading": "Ngày 20 (17/6) Thứ Ba tuần XVI Thường niên",
-          "cycle": "Thứ Ba tuần XVI Thường niên",
+          "cycle": "(17/6) Thứ Ba tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9777,22 +9915,28 @@
         {
           "day": 21,
           "heading": "Ngày 21 (18/6) Thứ Tư tuần XVI Thường niên",
-          "cycle": "Thứ Tư tuần XVI Thường niên",
+          "cycle": "(18/6) Thứ Tư tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "(Tr) Thánh Lô-ren-xô Bơ-rin-đi-xi (Brindisi), Linh mục và Tiến sĩ Hội Thánh."
+            "(Tr) Thánh Lô-ren-xô Bơ-rin-đi-xi",
+            "(Brindisi), Linh mục và Tiến sĩ Hội",
+            "Thánh."
           ],
           "readings": [
             "Xh 16, 1-5. 9-15, Mt 13, 1-9"
           ],
           "notes": [
-            "(Tr) Thánh Lô-ren-xô Bơ-rin-đi-xi (Brindisi), Linh mục và Tiến sĩ Hội Thánh.",
+            "(Tr) Thánh Lô-ren-xô Bơ-rin-đi-xi",
+            "(Brindisi), Linh mục và Tiến sĩ Hội",
+            "Thánh.",
             "Xh 16, 1-5. 9-15, Mt 13, 1-9"
           ],
           "sourceText": [
             "Ngày 21 (18/6) Thứ Tư tuần XVI Thường niên",
-            "(Tr) Thánh Lô-ren-xô Bơ-rin-đi-xi (Brindisi), Linh mục và Tiến sĩ Hội Thánh.",
+            "(Tr) Thánh Lô-ren-xô Bơ-rin-đi-xi",
+            "(Brindisi), Linh mục và Tiến sĩ Hội",
+            "Thánh.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9802,24 +9946,27 @@
         {
           "day": 22,
           "heading": "Ngày 22 (19/6) Thứ Năm tuần XVI Thường niên",
-          "cycle": "Thứ Năm tuần XVI Thường niên",
+          "cycle": "(19/6) Thứ Năm tuần XVI Thường niên",
           "rank": "Kính",
           "color": "Trắng",
           "observances": [
-            "THÁNH MA-RI-A MA-ĐA-LÊ-NA, lễ kính.",
+            "THÁNH MA-RI-A MA-ĐA-LÊ-NA",
+            ", lễ kính.",
             "Không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng."
           ],
           "readings": [
             "Dc 3, 1-4a, Hoặc: 2 Cr 5, 14-17, Ga 20, 1. 11-18"
           ],
           "notes": [
-            "THÁNH MA-RI-A MA-ĐA-LÊ-NA, lễ kính.",
+            "THÁNH MA-RI-A MA-ĐA-LÊ-NA",
+            ", lễ kính.",
             "Không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
             "Dc 3, 1-4a, Hoặc: 2 Cr 5, 14-17, Ga 20, 1. 11-18"
           ],
           "sourceText": [
             "Ngày 22 (19/6) Thứ Năm tuần XVI Thường niên",
-            "THÁNH MA-RI-A MA-ĐA-LÊ-NA, lễ kính.",
+            "THÁNH MA-RI-A MA-ĐA-LÊ-NA",
+            ", lễ kính.",
             "Không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
             "Bậc lễ: Kính",
             "Màu phụng vụ:",
@@ -9830,7 +9977,7 @@
         {
           "day": 23,
           "heading": "Ngày 23 (20/6) Thứ Sáu tuần XVI Thường niên",
-          "cycle": "Thứ Sáu tuần XVI Thường niên",
+          "cycle": "(20/6) Thứ Sáu tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9855,25 +10002,25 @@
         {
           "day": 24,
           "heading": "Ngày 24 (21/6) Thứ Bảy tuần XVI Thường niên",
-          "cycle": "Thứ Bảy tuần XVI Thường niên",
+          "cycle": "(21/6) Thứ Bảy tuần XVI Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
             "(Tr) Thánh Sa-ben Mac-lup (Sharbel Makhluf), Linh mục.",
-            "Thánh Giu-se Phê-nan-đet Hiền (Joseph Fernandez), Linh mục (1838), Tử đạo."
+            "Thánh Giu-se Phê-nan-đet Hiền ( Joseph Fernandez), Linh mục (1838), Tử đạo."
           ],
           "readings": [
             "Xh 24, 3-8, Mt 13, 24-30"
           ],
           "notes": [
             "(Tr) Thánh Sa-ben Mac-lup (Sharbel Makhluf), Linh mục.",
-            "Thánh Giu-se Phê-nan-đet Hiền (Joseph Fernandez), Linh mục (1838), Tử đạo.",
+            "Thánh Giu-se Phê-nan-đet Hiền ( Joseph Fernandez), Linh mục (1838), Tử đạo.",
             "Xh 24, 3-8, Mt 13, 24-30"
           ],
           "sourceText": [
             "Ngày 24 (21/6) Thứ Bảy tuần XVI Thường niên",
             "(Tr) Thánh Sa-ben Mac-lup (Sharbel Makhluf), Linh mục.",
-            "Thánh Giu-se Phê-nan-đet Hiền (Joseph Fernandez), Linh mục (1838), Tử đạo.",
+            "Thánh Giu-se Phê-nan-đet Hiền ( Joseph Fernandez), Linh mục (1838), Tử đạo.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -9883,58 +10030,88 @@
         {
           "day": 25,
           "heading": "Ngày 25 (22/6) Chúa Nhật XVII Thường Niên",
-          "cycle": "Chúa Nhật XVII Thường Niên",
+          "cycle": "(22/6) Chúa Nhật XVII Thường Niên",
           "rank": "Chúa Nhật",
           "color": "Xanh",
           "observances": [
             "Ca vịnh tuần I.",
-            "Không cử hành lễ thánh Gia-cô-bê, tông đồ và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đồng Trì, Lỗ Xá, họ Phú Lão và họ Quan Nha chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 554–555."
+            "Không cử hành lễ",
+            "thánh Gia-cô-bê, tông đồ",
+            "và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
+            "Xứ Đồng Trì, Lỗ Xá, họ Phú Lão và họ Quan Nha chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "554/ H. Con người phải có thái độ nào đối với các động vật?",
+            "T. Con người phải đối xử tốt đẹp với các động vật, vì chúng là những thụ tạo của Thiên Chúa, tránh yêu thương thái quá hoặc sử dụng cách mù quáng. [507]",
+            "555/ H. Điều răn thứ bảy cấm những điều gì?",
+            "T. Điều răn thứ bảy cấm trộm cắp, trả lương không công bằng, đầu cơ tích trữ, giả mạo chi phiếu hay hóa đơn, gian lận, trốn thuế, cho vay nặng lãi, tham nhũng, lạm dụng hoặc lãng phí của công, cố ý phá hoại tài sản của công và làm không tốt công việc bổn phận. [508]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "readings": [
             "2 V 4, 42-44, Ep 4, 1-6, Ga 6, 1-15"
           ],
           "notes": [
             "Ca vịnh tuần I.",
-            "Không cử hành lễ thánh Gia-cô-bê, tông đồ và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đồng Trì, Lỗ Xá, họ Phú Lão và họ Quan Nha chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 554–555.",
-            "2 V 4, 42-44, Ep 4, 1-6, Ga 6, 1-15"
+            "Không cử hành lễ",
+            "thánh Gia-cô-bê, tông đồ",
+            "và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
+            "2 V 4, 42-44, Ep 4, 1-6, Ga 6, 1-15",
+            "Xứ Đồng Trì, Lỗ Xá, họ Phú Lão và họ Quan Nha chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "554/ H. Con người phải có thái độ nào đối với các động vật?",
+            "T. Con người phải đối xử tốt đẹp với các động vật, vì chúng là những thụ tạo của Thiên Chúa, tránh yêu thương thái quá hoặc sử dụng cách mù quáng. [507]",
+            "555/ H. Điều răn thứ bảy cấm những điều gì?",
+            "T. Điều răn thứ bảy cấm trộm cắp, trả lương không công bằng, đầu cơ tích trữ, giả mạo chi phiếu hay hóa đơn, gian lận, trốn thuế, cho vay nặng lãi, tham nhũng, lạm dụng hoặc lãng phí của công, cố ý phá hoại tài sản của công và làm không tốt công việc bổn phận. [508]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ],
           "sourceText": [
             "Ngày 25 (22/6) Chúa Nhật XVII Thường Niên",
             "Ca vịnh tuần I.",
-            "Không cử hành lễ thánh Gia-cô-bê, tông đồ và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
-            "Xứ Đồng Trì, Lỗ Xá, họ Phú Lão và họ Quan Nha chầu Mình Thánh.",
-            "Cùng nhau học giáo lý: 554–555.",
+            "Không cử hành lễ",
+            "thánh Gia-cô-bê, tông đồ",
+            "và không cử hành lễ cầu cho người qua đời (D2, D3), trừ lễ an táng.",
             "Bậc lễ: Chúa Nhật",
             "Màu phụng vụ:",
             "Xanh",
-            "2 V 4, 42-44, Ep 4, 1-6, Ga 6, 1-15"
+            "2 V 4, 42-44, Ep 4, 1-6, Ga 6, 1-15",
+            "Xứ Đồng Trì, Lỗ Xá, họ Phú Lão và họ Quan Nha chầu Mình Thánh",
+            "Cùng nhau học giáo lý",
+            "554/ H. Con người phải có thái độ nào đối với các động vật?",
+            "T. Con người phải đối xử tốt đẹp với các động vật, vì chúng là những thụ tạo của Thiên Chúa, tránh yêu thương thái quá hoặc sử dụng cách mù quáng. [507]",
+            "555/ H. Điều răn thứ bảy cấm những điều gì?",
+            "T. Điều răn thứ bảy cấm trộm cắp, trả lương không công bằng, đầu cơ tích trữ, giả mạo chi phiếu hay hóa đơn, gian lận, trốn thuế, cho vay nặng lãi, tham nhũng, lạm dụng hoặc lãng phí của công, cố ý phá hoại tài sản của công và làm không tốt công việc bổn phận. [508]",
+            "(Trích",
+            "Bản Hỏi Thưa Giáo Lý Hội Thánh Công Giáo",
+            ", Ủy Ban Giáo Lý Đức Tin - HĐGM Việt Nam, 2023)."
           ]
         },
         {
           "day": 26,
           "heading": "Ngày 26 (23/6) Thứ Hai tuần XVII Thường niên",
-          "cycle": "Thứ Hai tuần XVII Thường niên",
+          "cycle": "(23/6) Thứ Hai tuần XVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
           "observances": [
-            "Thánh Gio-a-kim và thánh An-na, song thân Đức Trinh nữ Ma-ri-a, lễ nhớ.",
+            "Thánh Gio-a-kim và thánh An-na, song thân Đức Trinh nữ Ma-ri-a",
+            ", lễ nhớ.",
             "Chân phúc An-rê Phú Yên, Thầy giảng (1644) Tử đạo."
           ],
           "readings": [
             "Hc 44, 1. 10-15, Mt 13, 16-17"
           ],
           "notes": [
-            "Thánh Gio-a-kim và thánh An-na, song thân Đức Trinh nữ Ma-ri-a, lễ nhớ.",
+            "Thánh Gio-a-kim và thánh An-na, song thân Đức Trinh nữ Ma-ri-a",
+            ", lễ nhớ.",
             "Chân phúc An-rê Phú Yên, Thầy giảng (1644) Tử đạo.",
             "Hc 44, 1. 10-15, Mt 13, 16-17"
           ],
           "sourceText": [
             "Ngày 26 (23/6) Thứ Hai tuần XVII Thường niên",
-            "Thánh Gio-a-kim và thánh An-na, song thân Đức Trinh nữ Ma-ri-a, lễ nhớ.",
+            "Thánh Gio-a-kim và thánh An-na, song thân Đức Trinh nữ Ma-ri-a",
+            ", lễ nhớ.",
             "Chân phúc An-rê Phú Yên, Thầy giảng (1644) Tử đạo.",
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
@@ -9945,7 +10122,7 @@
         {
           "day": 27,
           "heading": "Ngày 27 (24/6) Thứ Ba tuần XVII Thường niên",
-          "cycle": "Thứ Ba tuần XVII Thường niên",
+          "cycle": "(24/6) Thứ Ba tuần XVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [],
@@ -9966,7 +10143,7 @@
         {
           "day": 28,
           "heading": "Ngày 28 (25/6) Thứ Tư tuần XVII Thường niên",
-          "cycle": "Thứ Tư tuần XVII Thường niên",
+          "cycle": "(25/6) Thứ Tư tuần XVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
@@ -9991,25 +10168,28 @@
         {
           "day": 29,
           "heading": "Ngày 29 (26/6) Thứ Năm tuần XVII Thường niên",
-          "cycle": "Thứ Năm tuần XVII Thường niên",
+          "cycle": "(26/6) Thứ Năm tuần XVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
           "observances": [
-            "Thánh Mác-ta, Ma-ri-a và La-da-rô, lễ nhớ.",
-            "Lễ nhớ có bài đọc riêng."
+            "Thánh Mác-ta, Ma-ri-a và La-da-rô",
+            ", lễ nhớ.",
+            "Lễ nhớ có bài đọc riêng:"
           ],
           "readings": [
             "1 Ga 4, 7-16, Ga 11, 19-27"
           ],
           "notes": [
-            "Thánh Mác-ta, Ma-ri-a và La-da-rô, lễ nhớ.",
-            "Lễ nhớ có bài đọc riêng.",
+            "Thánh Mác-ta, Ma-ri-a và La-da-rô",
+            ", lễ nhớ.",
+            "Lễ nhớ có bài đọc riêng:",
             "1 Ga 4, 7-16, Ga 11, 19-27"
           ],
           "sourceText": [
             "Ngày 29 (26/6) Thứ Năm tuần XVII Thường niên",
-            "Thánh Mác-ta, Ma-ri-a và La-da-rô, lễ nhớ.",
-            "Lễ nhớ có bài đọc riêng.",
+            "Thánh Mác-ta, Ma-ri-a và La-da-rô",
+            ", lễ nhớ.",
+            "Lễ nhớ có bài đọc riêng:",
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
             "Trắng",
@@ -10019,22 +10199,25 @@
         {
           "day": 30,
           "heading": "Ngày 30 (27/6) Thứ Sáu tuần XVII Thường niên",
-          "cycle": "Thứ Sáu tuần XVII Thường niên",
+          "cycle": "(27/6) Thứ Sáu tuần XVII Thường niên",
           "rank": "Thường",
           "color": "Xanh",
           "observances": [
-            "(Tr) Thánh Phê-rô Kim Ngôn, Giám mục, Tiến sĩ Hội Thánh."
+            "(Tr) Thánh Phê-rô Kim Ngôn, Giám",
+            "mục, Tiến sĩ Hội Thánh."
           ],
           "readings": [
             "Lv 23, 1. 4-11. 15-16. 27. 34b-37, Mt 13, 54-58"
           ],
           "notes": [
-            "(Tr) Thánh Phê-rô Kim Ngôn, Giám mục, Tiến sĩ Hội Thánh.",
+            "(Tr) Thánh Phê-rô Kim Ngôn, Giám",
+            "mục, Tiến sĩ Hội Thánh.",
             "Lv 23, 1. 4-11. 15-16. 27. 34b-37, Mt 13, 54-58"
           ],
           "sourceText": [
             "Ngày 30 (27/6) Thứ Sáu tuần XVII Thường niên",
-            "(Tr) Thánh Phê-rô Kim Ngôn, Giám mục, Tiến sĩ Hội Thánh.",
+            "(Tr) Thánh Phê-rô Kim Ngôn, Giám",
+            "mục, Tiến sĩ Hội Thánh.",
             "Bậc lễ: Thường",
             "Màu phụng vụ:",
             "Xanh",
@@ -10044,24 +10227,27 @@
         {
           "day": 31,
           "heading": "Ngày 31 (28/6) Thứ Bảy tuần XVII Thường niên",
-          "cycle": "Thứ Bảy tuần XVII Thường niên",
+          "cycle": "(28/6) Thứ Bảy tuần XVII Thường niên",
           "rank": "Nhớ",
           "color": "Trắng",
           "observances": [
-            "Thánh I-nha-xi-ô Lôi-ô-la (Loyola), Linh mục, lễ nhớ.",
+            "Thánh I-nha-xi-ô Lôi-ô-la (Loyola), Linh mục",
+            ", lễ nhớ.",
             "Thánh Phê-rô Đoàn Công Quý, Linh mục (1859); và Thánh Em-ma-nu-en Lê Văn Phụng, Trùm họ (1859), Tử đạo."
           ],
           "readings": [
             "Lv 25, 1. 8-17, Mt 14, 1-12"
           ],
           "notes": [
-            "Thánh I-nha-xi-ô Lôi-ô-la (Loyola), Linh mục, lễ nhớ.",
+            "Thánh I-nha-xi-ô Lôi-ô-la (Loyola), Linh mục",
+            ", lễ nhớ.",
             "Thánh Phê-rô Đoàn Công Quý, Linh mục (1859); và Thánh Em-ma-nu-en Lê Văn Phụng, Trùm họ (1859), Tử đạo.",
             "Lv 25, 1. 8-17, Mt 14, 1-12"
           ],
           "sourceText": [
             "Ngày 31 (28/6) Thứ Bảy tuần XVII Thường niên",
-            "Thánh I-nha-xi-ô Lôi-ô-la (Loyola), Linh mục, lễ nhớ.",
+            "Thánh I-nha-xi-ô Lôi-ô-la (Loyola), Linh mục",
+            ", lễ nhớ.",
             "Thánh Phê-rô Đoàn Công Quý, Linh mục (1859); và Thánh Em-ma-nu-en Lê Văn Phụng, Trùm họ (1859), Tử đạo.",
             "Bậc lễ: Nhớ",
             "Màu phụng vụ:",
@@ -10070,7 +10256,9 @@
           ]
         }
       ],
-      "sourceNotes": [],
+      "sourceNotes": [
+        "LỊCH PHỤNG VỤ CÔNG GIÁO 2026 - 2027"
+      ],
       "coverage": {
         "days": 31,
         "rank": 31,
@@ -14303,6 +14491,5 @@
       "days": [],
       "sourceNotes": []
     }
-  ],
-  "sourceNoteJuly": "Tháng 7/2027 được đọc trực tiếp từ trang chính thức TGP Hà Nội khi máy chủ từ chối yêu cầu tự động bằng lỗi HTTP 520; bản chép các mục ngày, bậc lễ, màu phụng vụ và bài đọc đã được lưu nội bộ."
+  ]
 }
