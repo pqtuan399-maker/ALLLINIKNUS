@@ -53,76 +53,6 @@
       h2 { font-size:26px; }
     }
 
-    .youtube-panel{
-      overflow:hidden;
-      margin-top:16px;
-      border:1px solid #dce6eb;
-      border-radius:18px;
-      background:linear-gradient(145deg,#fff 0%,#f5f8fa 100%);
-      box-shadow:0 10px 28px rgba(23,61,92,.09);
-    }
-    .youtube-heading{
-      display:flex;
-      align-items:center;
-      gap:9px;
-      padding:14px 18px 8px;
-      color:#173d5c;
-      font-size:12px;
-      font-weight:900;
-      letter-spacing:.11em;
-      text-transform:uppercase;
-    }
-    .youtube-heading svg{color:#e62117;width:22px;height:22px}
-        .youtube-actions{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-      padding:0 18px 16px;
-    }
-    .youtube-launch{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      min-height:44px;
-      padding:11px 17px;
-      border:0;
-      border-radius:12px;
-      color:#fff;
-      background:linear-gradient(110deg,#d71920,#f0443e);
-      box-shadow:0 7px 18px rgba(215,25,32,.2);
-      font:800 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
-      letter-spacing:.035em;
-      cursor:pointer;
-      transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
-    }
-    .youtube-launch:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 10px 22px rgba(215,25,32,.25)}
-    .youtube-launch:active{transform:scale(.98)}
-    .youtube-launch svg{width:17px;height:17px;fill:currentColor}
-    .youtube-fallback{
-      display:none;
-      align-items:center;
-      min-height:40px;
-      padding:9px 12px;
-      border:1px solid #d7e0e5;
-      border-radius:10px;
-      color:#31566b;
-      background:#fff;
-      font-size:11px;
-      font-weight:750;
-      text-decoration:none;
-    }
-    .youtube-fallback.is-visible{display:inline-flex}
-        .embedded .youtube-panel{border-radius:16px;box-shadow:0 8px 22px rgba(23,61,92,.08)}
-    .embedded .youtube-heading{padding:12px 16px 7px}
-    .embedded .youtube-actions{padding-inline:16px}
-    @media(max-width:480px){
-      .youtube-heading{padding:12px 14px 7px;font-size:11px}
-      .youtube-actions{padding-inline:14px}
-      .embedded .youtube-heading{padding:11px 14px 7px}
-    }
-
     .nus-bottom-meta{
       display:grid;
       grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -809,6 +739,136 @@
       .nus-utility-row .nus-counter-metric-label{font-size:5.2px;line-height:1.08}
     }
 
+
+    /* BỐ CỤC CUỐI: CHỦ ĐỀ THÁNG → LỊCH → HAI THẺ THÔNG TIN */
+    .events{
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      align-items:stretch;
+      gap:clamp(12px,1.35vw,18px);
+      width:100%;
+      min-width:0;
+      padding:0 0 10px;
+    }
+    .events > .event,
+    .events > .liturgical-calendar,
+    .events > #nus-bottom-meta{
+      width:100%;
+      min-width:0;
+      margin:0;
+    }
+    .events > .event{
+      border-radius:18px;
+      box-shadow:0 6px 20px rgba(23,61,92,.065);
+    }
+    .events > .event .event-image{
+      width:100%;
+      aspect-ratio:16/9;
+      object-fit:contain;
+      display:block;
+    }
+    .events > .event .event-content{
+      padding:clamp(11px,1.2vw,18px) clamp(13px,1.6vw,22px);
+    }
+    .events > .liturgical-calendar{
+      margin:0;
+      border-radius:18px;
+      box-shadow:0 6px 20px rgba(23,61,92,.06);
+    }
+    .events > #nus-bottom-meta{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      align-items:stretch;
+      gap:clamp(8px,1vw,12px);
+      margin:0;
+    }
+    .events > #nus-bottom-meta > .nus-counter-card,
+    .events > #nus-bottom-meta > .nus-developer-card{
+      height:100%;
+      min-height:clamp(112px,9vw,138px);
+      padding:clamp(10px,1.1vw,15px);
+      margin:0;
+      border-radius:16px;
+    }
+    .events > #nus-bottom-meta .nus-developer-social{
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:7px;
+    }
+    .events > #nus-bottom-meta .nus-social-link{
+      min-height:28px;
+      padding:5px 9px;
+      font-size:clamp(8px,.7vw,10px);
+    }
+    .embedded .events{
+      gap:clamp(10px,1.2vw,16px);
+      padding:0 0 8px;
+    }
+    .embedded .event,
+    .embedded .liturgical-calendar,
+    .embedded #nus-bottom-meta{
+      max-width:100%;
+    }
+    .embedded .nus-bottom-meta{margin-top:0}
+    @media(min-width:1000px){
+      .events > .event .event-image{aspect-ratio:16/8.6}
+      .events > .event .event-content{padding-block:13px}
+      .events > .liturgical-calendar .liturgical-content{padding:10px 12px}
+      .events > #nus-bottom-meta > .nus-counter-card,
+      .events > #nus-bottom-meta > .nus-developer-card{min-height:116px}
+    }
+    @media(max-width:760px){
+      .events{gap:11px}
+      .events > .event,
+      .events > .liturgical-calendar{border-radius:14px}
+      .events > .event .event-content{padding:11px 12px}
+      .events > #nus-bottom-meta{gap:7px}
+      .events > #nus-bottom-meta > .nus-counter-card,
+      .events > #nus-bottom-meta > .nus-developer-card{
+        min-height:108px;
+        padding:9px 8px;
+        border-radius:13px;
+      }
+      .events > #nus-bottom-meta .nus-counter-title,
+      .events > #nus-bottom-meta .nus-developer-title{font-size:8px;letter-spacing:.02em}
+      .events > #nus-bottom-meta .nus-developer-name{font-size:clamp(7px,1.2vw,9px)}
+      .events > #nus-bottom-meta .nus-social-link{padding:4px 6px;font-size:7px}
+    }
+    @media(max-width:420px){
+      .events{gap:9px}
+      .events > .event .event-image{aspect-ratio:16/9}
+      .events > .liturgical-calendar .liturgical-content{padding:7px}
+      .events > #nus-bottom-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .events > #nus-bottom-meta > .nus-counter-card,
+      .events > #nus-bottom-meta > .nus-developer-card{
+        min-height:104px;
+        padding:7px 6px;
+      }
+      .events > #nus-bottom-meta .nus-counter-title,
+      .events > #nus-bottom-meta .nus-developer-title{font-size:7px;gap:4px}
+      .events > #nus-bottom-meta .nus-counter-metrics{gap:3px}
+      .events > #nus-bottom-meta .nus-counter-metric{padding:5px 3px}
+      .events > #nus-bottom-meta .nus-counter-metric-label{font-size:5.2px}
+      .events > #nus-bottom-meta .nus-counter-value{font-size:16px}
+      .events > #nus-bottom-meta .nus-developer-name{font-size:6.8px;letter-spacing:-.04em}
+      .events > #nus-bottom-meta .nus-developer-social{gap:3px}
+      .events > #nus-bottom-meta .nus-social-link{padding:3px 4px;font-size:5.6px;gap:2px}
+      .events > #nus-bottom-meta .nus-social-link svg{width:10px;height:10px;flex-basis:10px}
+    }
+    @media(max-width:340px){
+      .events > #nus-bottom-meta{grid-template-columns:1fr 1fr;gap:5px}
+      .events > #nus-bottom-meta > .nus-counter-card,
+      .events > #nus-bottom-meta > .nus-developer-card{min-height:102px;padding:6px 5px}
+      .events > #nus-bottom-meta .nus-developer-name{font-size:6.2px}
+      .events > #nus-bottom-meta .nus-social-link{font-size:5px;padding:3px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .events > .event,.events > .liturgical-calendar,
+      .events > #nus-bottom-meta > *{transition:none!important}
+    }
+
   </style>
 </head>
 <body>
@@ -1207,50 +1267,14 @@
         liturgicalTableHost.append(retryLink);
       });
 
-    // Cửa sổ YouTube độc lập: video bắt đầu từ 00:00.
-    const YOUTUBE_URL = 'https://www.youtube.com/watch?v=f8ooearzKuA';
-    const youtubePanel = element('section', 'youtube-panel');
-    youtubePanel.setAttribute('aria-label', 'Cửa sổ YouTube Nhà Ứng Sinh');
-
-    const youtubeHeading = element('div', 'youtube-heading');
-    const youtubeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    youtubeIcon.setAttribute('viewBox', '0 0 24 24');
-    youtubeIcon.setAttribute('aria-hidden', 'true');
-    youtubeIcon.innerHTML = '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>';
-    youtubeHeading.append(youtubeIcon, document.createTextNode('YOUTUBE NUS'));
-
-    const youtubeActions = element('div', 'youtube-actions');
-    const launchButton = element('button', 'youtube-launch');
-    launchButton.type = 'button';
-    launchButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>MỞ CỬA SỔ YOUTUBE';
-
-    const youtubeFallback = element('a', 'youtube-fallback', 'MỞ YOUTUBE TRONG TAB MỚI');
-    youtubeFallback.href = YOUTUBE_URL;
-    youtubeFallback.target = '_blank';
-    youtubeFallback.rel = 'noopener noreferrer';
-
-    launchButton.addEventListener('click', () => {
-      const popupWidth = 560;
-      const popupHeight = 700;
-      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - popupWidth) / 2));
-      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - popupHeight) / 2));
-      const features = [
-        'popup=yes','width=' + popupWidth,'height=' + popupHeight,
-        'left=' + left,'top=' + top,'resizable=yes','scrollbars=yes',
-        'toolbar=yes','location=yes','menubar=yes','status=yes'
-      ].join(',');
-      const youtubeWindow = window.open(YOUTUBE_URL, 'NUS_YOUTUBE_WINDOW', features);
-      if (youtubeWindow) {
-        youtubeWindow.focus();
-        youtubeFallback.classList.remove('is-visible');
-      } else {
-        youtubeFallback.classList.add('is-visible');
-      }
-    });
-
-    youtubeActions.append(launchButton, youtubeFallback);
-    youtubePanel.append(youtubeHeading, youtubeActions);
-
+    // Hai thẻ cuối trang: Thống kê truy cập và Nhà phát triển.
+    // Liên kết YouTube và Zalo đã nằm trong thẻ Nhà phát triển.
+    const bottomMeta = document.getElementById('nus-bottom-meta');
+    const visitCounter = document.getElementById('nus-total-counter');
+    const activeCounter = document.getElementById('nus-active-counter');
+    const counterStatus = document.getElementById('nus-counter-status');
+    bottomMeta.setAttribute('aria-label', 'Thống kê truy cập và nhà phát triển');
+    document.getElementById('events').append(bottomMeta);
 
     // Bộ đếm tổng lượt dùng Abacus; số phiên đang trực tuyến lấy realtime từ Firebase.
     const bottomMeta = document.getElementById('nus-bottom-meta');
