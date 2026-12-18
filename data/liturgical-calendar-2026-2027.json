@@ -2,7 +2,7 @@
   "title": "Lịch Phụng vụ Công giáo 2026–2027",
   "diocese": "Tổng Giáo phận Hà Nội",
   "sourceIndex": "https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/",
-  "sourceReadAt": "2026-12-18T13:05:07.853191+00:00",
+  "sourceReadAt": "2026-12-18T13:37:25.560929+00:00",
   "legend": {
     "Đ": "Đỏ",
     "X": "Xanh",
@@ -5357,7 +5357,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -6490,7 +6491,8 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -7924,7 +7926,8 @@
         "rank": 31,
         "color": 30,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -9210,7 +9213,8 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -10273,7 +10277,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -11369,7 +11374,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -12372,7 +12378,8 @@
         "rank": 30,
         "color": 30,
         "readings": 30
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
@@ -13485,7 +13492,8 @@
         "rank": 31,
         "color": 31,
         "readings": 31
-      }
+      },
+      "refreshIssue": "Không tìm thấy tiêu đề lịch hoặc mục ngày trong trang nguồn."
     },
     {
       "year": 2027,
