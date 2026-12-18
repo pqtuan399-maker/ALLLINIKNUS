@@ -373,10 +373,10 @@
     eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
     counterTitle.append(eyeIcon, document.createTextNode('TỔNG LƯỢT TRUY CẬP'));
 
-    const visitCounter = element('div', 'nus-counter-value', 'ĐANG KẾT NỐI...');
+    const visitCounter = element('div', 'nus-counter-value', '300+');
     visitCounter.id = 'nus-counter-value';
     visitCounter.setAttribute('aria-live', 'polite');
-    const visitStatus = element('p', 'nus-counter-status', 'Đang lấy số liệu truy cập...');
+    const visitStatus = element('p', 'nus-counter-status', 'Mốc ban đầu 300+ · đang đồng bộ lượt mới');
     visitStatus.id = 'nus-counter-status';
     counterCard.append(counterTitle, visitCounter, visitStatus);
 
@@ -403,33 +403,34 @@
       const xhr = new XMLHttpRequest();
 
       xhr.open('GET', endpoint, true);
-      xhr.responseType = 'json';
       xhr.timeout = 12000;
 
       xhr.onload = function () {
-        let data = xhr.response;
-        if (!data && xhr.responseText) {
-          try { data = JSON.parse(xhr.responseText); } catch (_) { data = null; }
+        let data = null;
+        try {
+          data = JSON.parse(xhr.responseText);
+        } catch (_) {
+          data = null;
         }
         const count = data && Number(data.value);
 
         if (xhr.status >= 200 && xhr.status < 300 && Number.isFinite(count)) {
           output.textContent = count.toLocaleString('vi-VN') + '+';
-          status.textContent = 'Số lượt truy cập được cập nhật';
+          status.textContent = 'Đã đồng bộ lượt truy cập duy nhất';
         } else {
-          output.textContent = 'CHƯA CÓ SỐ LIỆU';
-          status.textContent = 'CounterAPI phản hồi không hợp lệ (HTTP ' + xhr.status + ')';
+          output.textContent = '300+';
+          status.textContent = 'Chưa đồng bộ được số mới (HTTP ' + xhr.status + ')';
         }
       };
 
       xhr.onerror = function () {
-        output.textContent = 'TẠM THỜI NGOẠI TUYẾN';
-        status.textContent = 'Không kết nối được CounterAPI. Vui lòng tải lại sau.';
+        output.textContent = '300+';
+        status.textContent = 'Đang hiển thị mốc ban đầu; chưa kết nối được dịch vụ đếm.';
       };
 
       xhr.ontimeout = function () {
-        output.textContent = 'HẾT THỜI GIAN';
-        status.textContent = 'CounterAPI phản hồi quá chậm. Vui lòng thử lại.';
+        output.textContent = '300+';
+        status.textContent = 'Dịch vụ đếm phản hồi chậm; mốc ban đầu vẫn được giữ.';
       };
 
       xhr.send();
