@@ -391,35 +391,90 @@
     bottomMeta.append(counterCard, developerCard);
     document.getElementById('events').append(bottomMeta);
 
-    // Gọi API JSONP chính thức: không phụ thuộc thư viện c.js hoặc jQuery.
-    // unique=true đếm người truy cập duy nhất theo mã ẩn danh do CounterAPI tạo.
+    // CounterAPI.com: ưu tiên fetch JSON; tự chuyển sang JSONP nếu fetch/CORS bị chặn.
+    // unique=true chỉ cộng khách truy cập duy nhất theo mã ẩn danh của dịch vụ.
     const counterNamespace = 'pqtuan399-maker-github-io-alllinknus';
     const counterKey = 'homepage';
-    const counterCallbackName = '__nusCounterApiCallback';
-    const counterApiScript = document.createElement('script');
-
-    window[counterCallbackName] = function(response) {
-      const total = Number(response && response.value);
-      if (Number.isFinite(total) && total >= 300) {
-        visitCounter.textContent = new Intl.NumberFormat('vi-VN').format(Math.floor(total)) + '+';
-        visitCounter.dataset.status = 'live';
-      }
-      counterApiScript.remove();
-      try { delete window[counterCallbackName]; } catch (_) { window[counterCallbackName] = undefined; }
-    };
-
-    counterApiScript.async = true;
-    counterApiScript.onerror = () => {
-      visitCounter.dataset.status = 'offline';
-      visitCounter.title = 'Chưa kết nối được dịch vụ đếm; số sẽ tự cập nhật khi tải lại trang.';
-      try { delete window[counterCallbackName]; } catch (_) { window[counterCallbackName] = undefined; }
-      counterApiScript.remove();
-    };
-    counterApiScript.src = 'https://counterapi.com/api/' +
+    const counterApiUrl = 'https://counterapi.com/api/' +
       encodeURIComponent(counterNamespace) + '/view/' +
-      encodeURIComponent(counterKey) + '?callback=' +
-      encodeURIComponent(counterCallbackName) + '&startNumber=300&unique=true';
-    document.body.append(counterApiScript);
+      encodeURIComponent(counterKey);
+    const counterOptions = 'startNumber=300&unique=true';
+
+    function showCounterResponse(response) {
+      const total = Number(response && response.value);
+      if (!Number.isFinite(total) || total < 300) {
+        throw new Error('CounterAPI returned an invalid count.');
+      }
+      visitCounter.textContent =
+        new Intl.NumberFormat('vi-VN').format(Math.floor(total)) + '+';
+      visitCounter.dataset.status = 'live';
+      visitCounter.title = 'Lượt khách truy cập duy nhất';
+    }
+
+    function loadCounterJsonpFallback() {
+      const callbackName = '__nusCounterApiCallback_' + Date.now();
+      const fallbackScript = document.createElement('script');
+      let finished = false;
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(fallbackTimer);
+        fallbackScript.remove();
+        try { delete window[callbackName]; }
+        catch (_) { window[callbackName] = undefined; }
+      };
+
+      const fallbackTimer = window.setTimeout(() => {
+        visitCounter.dataset.status = 'offline';
+        visitCounter.title = 'Dịch vụ đếm lượt truy cập hiện chưa phản hồi.';
+        finish();
+      }, 10000);
+
+      window[callbackName] = response => {
+        try {
+          showCounterResponse(response);
+        } catch (_) {
+          visitCounter.dataset.status = 'offline';
+          visitCounter.title = 'Dịch vụ đếm lượt truy cập trả về dữ liệu không hợp lệ.';
+        }
+        finish();
+      };
+
+      fallbackScript.onerror = () => {
+        visitCounter.dataset.status = 'offline';
+        visitCounter.title = 'Không kết nối được dịch vụ đếm lượt truy cập.';
+        finish();
+      };
+
+      fallbackScript.src = counterApiUrl + '?' + counterOptions +
+        '&callback=' + encodeURIComponent(callbackName);
+      document.body.append(fallbackScript);
+    }
+
+    async function loadVisitorCounter() {
+      let abortTimer = 0;
+      try {
+        const controller = new AbortController();
+        abortTimer = window.setTimeout(() => controller.abort(), 8000);
+        const response = await fetch(counterApiUrl + '?' + counterOptions, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          credentials: 'omit',
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('CounterAPI HTTP ' + response.status);
+        showCounterResponse(await response.json());
+      } catch (_) {
+        // JSONP là đường dự phòng được CounterAPI hỗ trợ chính thức.
+        loadCounterJsonpFallback();
+      } finally {
+        if (abortTimer) window.clearTimeout(abortTimer);
+      }
+    }
+
+    loadVisitorCounter();
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
