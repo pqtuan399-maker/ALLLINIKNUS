@@ -1176,8 +1176,11 @@ html,body{width:100%;min-width:0;max-width:100%}
   padding:13px 15px;border:1px solid #cddfe4;border-top:3px solid #bd9445;
   border-radius:14px;background:linear-gradient(145deg,#fff 0%,#f5faf9 100%);
   color:#29495a;box-shadow:0 16px 42px rgba(16,48,66,.24);
-  pointer-events:none;scrollbar-width:thin;scrollbar-color:#9bb5bd transparent;
+  pointer-events:auto;scrollbar-width:thin;scrollbar-color:#9bb5bd transparent;
 }
+.liturgical-hover-readings-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:7px 10px;border:1px solid #b8d9d4;border-radius:8px;background:#e9f7f3;color:#08796f;font-size:10px;font-weight:900;text-decoration:none;pointer-events:auto}
+.liturgical-hover-readings-link:hover{background:#d9f1e9;text-decoration:underline}
+.liturgical-hover-readings-link:focus-visible{outline:3px solid #168c83;outline-offset:3px}
 .liturgical-hover-date{color:#96712d;font-size:8px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}
 .liturgical-hover-title{margin:5px 0 9px;color:#173d5c;font-size:15px;font-weight:950;line-height:1.3;overflow-wrap:anywhere}
 .liturgical-hover-meta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
@@ -1728,6 +1731,14 @@ html,body{width:100%;min-width:0;max-width:100%}
           const readingList = element('div', 'liturgical-hover-readings');
           readings.forEach(value => readingList.append(element('p', '', value)));
           liturgicalHoverCard.append(readingList);
+          if (day.sourceUrl && /^https:\/\/www\\.tonggiaophanhanoi\\.org\//i.test(day.sourceUrl)) {
+            const sourceLink = element('a', 'liturgical-hover-readings-link', 'MỞ BÀI ĐỌC ĐẦY ĐỦ TRÊN TGP HÀ NỘI ↗');
+            sourceLink.href = day.sourceUrl;
+            sourceLink.target = '_blank';
+            sourceLink.rel = 'noopener noreferrer';
+            sourceLink.setAttribute('aria-label', 'Mở bài đọc đầy đủ của ngày ' + dateNumber + ' trên website Tổng Giáo phận Hà Nội');
+            liturgicalHoverCard.append(sourceLink);
+          }
         } else {
           liturgicalHoverCard.append(element('p', 'liturgical-hover-empty',
             'Nguồn lịch hiện chưa cung cấp bài đọc cho ngày này.'));
@@ -1762,6 +1773,7 @@ html,body{width:100%;min-width:0;max-width:100%}
           (event.target === liturgicalHoverOwner || liturgicalHoverOwner.contains(event.target))) return;
       hideLiturgicalHoverCard();
     });
+    liturgicalHoverCard.addEventListener('pointerleave', hideLiturgicalHoverCard);
     document.addEventListener('scroll', hideLiturgicalHoverCard, true);
     window.addEventListener('resize', hideLiturgicalHoverCard, { passive:true });
 
@@ -1810,7 +1822,10 @@ html,body{width:100%;min-width:0;max-width:100%}
         cell.addEventListener('pointerenter', event => {
           if (event.pointerType !== 'touch') showLiturgicalHoverCard(day, month, dateNumber, cell);
         });
-        cell.addEventListener('pointerleave', hideLiturgicalHoverCard);
+        cell.addEventListener('pointerleave', event => {
+          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) return;
+          hideLiturgicalHoverCard();
+        });
         cell.addEventListener('focus', () => showLiturgicalHoverCard(day, month, dateNumber, cell));
         cell.addEventListener('blur', hideLiturgicalHoverCard);
         cell.addEventListener('click', () => {
