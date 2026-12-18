@@ -947,6 +947,226 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
   .day-block .meal-card .meal-line{font-size:9px!important}
 }
 </style>
+<style id="nus-physical-display-responsive-v2">
+/* One fluid layout across physical screens; CSS viewport drives the sizing. */
+:root{
+  --nus-screen-gutter:clamp(7px,.65vw,20px);
+  --nus-screen-gap:clamp(7px,.65vw,16px);
+  --nus-roster-scroll-width:900px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;min-width:320px;max-width:100%;margin:0}
+body{overflow-x:hidden}
+.app{
+  width:100%;max-width:2500px;min-width:0;margin-inline:auto;
+  height:100dvh;min-height:620px;
+  padding:var(--nus-screen-gutter);
+  gap:var(--nus-screen-gap);
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+}
+.header{min-width:0;max-width:100%;flex-wrap:wrap;align-items:center;gap:clamp(7px,.7vw,16px)}
+.brand{min-width:0;flex:1 1 300px;gap:clamp(7px,.7vw,14px)}
+.brand h1{font-size:clamp(16px,.95vw,28px);line-height:1.15;overflow-wrap:anywhere}
+.brand p{font-size:clamp(9px,.55vw,13px);line-height:1.3}
+.toolbar{min-width:0;max-width:100%;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(5px,.45vw,10px)}
+.toolbar .badge,.toolbar .button{max-width:100%;font-size:clamp(9px,.55vw,13px);line-height:1.2}
+.toolbar .button{min-height:34px;padding:clamp(6px,.5vw,10px) clamp(8px,.65vw,14px);white-space:normal}
+#nus-theme-control{min-width:0;max-width:100%}
+.day-pair{min-width:0;min-height:0;gap:var(--nus-screen-gap)}
+.day-block{
+  min-width:0;min-height:0;max-width:100%;
+  overflow:hidden;
+}
+.day-block-head{
+  min-width:0;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:6px 10px;
+  min-height:clamp(42px,3.2vw,56px);
+  padding:clamp(8px,.6vw,13px) clamp(9px,.7vw,15px);
+  font-size:clamp(11px,.72vw,17px);line-height:1.22;
+}
+.day-alert-head>span,.tomorrow-title-row>span{flex:1 1 240px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.alert-actions{display:flex;flex:0 0 auto;min-width:0;flex-wrap:wrap;gap:5px}
+.alert-btn,.tomorrow-collapse,.show-tomorrow,.button{max-width:100%;min-height:32px;line-height:1.2;white-space:normal}
+.day-block .meal-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch;gap:clamp(5px,.5vw,11px);
+  width:100%;min-width:0;padding:clamp(6px,.55vw,12px);
+}
+.day-block .meal-card{
+  display:flex;flex-direction:column;gap:clamp(5px,.45vw,9px);
+  min-width:0;min-height:0;max-width:100%;height:auto;max-height:none!important;
+  padding:clamp(7px,.6vw,13px);
+  overflow:hidden;
+}
+.meal-card .meal-card-head{min-width:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meal-card .meal-heading{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:clamp(11px,.72vw,16px);line-height:1.2}
+.meal-card .meal-time{font-size:clamp(9px,.55vw,13px);white-space:normal;overflow-wrap:anywhere}
+.meal-card .meal-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,.3vw,6px);min-width:0}
+.meal-card .meal-stat{min-width:0;flex-wrap:wrap;gap:3px;padding:clamp(4px,.4vw,8px)}
+.meal-stat span{font-size:clamp(8px,.52vw,11px);white-space:normal;overflow-wrap:anywhere}
+.meal-stat strong{font-size:clamp(14px,.95vw,22px);line-height:1.1;white-space:nowrap}
+.meal-card .meal-seat-bar{min-width:0;flex-wrap:wrap;gap:5px;padding:clamp(5px,.45vw,9px)}
+.meal-card .meal-seat-bar>span,.meal-card .meal-seat-bar strong,.meal-card .meal-seat-bar em{white-space:normal;overflow-wrap:anywhere}
+.meal-card .meal-extras{display:flex;flex-wrap:wrap;min-width:0;gap:4px 7px}
+.meal-card .meal-extras span,.meal-card .meal-line{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.32;font-size:clamp(9px,.58vw,13px)}
+.day-block .day-reminder{min-width:0;flex-wrap:wrap;gap:4px 12px;padding:clamp(6px,.5vw,10px) clamp(8px,.65vw,13px)}
+.day-reminder-text,.day-reminder-date{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.day-reminder-text{font-size:clamp(10px,.72vw,16px)}
+.day-reminder-date{font-size:clamp(9px,.58vw,13px)}
+.day-block .roster{
+  width:auto;min-width:0;max-width:100%;
+  flex:1 1 auto;height:auto;min-height:0;
+  margin:0 clamp(6px,.6vw,12px) clamp(6px,.6vw,12px);
+}
+.day-block .roster .tile-head{
+  min-width:0;min-height:clamp(36px,2.8vw,48px);
+  padding:clamp(7px,.55vw,11px) clamp(8px,.65vw,13px);
+  font-size:clamp(11px,.7vw,16px);line-height:1.2;
+  white-space:normal;overflow-wrap:anywhere;
+}
+.day-block .roster-grid{
+  display:block;flex:1 1 auto;
+  width:100%;min-width:0;min-height:0;
+  overflow-x:hidden!important;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+.day-block .roster-inner{
+  width:100%!important;min-width:0!important;
+  height:100%;min-height:0;
+  display:flex;flex-direction:column;
+}
+.day-block .roster-head-row,.day-block .roster-columns,.day-block .roster-totals{
+  display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  min-width:0;width:100%;gap:0;
+}
+.day-block .roster-head-row{flex:none}
+.day-block .roster-scroll{
+  flex:1 1 auto;min-width:0;min-height:0;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+}
+.day-block .roster-columns{display:flex!important;flex-direction:column;align-items:stretch;min-height:100%}
+.day-block .roster-row{
+  display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(31px,auto);align-items:stretch;
+  flex:none;min-width:0;width:100%;margin:0;padding:0;
+}
+.day-block .roster-head-row .roster-label{
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;min-width:0;max-width:none;height:auto;min-height:42px;
+  padding:clamp(4px,.35vw,7px) 3px;
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;
+  text-align:center;line-height:1.16;font-size:clamp(9px,.65vw,14px);
+  border-right:1px solid #36546a;border-bottom:2px solid #396781;
+}
+.day-block .roster-row .roster-name{
+  display:flex!important;align-items:center;justify-content:center;
+  box-sizing:border-box;min-width:0!important;max-width:none;height:auto!important;
+  min-height:31px;margin:0;padding:clamp(4px,.32vw,7px) 4px;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:break-word;word-break:normal;hyphens:none;
+  text-align:center;line-height:1.25;font-size:clamp(10px,.66vw,14px);
+  border-right:1px solid #29455a;border-bottom:1px solid #2b4357;
+}
+.day-block .roster-row .roster-name:last-child,.day-block .roster-head-row .roster-label:last-child,
+.day-block .roster-totals .roster-total:last-child{border-right:0}
+.day-block .roster-totals{flex:none}
+.day-block .roster-totals .roster-total{
+  display:grid;place-items:center;min-width:0;min-height:40px;height:auto;
+  padding:5px 2px;white-space:nowrap;font-size:clamp(12px,.8vw,17px);
+  font-variant-numeric:tabular-nums;border-right:1px solid #395672;
+}
+.day-block .roster-controls{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:4px 10px;min-width:0;min-height:34px;
+  padding:6px 9px;font-size:clamp(9px,.55vw,12px);line-height:1.25;
+}
+.day-block .roster-controls span{white-space:normal;overflow-wrap:anywhere}
+.meal-roster-overlay{padding:clamp(6px,1vw,24px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.meal-roster-window{width:min(100%,1500px);max-width:100%;max-height:calc(100dvh - 2*var(--nus-screen-gutter));min-width:0}
+.meal-roster-column-head,.meal-roster-full-row{min-width:0}
+.meal-roster-full-cell,.meal-roster-column-head>div{
+  min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25;
+}
+#offline-banner{max-width:calc(100vw - 2*var(--nus-screen-gutter));overflow-wrap:anywhere}
+/* 320–700 CSS px: stack content; the roster remains a true 8-column table
+   and can be swiped horizontally instead of shrinking text to unreadable size. */
+@media(max-width:700px){
+  .app{height:auto;min-height:100svh;padding:8px;gap:8px;grid-template-rows:auto auto auto!important}
+  .header{align-items:flex-start}
+  .brand{flex:1 1 100%;align-items:center}
+  .brand h1{font-size:clamp(15px,4.2vw,20px)}
+  .toolbar{width:100%;justify-content:flex-start;margin:0;gap:5px}
+  .toolbar .button,.alert-btn,.tomorrow-collapse{min-height:34px;font-size:11px;padding:6px 8px}
+  .day-pair{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .day-block{min-height:0}
+  .day-block-head{font-size:12px;padding:9px 10px}
+  .day-block .meal-grid{grid-template-columns:minmax(0,1fr)!important;gap:7px;padding:7px}
+  .day-block .meal-card{padding:9px 10px;overflow:visible}
+  .meal-card .meal-heading{font-size:13px}
+  .meal-card .meal-time{font-size:11px}
+  .meal-card .meal-stat span{font-size:9px}
+  .meal-card .meal-stat strong{font-size:17px}
+  .day-block .roster{height:clamp(420px,68svh,620px);min-height:420px;flex:none;margin:0 7px 7px}
+  .day-block .roster-grid{overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x}
+  .day-block .roster-inner{width:max(100%,900px)!important;min-width:900px!important}
+  .day-block .roster-scroll{overflow-y:auto!important;overflow-x:hidden!important}
+  .day-block .roster-row .roster-name{font-size:12px;min-height:34px;padding:6px 5px}
+  .day-block .roster-head-row .roster-label{font-size:11px;min-height:42px}
+  .day-block .roster-totals .roster-total{min-height:40px}
+  .day-block .roster-controls{font-size:10px}
+  .meal-roster-window{width:100%;height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:12px}
+}
+@media(max-width:390px){
+  .app{padding:6px;gap:7px}
+  .header{gap:6px}
+  .brand{gap:7px}
+  .brand .logo{width:39px;height:44px}
+  .brand h1{font-size:15px}
+  .toolbar .button{font-size:10px;padding:6px}
+  .day-block .roster{margin-inline:5px}
+  .day-block .roster-inner{width:max(100%,920px)!important;min-width:920px!important}
+  .day-block .roster-row .roster-name{font-size:12px}
+  .day-block .meal-grid{padding:6px}
+  .day-block .meal-card{padding:8px}
+}
+@media(max-width:340px){
+  .day-alert-head>span,.tomorrow-title-row>span{flex-basis:100%}
+  .alert-actions{width:100%;justify-content:flex-start}
+  .day-block .roster-inner{width:max(100%,940px)!important;min-width:940px!important}
+}
+/* 701–1799 CSS px: one full-width day panel at a time gives all eight
+   service columns enough room on tablets and 13–16 inch laptops. */
+@media(min-width:701px) and (max-width:1799px){
+  .app{height:auto;min-height:100svh;grid-template-rows:auto auto auto!important}
+  .day-pair{grid-template-columns:minmax(0,1fr)!important}
+  .day-block .roster{height:clamp(480px,62vh,760px);min-height:460px;flex:none}
+  .day-block .roster-inner{width:100%!important;min-width:0!important}
+  .day-block .roster-grid{overflow-x:hidden!important;overflow-y:hidden}
+}
+/* 24–32 inch desktop viewports and wide displays: side-by-side days only
+   when each panel can retain a readable eight-column roster. */
+@media(min-width:1800px) and (min-height:760px){
+  .app{height:100dvh;min-height:680px;grid-template-rows:auto minmax(0,1fr) auto!important}
+  .day-pair{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0}
+  .day-block .roster{height:auto;min-height:220px;flex:1 1 auto}
+  .day-block .roster-inner{width:100%!important;min-width:0!important}
+  .day-block .roster-grid{overflow-x:hidden!important;overflow-y:hidden}
+  .day-block .meal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1800px) and (max-height:759px){
+  .app{height:auto;min-height:100svh;grid-template-rows:auto auto auto!important}
+  .day-pair{grid-template-columns:minmax(0,1fr)!important}
+  .day-block .roster{height:520px;min-height:460px;flex:none}
+  .day-block .roster-inner{width:100%!important;min-width:0!important}
+}
+@media(min-width:2500px){
+  .app{padding:clamp(18px,.9vw,30px);gap:clamp(14px,.7vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .day-pair,.day-block,.meal-card{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
 </head><body>
 <main class="app">
 <header class="header"><div class="brand"><div class="logo nus-brand-logo"><img src="../logo-nha-ung-sinh.png" alt="Logo Nhà Ứng Sinh Thánh Gioan – Tổng Giáo phận Hà Nội" loading="eager" decoding="async"></div><div><h1>NUS • MÀN HÌNH NHÀ BẾP</h1><p id="week">“Ở lại với Người” (x. Ga 1,39)</p></div></div><div class="toolbar"><span class="badge" id="state" title="Website kiểm tra API V7 mỗi 3 giây khi trang đang mở; nguồn Google Sheets có thể cập nhật chậm hơn.">ĐANG KIỂM TRA KẾT NỐI...</span><div class="clock"><strong id="time">--:--:--</strong><span id="day">Giờ Việt Nam</span></div><div id="nus-theme-control">
