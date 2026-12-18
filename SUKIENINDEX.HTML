@@ -1223,7 +1223,7 @@ html,body{width:100%;min-width:0;max-width:100%}
 
 /* In homepage embed, fill the allotted viewport without nested scrolling.
    Very narrow phone frames keep a natural stacked page. */
-@media(min-width:390px){
+@media(min-width:350px){
   html:has(body.embedded-fit),body.embedded-fit{height:100%!important;min-height:0!important;overflow:hidden!important}
   body.embedded-fit main.shell{
     display:block;width:100%!important;height:100%!important;max-width:none!important;
@@ -1248,7 +1248,7 @@ html,body{width:100%;min-width:0;max-width:100%}
   body.embedded-fit .events>.liturgical-calendar .liturgical-header{flex-wrap:nowrap}
   body.embedded-fit .events>.liturgical-calendar .liturgical-content{overflow:hidden}
 }
-@media(max-height:560px) and (min-width:390px){
+@media(max-height:560px) and (min-width:350px){
   body.embedded main.shell{padding:4px!important}
   body.embedded .events{gap:5px!important}
   body.embedded .events>#nus-bottom-meta>.nus-counter-card,
