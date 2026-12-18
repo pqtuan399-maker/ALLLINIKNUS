@@ -897,6 +897,60 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
+
+<style id="nus-compact-brand-header-v4">
+/* Compact the NUS brand mark and the two identity lines without losing
+   the quotation or allowing the heading to spill outside the header. */
+.hero{
+  grid-template-columns:clamp(40px,3.2vw,54px) minmax(0,1fr) minmax(118px,min(19vw,242px))!important;
+  grid-template-rows:auto auto;align-content:center;
+  column-gap:clamp(7px,.65vw,12px);row-gap:2px;
+  padding-block:clamp(5px,.55vw,9px)!important;
+}
+.hero .logo{
+  width:clamp(38px,2.9vw,50px)!important;
+  height:clamp(44px,3.7vw,60px)!important;
+}
+.hero h1{
+  font-size:clamp(16px,1.35vw,24px)!important;
+  line-height:1.08!important;letter-spacing:-.025em;
+}
+.hero .subtitle{
+  font-size:clamp(7px,.48vw,9px)!important;
+  line-height:1.2;letter-spacing:clamp(.02em,.055vw,.075em);
+}
+.hero .verse{
+  font-size:clamp(9px,.72vw,12px)!important;
+  line-height:1.25;
+}
+@media(min-width:851px){
+  .panel{grid-template-rows:clamp(62px,6.4vh,82px) minmax(0,1fr) 24px!important}
+}
+@media(min-width:851px) and (max-width:1200px){
+  .hero{
+    grid-template-columns:44px minmax(0,1fr) minmax(112px,19vw)!important;
+    padding-inline:10px!important;column-gap:7px;
+  }
+  .hero .logo{width:38px!important;height:46px!important}
+  .hero h1{font-size:clamp(15px,1.6vw,20px)!important}
+  .hero .subtitle{font-size:7px!important;letter-spacing:.025em}
+  .hero .verse{font-size:clamp(8px,.82vw,10px)!important}
+}
+@media(max-width:850px){
+  .hero{grid-template-columns:42px minmax(0,1fr)!important;min-height:76px;padding:8px 12px!important;gap:2px 8px}
+  .hero .logo{width:36px!important;height:43px!important}
+  .hero h1{font-size:clamp(15px,4vw,20px)!important;line-height:1.08!important}
+  .hero .subtitle{font-size:clamp(6px,1.25vw,8px)!important;letter-spacing:.035em}
+  .hero .verse{font-size:clamp(9px,1.9vw,11px)!important;margin-top:2px}
+}
+@media(max-width:520px){
+  .hero{grid-template-columns:38px minmax(0,1fr)!important;min-height:68px;padding:7px 9px!important}
+  .hero .logo{width:33px!important;height:39px!important}
+  .hero h1{font-size:clamp(14px,4vw,18px)!important}
+  .hero .subtitle{font-size:6px!important;letter-spacing:.02em}
+}
+</style>
+
 </head>
   <body>
     <main class="app">
