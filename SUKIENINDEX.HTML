@@ -422,6 +422,7 @@
     let activeReady = false;
     let presenceSessionCount = 0;
     let presenceUidCount = 0;
+    let presenceErrorMessage = '';
 
     try {
       alreadyCounted = localStorage.getItem(browserMarker) === '1';
@@ -431,6 +432,11 @@
     }
 
     function updateCounterStatus() {
+      if (presenceErrorMessage) {
+        counterStatus.dataset.status = 'offline';
+        counterStatus.textContent = presenceErrorMessage;
+        return;
+      }
       if (totalReady && activeReady) {
         counterStatus.dataset.status = 'live';
         counterStatus.textContent = 'Realtime • ' + presenceSessionCount +
@@ -573,9 +579,9 @@
       }, error => {
         activeCounter.textContent = '—';
         activeCounter.dataset.status = 'offline';
-        counterStatus.dataset.status = 'offline';
-        counterStatus.textContent = 'Firebase từ chối đọc số online: ' +
+        presenceErrorMessage = 'Firebase từ chối đọc số online: ' +
           String(error && error.message || error);
+        updateCounterStatus();
       });
 
       databaseSdk.onValue(connectedRef, async snapshot => {
@@ -583,8 +589,8 @@
         if (!connected) {
           isConnecting = false;
           activeCounter.dataset.status = 'warning';
-          counterStatus.dataset.status = 'warning';
-          counterStatus.textContent = 'Thiết bị này đang mất kết nối Firebase…';
+          presenceErrorMessage = 'Thiết bị này đang mất kết nối Firebase…';
+          updateCounterStatus();
           return;
         }
         if (isConnecting) return;
@@ -600,31 +606,34 @@
           });
           isConnecting = false;
           activeReady = true;
+          presenceErrorMessage = '';
           updateCounterStatus();
         } catch (error) {
           isConnecting = false;
           activeCounter.textContent = '!';
           activeCounter.dataset.status = 'offline';
-          counterStatus.dataset.status = 'offline';
           const firebaseCode = String(error && error.code || '');
-          counterStatus.textContent = 'Không ghi được phiên trên thiết bị này' +
+          presenceErrorMessage = 'Không ghi được phiên trên thiết bị này' +
             (firebaseCode ? ' (' + firebaseCode + ')' : '') + ': ' +
             String(error && error.message || error);
+          updateCounterStatus();
         }
       });
     }
 
     startRealtimePresence().catch(error => {
-      activeCounter.textContent = '—';
+      activeCounter.textContent = '!';
       activeCounter.dataset.status = 'offline';
-      counterStatus.dataset.status = 'offline';
       const code = String(error && error.code || '');
-      if (code === 'auth/operation-not-allowed') {
-        counterStatus.textContent = 'Cần bật Anonymous Authentication trong Firebase';
+      const detail = String(error && error.message || error);
+      if (code === 'auth/operation-not-allowed' ||
+          code === 'auth/admin-restricted-operation' ||
+          detail.includes('ADMIN_ONLY_OPERATION')) {
+        presenceErrorMessage = 'Firebase Anonymous Auth đang bị tắt; cần bật Sign-in method → Anonymous';
       } else {
-        counterStatus.textContent = 'Chưa kết nối được Firebase realtime: ' +
-          String(error && error.message || error);
+        presenceErrorMessage = 'Chưa kết nối được Firebase realtime: ' + detail;
       }
+      updateCounterStatus();
     });
 
     loadTotalVisitors();
