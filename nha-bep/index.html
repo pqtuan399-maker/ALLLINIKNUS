@@ -1354,12 +1354,12 @@ body{overflow-x:hidden}
   <div class="tile roster today"><div class="tile-head">☀ DANH SÁCH PHỤC VỤ HÔM NAY</div><div class="roster-grid" id="today-roster"><div class="pending">Đang kết nối API</div></div><div class="roster-controls">Cuộn chuột / chạm ô để chọn <span>↑↓ Từng hàng · ←→ Từng cột</span></div></div>
 </article>
 <article class="day-block tomorrow">
-  <div class="day-block-head tomorrow-title-row"><span id="tomorrow-head">☾ NGÀY MAI · KẾT QUẢ ĐẶT BÀN & DANH SÁCH PHỤC VỤ</span><button class="tomorrow-collapse" id="hide-tomorrow" type="button" aria-label="Ẩn vùng phục vụ ngày mai">◀ Ẩn ngày mai</button></div>
+  <div class="day-block-head tomorrow-title-row"><span id="tomorrow-head">☾ NGÀY MAI · KẾT QUẢ ĐẶT BÀN & DANH SÁCH PHỤC VỤ</span><button class="tomorrow-collapse" id="hide-tomorrow" type="button" aria-controls="day-pair" aria-label="Ẩn vùng phục vụ ngày mai và mở rộng hôm nay">◀ ẨN NGÀY MAI <span class="tomorrow-toggle-hint">MỞ RỘNG HÔM NAY</span></button></div>
   <div class="meal-grid" id="tomorrow-meals"><div class="pending">Đang đọc kết quả ngày mai...</div></div>
   <div class="day-reminder"><strong class="day-reminder-text" id="tomorrow-note">⚠ NHỚ LẤY CƠM ÔNG CỐ VÀ 2 SOEUR</strong><span class="day-reminder-date" id="tomorrow-date">Đang tải ngày phục vụ...</span></div>
   <div class="tile roster tomorrow"><div class="tile-head">☾ DANH SÁCH PHỤC VỤ NGÀY MAI</div><div class="roster-grid" id="tomorrow-roster"><div class="pending">Đang kết nối API</div></div><div class="roster-controls">Cuộn chuột / chạm ô để chọn <span>↑↓ Từng hàng · ←→ Từng cột</span></div></div>
 </article>
-</section><button class="show-tomorrow" id="show-tomorrow" type="button">☾ Hiện lại phục vụ ngày mai <span aria-hidden="true">▸</span></button>
+</section><button class="show-tomorrow" id="show-tomorrow" type="button" aria-controls="day-pair">☾ HIỆN NGÀY MAI <span class="tomorrow-toggle-hint">BỐ CỤC TỰ ĐỘNG THEO MÀN HÌNH</span> <span aria-hidden="true">▸</span></button>
 <aside id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
   <div class="offline-title"><strong>NUS • MÀN HÌNH NHÀ BẾP</strong><span aria-hidden="true">⌁</span></div>
   <div class="offline-warning" id="offline-warning">⚠ MẤT KẾT NỐI INTERNET</div>
@@ -3077,4 +3077,87 @@ body{overflow-x:hidden}
 })();
 </script>
 <!-- HẾT NUS: BẢNG ĐIỀU KHIỂN MÀU GIAO DIỆN -->
+
+<style id="nus-meal-roster-alignment-and-toggle-v14">
+/* Keep the three meal cards equal while aligning the 8 roster columns
+   to their groups: 2 columns for SÁNG, 3 for TRƯA, 3 for TỐI.
+   Each group receives exactly one third of the roster width. */
+@media (min-width:701px){
+  .day-block .roster-head-row,
+  .day-block .roster-columns,
+  .day-block .roster-totals,
+  .day-block .roster-row{
+    grid-template-columns:
+      repeat(2,minmax(0,1.5fr))
+      repeat(6,minmax(0,1fr)) !important;
+  }
+
+  #today-meals,#tomorrow-meals{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:0!important;
+    padding-left:clamp(6px,.6vw,12px)!important;
+    padding-right:calc(clamp(6px,.6vw,12px) + var(--meal-track-scrollbar-space,0px))!important;
+  }
+  #today-meals>.meal-card,#tomorrow-meals>.meal-card{
+    grid-column:auto!important;
+    width:calc(100% - 8px)!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:100%!important;
+    margin:0 4px!important;
+  }
+}
+
+/* Hiding tomorrow always gives TODAY the complete available panel width.
+   Showing it restores the responsive layout: side-by-side on wide screens,
+   stacked full-width panels on laptops, tablets and phones. */
+.day-pair.tomorrow-hidden{
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%;
+  min-width:0;
+}
+.day-pair.tomorrow-hidden>.day-block.today{
+  grid-column:1 / -1!important;
+  width:100%;
+  min-width:0;
+  max-width:none;
+}
+.day-pair.tomorrow-hidden>.day-block.tomorrow{
+  display:none!important;
+}
+@media (min-width:1800px) and (min-height:760px){
+  .day-pair:not(.tomorrow-hidden){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
+/* Make the two states of the tomorrow control explicit without forcing
+   a desktop-only split layout on smaller screens. */
+.tomorrow-collapse,.show-tomorrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:3px 8px;
+  white-space:normal;
+  text-align:center;
+}
+.tomorrow-toggle-hint{
+  display:inline-block;
+  font-size:clamp(9px,.52vw,11px);
+  line-height:1.2;
+  font-weight:600;
+  letter-spacing:.02em;
+  opacity:.84;
+}
+@media(max-width:700px){
+  .tomorrow-collapse,.show-tomorrow{
+    gap:3px 6px;
+    padding:7px 9px;
+  }
+  .tomorrow-toggle-hint{font-size:9px}
+}
+</style>
+
 </body></html>
