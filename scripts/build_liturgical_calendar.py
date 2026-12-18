@@ -28,12 +28,12 @@ MONTHS = [
     (2027, 11, "Tháng Mười Một 2027", "thang-muoi-mot-2027/"),
     (2027, 12, "Tháng Mười Hai 2027", "thang-muoi-hai-2027/"),
 ]
-DAY_RE = re.compile(r"^Ngày\\s+0?(\\d{1,2})(?:\\s|$)", re.I)
-COLOR_RE = re.compile(r"^Màu phụng vụ\\s*:\\s*(.+)$", re.I)
-RANK_RE = re.compile(r"^Bậc lễ\\s*:\\s*(.+)$", re.I)
+DAY_RE = re.compile(r"^Ngày\s+0?(\d{1,2})(?:\s|$)", re.I)
+COLOR_RE = re.compile(r"^Màu phụng vụ\s*:\s*(.+)$", re.I)
+RANK_RE = re.compile(r"^Bậc lễ\s*:\s*(.+)$", re.I)
 
 def clean(value: str) -> str:
-    return re.sub(r"\\s+", " ", value.replace("\\xa0", " ").replace("\\u200b", "")).strip()
+    return re.sub(r"\s+", " ", value.replace("\xa0", " ").replace("\u200b", "")).strip()
 
 def extract_content(soup: BeautifulSoup):
     selectors = [
@@ -61,7 +61,7 @@ def paragraph_lines(node):
         if text and (not result or result[-1] != text):
             result.append(text)
     if not result:
-        raw = node.get_text("\\n", strip=True)
+        raw = node.get_text("\n", strip=True)
         result = [clean(x) for x in raw.splitlines() if clean(x)]
     return result
 
@@ -74,7 +74,7 @@ def parse_month(year, month, label, slug, session):
     content = extract_content(soup)
     lines = paragraph_lines(content)
     page_title = clean(soup.title.get_text(" ", strip=True)) if soup.title else ""
-    joined = "\\n".join(lines)
+    joined = "\n".join(lines)
 
     expected_year = str(year)
     wrong_year = (year == 2026 and month == 11 and
@@ -202,7 +202,7 @@ def main():
         "months": months
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Parsed month/day counts:")
     for item in months:
         print(f"  {item['label']}: {'OK' if item['available'] else 'UNAVAILABLE'} / {len(item['days'])} days / {item['sourceIssue'] or 'source parsed'}")
