@@ -219,6 +219,37 @@
       <p>Background cho các sự kiện của Nhà Ứng Sinh.</p>
     </div>
     <div class="events" id="events"></div>
+    <section id="nus-bottom-meta" class="nus-bottom-meta" aria-label="Thống kê lượt truy cập và nhà phát triển">
+      <div class="nus-counter-card">
+        <div class="nus-counter-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7S18.4 19 12 19 2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          THỐNG KÊ TRUY CẬP
+        </div>
+        <div class="nus-counter-metrics">
+          <div class="nus-counter-metric">
+            <p class="nus-counter-metric-label">TỔNG LƯỢT TRUY CẬP</p>
+            <div id="nus-total-counter" class="counterapi nus-counter-value nus-counter-widget"
+              ns="pqtuan399-maker-github-io-alllinknus" key="homepage" behavior="view"
+              startNumber="300" unique="true" noIcon="true" noLink="true" noCss="true"
+              style="min-height:27px">—</div>
+          </div>
+          <div class="nus-counter-metric">
+            <p class="nus-counter-metric-label">ĐANG TRUY CẬP</p>
+            <div id="nus-active-counter" class="nus-counter-value" aria-label="Số khách gửi tín hiệu trong 5 phút gần nhất"
+              title="Số khách duy nhất gửi tín hiệu trong 5 phút gần nhất">—</div>
+          </div>
+        </div>
+        <p id="nus-counter-status" class="nus-counter-status" aria-live="polite">Đang kết nối dịch vụ đếm…</p>
+      </div>
+      <div class="nus-developer-card">
+        <div class="nus-developer-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          NHÀ PHÁT TRIỂN
+        </div>
+        <p class="nus-developer-name">Francisco Javier Phạm Quốc Tuấn</p>
+        <p class="nus-developer-contact">Zalo: 0845507399</p>
+      </div>
+    </section>
     <noscript>Vui lòng bật JavaScript trong trình duyệt để xem background sự kiện.</noscript>
   </main>
   <footer><div class="shell">Nhà Ứng Sinh Thánh Gioan · Background sự kiện</div></footer>
@@ -370,61 +401,48 @@
     youtubePanel.append(youtubeHeading, youtubeActions);
     document.getElementById('events').append(youtubePanel);
 
-    // Thống kê truy cập trong cùng một thẻ: tổng khách duy nhất và khách đang hoạt động.
-    const bottomMeta = element('section', 'nus-bottom-meta');
-    bottomMeta.setAttribute('aria-label', 'Thống kê lượt truy cập và nhà phát triển');
-
-    const counterCard = element('div', 'nus-counter-card');
-    const counterTitle = element('div', 'nus-counter-title');
-    const eyeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    eyeIcon.setAttribute('viewBox', '0 0 24 24');
-    eyeIcon.setAttribute('aria-hidden', 'true');
-    eyeIcon.innerHTML = '<path d="M2 12s3.6-7 10-7 10 7 10 7S18.4 19 12 19 2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
-    counterTitle.append(eyeIcon, document.createTextNode('THỐNG KÊ TRUY CẬP'));
-
-    const counterMetrics = element('div', 'nus-counter-metrics');
-    const totalMetric = element('div', 'nus-counter-metric');
-    const totalLabel = element('p', 'nus-counter-metric-label', 'TỔNG LƯỢT TRUY CẬP');
-    const visitCounter = element('div', 'counterapi nus-counter-value nus-counter-widget', '—');
-    visitCounter.setAttribute('ns', 'pqtuan399-maker-github-io-alllinknus');
-    visitCounter.setAttribute('key', 'homepage');
-    visitCounter.setAttribute('behavior', 'view');
-    visitCounter.setAttribute('startNumber', '300');
-    visitCounter.setAttribute('unique', 'true');
-    visitCounter.setAttribute('noIcon', 'true');
-    visitCounter.setAttribute('noLink', 'true');
-    visitCounter.setAttribute('noCss', 'true');
-    totalMetric.append(totalLabel, visitCounter);
-
-    const activeMetric = element('div', 'nus-counter-metric');
-    const activeLabel = element('p', 'nus-counter-metric-label', 'ĐANG TRUY CẬP');
-    const activeCounter = element('div', 'nus-counter-value', '—');
-    activeCounter.setAttribute('aria-label', 'Số khách gửi tín hiệu trong 5 phút gần nhất');
-    activeCounter.title = 'Số khách duy nhất gửi tín hiệu trong 5 phút gần nhất';
-    activeMetric.append(activeLabel, activeCounter);
-    counterMetrics.append(totalMetric, activeMetric);
-
-    const counterStatus = element('p', 'nus-counter-status', 'Đang kết nối dịch vụ đếm…');
-    counterStatus.setAttribute('aria-live', 'polite');
-    counterCard.append(counterTitle, counterMetrics, counterStatus);
-
-    const developerCard = element('div', 'nus-developer-card');
-    const developerTitle = element('div', 'nus-developer-title');
-    const developerIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    developerIcon.setAttribute('viewBox', '0 0 24 24');
-    developerIcon.setAttribute('aria-hidden', 'true');
-    developerIcon.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
-    developerTitle.append(developerIcon, document.createTextNode('NHÀ PHÁT TRIỂN'));
-    const developerName = element('p', 'nus-developer-name', 'Francisco Javier Phạm Quốc Tuấn');
-    const developerContact = element('p', 'nus-developer-contact', 'Zalo: 0845507399');
-    developerCard.append(developerTitle, developerName, developerContact);
-
-    bottomMeta.append(counterCard, developerCard);
+    // Các ô bộ đếm được khai báo tĩnh trong HTML để CounterAPI tìm thấy
+    // chúng khi thư viện khởi tạo; ở đây chỉ chuyển thẻ vào cuối danh sách sự kiện.
+    const bottomMeta = document.getElementById('nus-bottom-meta');
+    const visitCounter = document.getElementById('nus-total-counter');
+    const activeCounter = document.getElementById('nus-active-counter');
+    const counterStatus = document.getElementById('nus-counter-status');
     document.getElementById('events').append(bottomMeta);
 
-    // Heartbeat: mỗi phút gửi một tín hiệu ẩn danh. Bộ đếm "presence" chỉ
-    // đọc số khách duy nhất còn tín hiệu trong 5 phút gần nhất.
     const counterNamespace = 'pqtuan399-maker-github-io-alllinknus';
+    let totalReady = false;
+    let activeReady = false;
+    let totalErrorTimer = 0;
+
+    function updateCounterStatus() {
+      if (totalReady && activeReady) {
+        counterStatus.dataset.status = 'live';
+        counterStatus.textContent = 'Đã kết nối • đang truy cập làm mới mỗi phút';
+      }
+    }
+
+    // Theo dõi khi thư viện CounterAPI điền con số vào widget tĩnh.
+    const totalObserver = new MutationObserver(() => {
+      const value = (visitCounter.textContent || '').trim();
+      if (/\d/.test(value)) {
+        totalReady = true;
+        visitCounter.dataset.status = 'live';
+        if (totalErrorTimer) window.clearTimeout(totalErrorTimer);
+        updateCounterStatus();
+      }
+    });
+    totalObserver.observe(visitCounter, {
+      childList:true, subtree:true, characterData:true, attributes:true
+    });
+
+    totalErrorTimer = window.setTimeout(() => {
+      if (!totalReady) {
+        counterStatus.dataset.status = 'offline';
+        counterStatus.textContent = 'CounterAPI chưa trả số tổng lượt truy cập';
+      }
+    }, 15000);
+
+    // Heartbeat ẩn danh mỗi phút cho số "Đang truy cập".
     const presenceUrl = 'https://counterapi.com/pixel.gif?ns=' +
       encodeURIComponent(counterNamespace) +
       '&action=presence&key=heartbeat';
@@ -436,55 +454,13 @@
     sendPresenceHeartbeat();
     const presenceTimer = window.setInterval(sendPresenceHeartbeat, 60000);
     document.addEventListener('visibilitychange', sendPresenceHeartbeat);
-    window.addEventListener('pagehide', () => {
-      window.clearInterval(presenceTimer);
-      window.clearInterval(activeCountTimer);
-      document.removeEventListener('visibilitychange', sendPresenceHeartbeat);
-    }, { once:true });
 
-    // Nạp đúng thư viện nhúng chính thức của CounterAPI sau khi hai widget đã có trong DOM.
-    const counterScript = document.createElement('script');
-    counterScript.src = 'https://counterapi.com/c.js?ns=' + encodeURIComponent(counterNamespace);
-    counterScript.async = false;
-    let counterResolved = false;
-    let totalReady = false;
-    let activeReady = false;
-    const updateCounterStatus = () => {
-      if (totalReady && activeReady) {
-        counterResolved = true;
-        counterStatus.dataset.status = 'live';
-        counterStatus.textContent = 'Đã kết nối • số đang truy cập làm mới mỗi phút';
-      }
-    };
-    const counterObserver = new MutationObserver(() => {
-      if (/\d/.test((visitCounter.textContent || '').replace(/[—–-]/g, ''))) {
-        totalReady = true;
-        updateCounterStatus();
-        counterObserver.disconnect();
-      }
-    });
-    counterObserver.observe(visitCounter, { childList:true, subtree:true, characterData:true });
-
-    counterScript.onload = () => {
-      window.setTimeout(() => {
-        if (!totalReady) {
-          counterStatus.dataset.status = 'offline';
-          counterStatus.textContent = 'Thư viện đã tải nhưng tổng lượt chưa phản hồi';
-        }
-      }, 12000);
-    };
-    counterScript.onerror = () => {
-      counterStatus.dataset.status = 'offline';
-      counterStatus.textContent = 'Không tải được dịch vụ CounterAPI';
-      counterObserver.disconnect();
-    };
-    document.body.append(counterScript);
-
-    // Đọc số khách có heartbeat trong 5 phút gần nhất; cập nhật mỗi phút.
+    // Truy vấn chỉ đọc số khách duy nhất có heartbeat trong 5 phút gần nhất.
     const activeCountUrl = 'https://counterapi.com/api/' +
       encodeURIComponent(counterNamespace) + '/presence/heartbeat' +
       '?timeline=5m&unique=true&readOnly=true';
     let activeCountTimer = 0;
+
     function readActiveVisitors() {
       const callbackName = '__nusActiveVisitors_' + Date.now();
       const script = document.createElement('script');
@@ -500,10 +476,11 @@
       const timeoutId = window.setTimeout(() => {
         if (!activeReady) {
           counterStatus.dataset.status = 'offline';
-          counterStatus.textContent = 'Không nhận được số người đang truy cập';
+          counterStatus.textContent = 'Chưa nhận được số người đang truy cập';
         }
         finish();
       }, 10000);
+
       window[callbackName] = response => {
         const count = Number(response && response.value);
         if (Number.isFinite(count) && count >= 0) {
@@ -525,8 +502,17 @@
       script.src = activeCountUrl + '&callback=' + encodeURIComponent(callbackName);
       document.body.append(script);
     }
+
     readActiveVisitors();
     activeCountTimer = window.setInterval(readActiveVisitors, 60000);
+
+    window.addEventListener('pagehide', () => {
+      window.clearInterval(presenceTimer);
+      window.clearInterval(activeCountTimer);
+      window.clearTimeout(totalErrorTimer);
+      totalObserver.disconnect();
+      document.removeEventListener('visibilitychange', sendPresenceHeartbeat);
+    }, { once:true });
 
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
@@ -544,5 +530,6 @@
       reportHeight();
     }
   </script>
+  <script defer src="https://counterapi.com/c.js?ns=pqtuan399-maker-github-io-alllinknus"></script>
 </body>
 </html>
