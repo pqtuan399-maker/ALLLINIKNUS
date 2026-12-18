@@ -429,6 +429,32 @@ font-style:italic;}
 
 
 
+
+/* The event iframe grows to its full content height. Keep its top edge visible. */
+.event-section{
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+.event-section iframe{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:520px;
+  min-height:360px;
+  max-height:none!important;
+  margin:0 auto!important;
+  align-self:flex-start!important;
+  background:transparent;
+}
+@media(max-width:850px){
+  .event-section{align-items:flex-start!important;justify-content:flex-start!important;overflow:visible!important}
+  .event-section iframe{width:100%!important;max-width:100%!important;margin:0 auto!important}
+}
+
 /* ALL LINK NUS — responsive rules for desktop, laptop, tablet and phone. */
 html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
 .app,.panel,.hero,.event-section,.flow,.meal-grid,.resource-grid,.option,.copy{min-width:0;max-width:100%}
