@@ -1705,6 +1705,17 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
          !Array.isArray(day.meals)||day.meals.length!==3){
         throw new Error('Sai cấu trúc 8 cột / 3 bữa');
       }
+      // Defensively normalize individual cells so one blank API field
+      // cannot abort rendering of both days.
+      day.columns=day.columns.map(column=>Array.isArray(column)?column:[]);
+      day.headings=day.headings.map(value=>String(value??''));
+      day.totals=day.totals.map(value=>String(value??'0'));
+      day.meals=day.meals.map((meal,index)=>meal&&typeof meal==='object'?{
+        ...meal,
+        label:String(meal.label??['SÁNG','TRƯA','TỐI'][index]),
+        title:String(meal.title??''),
+        detail:String(meal.detail??'')
+      }:{label:['SÁNG','TRƯA','TỐI'][index],title:'',detail:''});
     }
 
     if(!options.cached){
@@ -1739,15 +1750,25 @@ html.meal-roster-open,body.meal-roster-open{overflow:hidden!important;overscroll
     });
     if(fingerprint===contentFingerprint)return;
     current=data;
-    contentFingerprint=fingerprint;
     $('week').textContent=data.title||'NUS • MÀN HÌNH NHÀ BẾP';
     for(const which of ['today','tomorrow']){
       $(which+'-note').textContent='⚠ '+String(data.note||'NHỚ LẤY CƠM ÔNG CỐ VÀ 2 SOEUR').replace(/^[\\s⚠️]+/u,'').trim();
       $(which+'-date').textContent=String(data[which].day||'');
     }
+    const renderErrors=[];
     for(const which of ['today','tomorrow']){
-      renderMeals(which,data[which]);
-      renderRoster(which,data[which]);
+      // Render the roster independently from the meal cards. A fault in one
+      // component/day must not prevent the other three panels from updating.
+      try{renderRoster(which,data[which]);}
+      catch(error){renderErrors.push(which+' roster: '+String(error?.message||error));}
+      try{renderMeals(which,data[which]);}
+      catch(error){renderErrors.push(which+' meals: '+String(error?.message||error));}
+    }
+    if(renderErrors.length){
+      $('state').title='Lỗi hiển thị dữ liệu: '+renderErrors.join(' | ');
+      console.error('NUS kitchen render:',renderErrors);
+    }else{
+      contentFingerprint=fingerprint;
     }
     updateActiveMeal(true);
     scheduleDayAlignment();
