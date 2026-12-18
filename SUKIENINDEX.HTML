@@ -1769,6 +1769,7 @@ html,body{width:100%;min-width:0;max-width:100%}
 
     document.addEventListener('pointerdown', event => {
       if (liturgicalHoverCard.hidden) return;
+      if (liturgicalHoverCard.contains(event.target)) return;
       if (liturgicalHoverOwner &&
           (event.target === liturgicalHoverOwner || liturgicalHoverOwner.contains(event.target))) return;
       hideLiturgicalHoverCard();
@@ -1827,7 +1828,10 @@ html,body{width:100%;min-width:0;max-width:100%}
           hideLiturgicalHoverCard();
         });
         cell.addEventListener('focus', () => showLiturgicalHoverCard(day, month, dateNumber, cell));
-        cell.addEventListener('blur', hideLiturgicalHoverCard);
+        cell.addEventListener('blur', event => {
+          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) return;
+          hideLiturgicalHoverCard();
+        });
         cell.addEventListener('click', () => {
           if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
             showLiturgicalHoverCard(day, month, dateNumber, cell);
