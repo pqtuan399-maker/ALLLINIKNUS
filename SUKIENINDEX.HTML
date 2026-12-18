@@ -44,6 +44,49 @@
       .event-content { padding:21px 20px 24px; gap:20px; }
       h2 { font-size:26px; }
     }
+
+    .youtube-panel{
+      overflow:hidden;
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      box-shadow:0 10px 28px rgba(23,61,92,.09);
+    }
+    .youtube-heading{
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:14px 18px;
+      color:#173d5c;
+      font-size:12px;
+      font-weight:850;
+      letter-spacing:.11em;
+      text-transform:uppercase;
+    }
+    .youtube-heading svg{color:#e62117}
+    .youtube-frame{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      overflow:hidden;
+      background:#090909;
+    }
+    .youtube-frame iframe{
+      position:absolute;
+      inset:0;
+      display:block;
+      width:100%;
+      height:100%;
+      border:0;
+    }
+    .embedded .youtube-panel{border-radius:16px;box-shadow:0 8px 22px rgba(23,61,92,.08)}
+    .embedded .youtube-heading{padding:12px 16px}
+    @media(max-width:480px){
+      .youtube-heading{padding:12px 14px;font-size:11px}
+      .embedded .youtube-heading{padding:11px 14px}
+    }
+
     /* Nhúng vào index.html: chỉ hiện thẻ sự kiện, ảnh mặc định 16:9. */
     body.embedded { background:transparent; }
     .embedded .masthead, .embedded .intro, .embedded footer { display:none; }
@@ -136,6 +179,28 @@
       card.append(img, content);
       document.getElementById('events').append(card);
     }
+
+    // Trình phát YouTube đặt ngay dưới ảnh và chủ đề tháng.
+    const youtubePanel = element('section', 'youtube-panel');
+    youtubePanel.setAttribute('aria-label', 'Video YouTube Nhà Ứng Sinh');
+    const youtubeHeading = element('div', 'youtube-heading');
+    const youtubeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    youtubeIcon.setAttribute('viewBox', '0 0 24 24');
+    youtubeIcon.setAttribute('aria-hidden', 'true');
+    youtubeIcon.innerHTML = '<path fill="currentColor" stroke="none" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>';
+    youtubeHeading.append(youtubeIcon, document.createTextNode('YOUTUBE NUS'));
+    const youtubeFrame = element('div', 'youtube-frame');
+    const youtubePlayer = document.createElement('iframe');
+    youtubePlayer.src = 'https://www.youtube-nocookie.com/embed/f8ooearzKuA?start=230&rel=0';
+    youtubePlayer.title = 'Video YouTube Nhà Ứng Sinh - bắt đầu từ 03:50';
+    youtubePlayer.loading = 'lazy';
+    youtubePlayer.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    youtubePlayer.referrerPolicy = 'strict-origin-when-cross-origin';
+    youtubePlayer.setAttribute('allowfullscreen', '');
+    youtubeFrame.append(youtubePlayer);
+    youtubePanel.append(youtubeHeading, youtubeFrame);
+    document.getElementById('events').append(youtubePanel);
+
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
       const parentOrigin = location.origin === 'null' ? '*' : location.origin;
