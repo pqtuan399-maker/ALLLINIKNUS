@@ -205,6 +205,151 @@
     @media(max-width:340px) {
       .embedded .event-content { padding-inline:10px; }
     }
+
+    /* LỊCH PHỤNG VỤ + DẢI TIỆN ÍCH 3 THẺ */
+    .liturgical-calendar{
+      min-width:0;overflow:hidden;margin-top:2px;
+      border:1px solid #dce7ed;border-radius:18px;
+      background:#fff;box-shadow:0 10px 28px rgba(23,61,92,.075);
+    }
+    .liturgical-header{
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:10px;padding:12px 14px;
+      background:linear-gradient(120deg,#edf6f8 0%,#fffaf0 100%);
+      border-bottom:1px solid #e4ecef;
+    }
+    .liturgical-heading{display:flex;align-items:center;gap:9px;min-width:0}
+    .liturgical-heading svg{width:23px;height:23px;color:#187b83;flex:0 0 23px}
+    .liturgical-heading-copy{min-width:0}
+    .liturgical-title{margin:0;color:#173d5c;font-size:11px;font-weight:950;letter-spacing:.07em;line-height:1.3}
+    .liturgical-subtitle{margin:3px 0 0;color:#71828a;font-size:8px;font-weight:750;letter-spacing:.08em}
+    .liturgical-controls{display:flex;align-items:center;gap:7px;min-width:0}
+    .liturgical-nav{
+      display:grid;place-items:center;width:30px;height:30px;padding:0;
+      border:1px solid #d5e2e7;border-radius:50%;background:#fff;
+      color:#1b6478;font-size:20px;line-height:1;cursor:pointer;
+      box-shadow:0 2px 6px rgba(23,61,92,.06);
+    }
+    .liturgical-nav:disabled{opacity:.35;cursor:not-allowed}
+    .liturgical-month-label{
+      min-width:125px;text-align:center;color:#173d5c;
+      font-size:11px;font-weight:900;line-height:1.2;
+    }
+    .liturgical-frame{
+      display:block;width:100%;height:430px;border:0;background:#f8fafb;
+    }
+    .liturgical-footer{
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:8px;padding:9px 12px;
+      border-top:1px solid #e7eef1;background:#fbfcfd;
+    }
+    .liturgical-colors{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .liturgical-color{
+      display:inline-flex;align-items:center;gap:4px;
+      color:#687b85;font-size:8px;font-weight:750;white-space:nowrap;
+    }
+    .liturgical-swatch{width:9px;height:9px;border:1px solid rgba(25,52,68,.18);border-radius:3px}
+    .liturgical-source-link{
+      display:inline-flex;align-items:center;gap:5px;
+      color:#176c91;font-size:9px;font-weight:850;text-decoration:none;
+    }
+    .liturgical-source-link:hover{text-decoration:underline}
+    .nus-utility-row{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;align-items:stretch;margin-top:0;
+    }
+    .nus-bottom-meta{display:contents}
+    .youtube-panel{
+      display:flex;flex-direction:column;justify-content:center;
+      min-width:0;min-height:126px;height:100%;margin:0;
+      border-color:#e0e7eb;border-radius:16px;
+      background:linear-gradient(145deg,#fff 0%,#fff5f4 100%);
+    }
+    .youtube-heading{gap:7px;padding:12px 12px 8px;font-size:10px;letter-spacing:.075em}
+    .youtube-heading svg{width:19px;height:19px}
+    .youtube-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:0 11px 12px}
+    .youtube-launch{
+      width:100%;min-height:38px;padding:8px 9px;border-radius:10px;
+      font-size:9px;line-height:1.25;white-space:normal;
+    }
+    .youtube-fallback{font-size:8px;min-height:34px;justify-content:center}
+    .nus-counter-card,.nus-developer-card{
+      min-height:126px;height:100%;padding:11px 12px;border-radius:16px;
+    }
+    .nus-counter-title,.nus-developer-title{gap:6px;margin-bottom:7px;font-size:9px;letter-spacing:.055em}
+    .nus-counter-title svg,.nus-developer-title svg{width:16px;height:16px;flex-basis:16px}
+    .nus-counter-metrics{gap:6px}
+    .nus-counter-metric{padding:8px 7px}
+    .nus-counter-metric-label{font-size:7px;letter-spacing:.02em}
+    .nus-counter-metric-label svg{
+      display:inline-block;width:11px;height:11px;margin-right:3px;
+      vertical-align:-2px;stroke:#168b83;fill:none;stroke-width:2;
+    }
+    .nus-counter-card .nus-counter-value{
+      display:flex;align-items:baseline;gap:1px;min-height:26px!important;
+      font-size:clamp(17px,2.2vw,23px);line-height:1.2;
+    }
+    .nus-counter-number{color:#173d5c;font-variant-numeric:tabular-nums}
+    .nus-counter-plus{color:#078b83;font-size:.8em;font-weight:950}
+    #nus-active-counter::after{
+      content:" online";color:#078b83;font-size:9px;font-weight:850;letter-spacing:0;
+    }
+    .nus-counter-status{
+      display:inline-flex;align-items:center;gap:5px;width:fit-content;
+      min-height:0;margin:7px 0 0;padding:4px 7px;
+      border-radius:999px;background:#eaf7f2;color:#087d72;
+      font-size:8px;font-weight:800;line-height:1.25;
+    }
+    .nus-counter-status[data-status="live"]::before{
+      content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;
+      background:#12a887;box-shadow:0 0 0 3px rgba(18,168,135,.12);
+    }
+    .nus-counter-status[data-status="offline"]{background:#fff0ee}
+    .nus-counter-status[data-status="warning"]{background:#fff7e8;color:#986b1c}
+    .nus-developer-name{font-size:10px;line-height:1.4}
+    .nus-developer-contact{font-size:9px}
+    @media(max-width:480px){
+      .liturgical-header{gap:7px;padding:10px}
+      .liturgical-title{font-size:9px}
+      .liturgical-subtitle{font-size:7px}
+      .liturgical-heading{gap:6px}
+      .liturgical-heading svg{width:19px;height:19px;flex-basis:19px}
+      .liturgical-controls{gap:4px}
+      .liturgical-nav{width:26px;height:26px;font-size:17px}
+      .liturgical-month-label{min-width:105px;font-size:9px}
+      .liturgical-frame{height:390px}
+      .liturgical-footer{padding:7px 8px;gap:5px}
+      .liturgical-colors{gap:5px}
+      .liturgical-color{font-size:7px}
+      .liturgical-source-link{font-size:8px}
+      .nus-utility-row{gap:6px}
+      .youtube-panel,.nus-counter-card,.nus-developer-card{min-height:116px;padding:8px 7px;border-radius:13px}
+      .youtube-heading{gap:4px;padding:8px 7px 6px;font-size:8px;letter-spacing:.035em}
+      .youtube-heading svg{width:15px;height:15px}
+      .youtube-actions{gap:5px;padding:0 6px 8px}
+      .youtube-launch{min-height:34px;padding:6px 4px;font-size:7px;gap:4px}
+      .youtube-launch svg{width:13px;height:13px}
+      .youtube-fallback{font-size:7px;padding:6px 4px}
+      .nus-counter-title,.nus-developer-title{font-size:7px;letter-spacing:.015em;gap:3px;line-height:1.25}
+      .nus-counter-title svg,.nus-developer-title svg{width:13px;height:13px;flex-basis:13px}
+      .nus-counter-metrics{gap:4px}
+      .nus-counter-metric{padding:6px 4px;border-radius:8px}
+      .nus-counter-metric-label{font-size:6px;line-height:1.2;letter-spacing:0}
+      .nus-counter-metric-label svg{width:9px;height:9px;margin-right:1px}
+      .nus-counter-card .nus-counter-value{font-size:clamp(14px,4vw,18px);min-height:20px!important}
+      #nus-active-counter::after{font-size:7px}
+      .nus-counter-status{font-size:6px;gap:3px;padding:3px 4px;margin-top:5px}
+      .nus-developer-name{font-size:8px;line-height:1.35}
+      .nus-developer-contact{font-size:7px}
+    }
+    @media(max-width:340px){
+      .nus-utility-row{gap:4px}
+      .youtube-panel,.nus-counter-card,.nus-developer-card{padding-inline:5px}
+      .youtube-heading{font-size:7px}
+      .nus-counter-title,.nus-developer-title{font-size:6.5px}
+      .nus-counter-status{font-size:5.7px}
+    }
+
   </style>
 </head>
 <body>
@@ -229,12 +374,12 @@
         </div>
         <div class="nus-counter-metrics">
           <div class="nus-counter-metric">
-            <p class="nus-counter-metric-label">TỔNG LƯỢT TRUY CẬP</p>
+            <p class="nus-counter-metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/></svg>TỔNG LƯỢT TRUY CẬP</p>
             <div id="nus-total-counter" class="nus-counter-value" aria-live="polite"
               aria-label="Tổng khách truy cập duy nhất theo trình duyệt">—</div>
           </div>
           <div class="nus-counter-metric">
-            <p class="nus-counter-metric-label">ĐANG TRUY CẬP</p>
+            <p class="nus-counter-metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.3a10 10 0 0 1 13 0M9 15.8a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>ĐANG TRUY CẬP</p>
             <div id="nus-active-counter" class="nus-counter-value"
               aria-label="Số khách đang online" title="Phiên kết nối Firebase đang hoạt động">—</div>
           </div>
@@ -357,6 +502,94 @@
       window.addEventListener('resize', () => fitEventTitle(title));
     }
 
+
+    // LỊCH PHỤNG VỤ 2026–2027: nội dung chi tiết lấy trực tiếp từ TGP Hà Nội.
+    const LITURGICAL_MONTHS = [
+      { label: 'Tháng Mười Một · 2026', url: 'https://www.tonggiaophanhanoi.org/thang-muoi-mot-2026/' },
+      { label: 'Tháng Mười Hai · 2026', url: 'https://www.tonggiaophanhanoi.org/thang-muoi-hai-2026-2/' },
+      { label: 'Tháng Giêng · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-gieng-2027/' },
+      { label: 'Tháng Hai · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-hai-2027/' },
+      { label: 'Tháng Ba · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-ba-2027/' },
+      { label: 'Tháng Tư · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-tu-2027/' },
+      { label: 'Tháng Năm · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-nam-2027/' },
+      { label: 'Tháng Sáu · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-sau-2027/' },
+      { label: 'Tháng Bảy · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-bay-2027/' },
+      { label: 'Tháng Tám · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-tam-2027/' },
+      { label: 'Tháng Chín · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-chin-2027/' },
+      { label: 'Tháng Mười · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-muoi-2027/' },
+      { label: 'Tháng Mười Một · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-muoi-mot-2027/' },
+      { label: 'Tháng Mười Hai · 2027', url: 'https://www.tonggiaophanhanoi.org/thang-muoi-hai-2027/' }
+    ];
+    let liturgicalMonthIndex = 1;
+    const liturgicalPanel = element('section', 'liturgical-calendar');
+    liturgicalPanel.setAttribute('aria-label', 'Lịch Phụng vụ Công giáo 2026–2027');
+    const liturgicalHeader = element('div', 'liturgical-header');
+    const liturgicalHeading = element('div', 'liturgical-heading');
+    const liturgicalIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    liturgicalIcon.setAttribute('viewBox', '0 0 24 24');
+    liturgicalIcon.setAttribute('aria-hidden', 'true');
+    liturgicalIcon.innerHTML = '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/>';
+    const liturgicalCopy = element('div', 'liturgical-heading-copy');
+    liturgicalCopy.append(
+      element('p', 'liturgical-title', 'LỊCH PHỤNG VỤ CÔNG GIÁO'),
+      element('p', 'liturgical-subtitle', 'THEO TỔNG GIÁO PHẬN HÀ NỘI · 2026–2027')
+    );
+    liturgicalHeading.append(liturgicalIcon, liturgicalCopy);
+    const liturgicalControls = element('div', 'liturgical-controls');
+    const previousMonthButton = element('button', 'liturgical-nav', '‹');
+    previousMonthButton.type = 'button';
+    previousMonthButton.setAttribute('aria-label', 'Xem tháng trước');
+    const liturgicalMonthLabel = element('span', 'liturgical-month-label');
+    const nextMonthButton = element('button', 'liturgical-nav', '›');
+    nextMonthButton.type = 'button';
+    nextMonthButton.setAttribute('aria-label', 'Xem tháng tiếp theo');
+    liturgicalControls.append(previousMonthButton, liturgicalMonthLabel, nextMonthButton);
+    liturgicalHeader.append(liturgicalHeading, liturgicalControls);
+    const liturgicalFrame = document.createElement('iframe');
+    liturgicalFrame.className = 'liturgical-frame';
+    liturgicalFrame.title = 'Chi tiết ngày lễ, màu áo lễ và mùa phụng vụ theo lịch Tổng Giáo phận Hà Nội';
+    liturgicalFrame.loading = 'lazy';
+    liturgicalFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+    const liturgicalFooter = element('div', 'liturgical-footer');
+    const colorLegend = element('div', 'liturgical-colors');
+    [
+      ['Trắng', '#ffffff'], ['Đỏ', '#c93c3c'], ['Xanh', '#23805b'], ['Tím', '#7651a4']
+    ].forEach(([label, color]) => {
+      const item = element('span', 'liturgical-color');
+      const swatch = element('span', 'liturgical-swatch');
+      swatch.style.background = color;
+      item.append(swatch, document.createTextNode(label));
+      colorLegend.append(item);
+    });
+    const liturgicalSourceLink = element('a', 'liturgical-source-link', 'Mở lịch gốc ↗');
+    liturgicalSourceLink.target = '_blank';
+    liturgicalSourceLink.rel = 'noopener noreferrer';
+    liturgicalFooter.append(colorLegend, liturgicalSourceLink);
+    function renderLiturgicalMonth() {
+      const month = LITURGICAL_MONTHS[liturgicalMonthIndex];
+      liturgicalMonthLabel.textContent = month.label;
+      liturgicalFrame.src = month.url;
+      liturgicalSourceLink.href = month.url;
+      liturgicalSourceLink.setAttribute('aria-label', 'Mở lịch phụng vụ ' + month.label + ' trên website Tổng Giáo phận Hà Nội');
+      previousMonthButton.disabled = liturgicalMonthIndex === 0;
+      nextMonthButton.disabled = liturgicalMonthIndex === LITURGICAL_MONTHS.length - 1;
+    }
+    previousMonthButton.addEventListener('click', () => {
+      if (liturgicalMonthIndex > 0) {
+        liturgicalMonthIndex -= 1;
+        renderLiturgicalMonth();
+      }
+    });
+    nextMonthButton.addEventListener('click', () => {
+      if (liturgicalMonthIndex < LITURGICAL_MONTHS.length - 1) {
+        liturgicalMonthIndex += 1;
+        renderLiturgicalMonth();
+      }
+    });
+    liturgicalPanel.append(liturgicalHeader, liturgicalFrame, liturgicalFooter);
+    document.getElementById('events').append(liturgicalPanel);
+    renderLiturgicalMonth();
+
     // Cửa sổ YouTube độc lập: video bắt đầu từ 00:00.
     const YOUTUBE_URL = 'https://www.youtube.com/watch?v=f8ooearzKuA';
     const youtubePanel = element('section', 'youtube-panel');
@@ -400,14 +633,17 @@
 
     youtubeActions.append(launchButton, youtubeFallback);
     youtubePanel.append(youtubeHeading, youtubeActions);
-    document.getElementById('events').append(youtubePanel);
 
-    // Bộ đếm tổng lượt chuyển sang Abacus (API có CORS), online dùng AIThongKe.
+
+    // Bộ đếm tổng lượt dùng Abacus; số phiên đang trực tuyến lấy realtime từ Firebase.
     const bottomMeta = document.getElementById('nus-bottom-meta');
     const visitCounter = document.getElementById('nus-total-counter');
     const activeCounter = document.getElementById('nus-active-counter');
     const counterStatus = document.getElementById('nus-counter-status');
-    document.getElementById('events').append(bottomMeta);
+    const utilityRow = element('section', 'nus-utility-row');
+    utilityRow.setAttribute('aria-label', 'YouTube, thống kê truy cập và nhà phát triển');
+    utilityRow.append(youtubePanel, bottomMeta);
+    document.getElementById('events').append(utilityRow);
 
     // Abacus tạo bộ đếm khi nhận hit đầu tiên. Hiển thị mốc 300 bằng 299 + số đếm mới.
     // localStorage giúp mỗi hồ sơ trình duyệt chỉ cộng một lần; không lưu IP hay dữ liệu cá nhân.
@@ -491,7 +727,7 @@
           throw new Error('Abacus returned an invalid value.');
         }
         const total = 299 + Math.floor(rawValue);
-        visitCounter.textContent = new Intl.NumberFormat('vi-VN').format(total) + '+';
+        visitCounter.innerHTML = '<span class="nus-counter-number">' + new Intl.NumberFormat('vi-VN').format(total) + '</span><span class="nus-counter-plus">+</span>';
         visitCounter.dataset.status = 'live';
         visitCounter.title = 'Mốc hiển thị 300+, cộng thêm khách mới theo hồ sơ trình duyệt';
         alreadyCounted = true;
