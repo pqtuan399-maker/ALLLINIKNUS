@@ -136,8 +136,10 @@ def parse_month(year, month, label, slug, session, existing_month=None):
         # returns 520/5xx or rate-limits the importer. Never replace good
         # calendar data with an empty month just because one refresh failed.
         if existing_month and existing_month.get("available") and existing_month.get("days"):
+            cached = dict(existing_month)
+            cached.pop("refreshIssue", None)
             print(f"WARNING: {label}: retaining verified local snapshot after refresh failure.")
-            return dict(existing_month)
+            return cached
         record["sourceIssue"] = (
             "Không tải được trang nguồn sau 4 lần thử: " + str(last_error)
         )
@@ -421,6 +423,7 @@ def main():
             )
             if should_keep_previous:
                 preserved = dict(previous_month)
+                preserved.pop("refreshIssue", None)
                 current_month = preserved
                 print(
                     f"WARNING: {label}: retaining verified snapshot "
