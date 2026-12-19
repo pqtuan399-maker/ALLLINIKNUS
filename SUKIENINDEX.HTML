@@ -1863,7 +1863,7 @@ html,body{width:100%;min-width:0;max-width:100%}
     <section id="nus-bottom-meta" class="nus-bottom-meta" aria-label="Thống kê lượt truy cập và nhà phát triển">
       <div class="nus-counter-card">
         <div class="nus-counter-title">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7S18.4 19 12 19 2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/><path d="M16 6h4v4"/></svg>
           THỐNG KÊ TRUY CẬP
         </div>
         <div class="nus-counter-metrics">
@@ -3002,19 +3002,37 @@ html,body{width:100%;min-width:0;max-width:100%}
     if (embedded && window.parent !== window) {
       const parentOrigin = location.origin === 'null' ? '*' : location.origin;
       const reportHeight = () => {
-        const height = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight,
-          document.body.getBoundingClientRect().height
-        );
-        window.parent.postMessage({
+        // Đo đến mép cuối nội dung thật, không lấy min-height của viewport.
+        // Nhờ vậy lịch ngắn không tạo khoảng trắng cố định bên dưới trên điện thoại.
+        const shell = document.querySelector('main.shell');
+        const content = shell ? Array.from(shell.children) : [];
+        const bottom = content.reduce((max, node) => {
+          const rect = node.getBoundingClientRect();
+          return Math.max(max, rect.bottom + window.scrollY);
+        }, 0);
+        const height = Math.ceil(bottom + 2);
+        if (height > 0) window.parent.postMessage({
           type: 'nus-event-height',
-          height: Math.ceil(height)
+          height
         }, parentOrigin);
       };
-      const heightObserver = new ResizeObserver(reportHeight);
+      let heightReportQueued = false;
+      const scheduleHeightReport = () => {
+        if (heightReportQueued) return;
+        heightReportQueued = true;
+        requestAnimationFrame(() => {
+          heightReportQueued = false;
+          reportHeight();
+        });
+      };
+      const heightObserver = new ResizeObserver(scheduleHeightReport);
       heightObserver.observe(document.body);
       heightObserver.observe(document.documentElement);
+      const shellRoot = document.querySelector('main.shell');
+      if (shellRoot) {
+        heightObserver.observe(shellRoot);
+        Array.from(shellRoot.children).forEach(node => heightObserver.observe(node));
+      }
       const eventsRoot = document.getElementById('events');
       if (eventsRoot) heightObserver.observe(eventsRoot);
       window.addEventListener('load', reportHeight);
