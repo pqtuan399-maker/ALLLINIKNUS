@@ -952,7 +952,11 @@
     .liturgical-day-step:disabled{opacity:.35;cursor:default}
     .liturgical-day-pager-label{color:#173d5c;font-size:11px;font-weight:950;font-variant-numeric:tabular-nums}
     .liturgical-agenda-list[hidden]{display:none!important}
-    .liturgical-explorer{position:relative;display:block}
+    .liturgical-explorer{position:relative;display:block;min-width:0;max-width:100%;touch-action:pan-y pinch-zoom}
+    .liturgical-day-view,.liturgical-day-detail{min-width:0;max-width:100%}
+    .liturgical-explorer.is-picker-open .liturgical-agenda-list{
+      overscroll-behavior:contain;touch-action:pan-y; -webkit-overflow-scrolling:touch;
+    }
     .liturgical-explorer:not(.is-picker-open) .liturgical-day-view{max-width:100%}
     .liturgical-explorer.is-picker-open .liturgical-agenda-list{
       position:absolute;z-index:30;top:0;left:50%;transform:translateX(-50%);
@@ -2496,23 +2500,8 @@ html,body{width:100%;min-width:0;max-width:100%}
       });
       applyLiturgicalTextScale();
 
-      // Vuốt ngang để đổi ngày; vuốt lên/xuống để mở hoặc thu lịch tháng.
-      let touchStartX = 0, touchStartY = 0;
-      explorer.addEventListener('touchstart', event => {
-        const touch = event.changedTouches && event.changedTouches[0];
-        if (!touch) return;
-        touchStartX = touch.clientX;
-        touchStartY = touch.clientY;
-      }, { passive:true });
-      explorer.addEventListener('touchend', event => {
-        const touch = event.changedTouches && event.changedTouches[0];
-        if (!touch) return;
-        const dx = touch.clientX - touchStartX;
-        const dy = touch.clientY - touchStartY;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-          renderSelectedDay(selectedNumber + (dx < 0 ? 1 : -1));
-        }
-      }, { passive:true });
+      // Không bắt sự kiện vuốt trên điện thoại: để trình duyệt tự cuộn trang tự nhiên.
+      // Người dùng đổi ngày bằng nút Trước/Sau hoặc chọn ngày trong cửa sổ lịch.
       explorer.append(dayList, detailWrap);
       liturgicalTableHost.append(explorer);
       setCalendarGrid(false);
