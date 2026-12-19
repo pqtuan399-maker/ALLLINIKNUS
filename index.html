@@ -999,12 +999,19 @@ html,body{width:100%;min-width:320px;max-width:100%}
 
 <style id="nus-mobile-single-scroll-sticky-header-v1">
 @media (max-width:850px){
-  html,body{
+  /* Chỉ để trình duyệt cuộn tài liệu chính; không tạo hai vùng cuộn html/body. */
+  html{
     height:auto!important;
     min-height:100%!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    overscroll-behavior-y:contain;
+    overflow-x:clip!important;
+    overflow-y:visible!important;
+    overscroll-behavior-y:auto!important;
+  }
+  body{
+    height:auto!important;
+    min-height:100svh!important;
+    overflow:visible!important;
+    overscroll-behavior-y:auto!important;
     -webkit-overflow-scrolling:touch;
   }
   .app,.panel{
@@ -1076,7 +1083,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=a2a149ee"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=d1639801"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
