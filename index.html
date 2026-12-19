@@ -741,6 +741,74 @@ html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
   }
 }
 
+
+/* Khôi phục đầy đủ chuyển động cho hai thẻ sau khi chuyển chúng
+   từ iframe sang trang cha ở chế độ điện thoại dọc. */
+@media screen and (max-width:600px) and (orientation:portrait){
+  @keyframes nus-counter-sweep{
+    from{transform:translateX(-4%)}
+    to{transform:translateX(218%)}
+  }
+  @keyframes nus-social-float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-3px)}
+  }
+  @keyframes nus-social-pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.12)}
+  }
+  @keyframes nus-online-pulse{
+    0%{box-shadow:0 0 0 0 rgba(26,183,139,.42)}
+    70%{box-shadow:0 0 0 6px rgba(26,183,139,0)}
+    100%{box-shadow:0 0 0 0 rgba(26,183,139,0)}
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-loading span{
+    display:block!important;
+    width:32%!important;height:100%!important;
+    background:linear-gradient(90deg,#078b83,#5cc5b5,#078b83)!important;
+    animation:nus-counter-sweep 1.25s ease-in-out infinite alternate!important;
+    will-change:transform;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-status-sr[data-status="offline"] + .nus-counter-loading span{
+    background:linear-gradient(90deg,#bb5550,#e69b73,#bb5550)!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-status-sr[data-status="warning"] + .nus-counter-loading span{
+    background:linear-gradient(90deg,#b68a34,#f0ca69,#b68a34)!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-developer-title{
+    position:relative!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-developer-title::after{
+    content:""!important;
+    display:block!important;
+    width:6px!important;height:6px!important;flex:0 0 6px!important;
+    margin-left:auto!important;border-radius:50%!important;
+    background:#1ab78b!important;
+    box-shadow:0 0 0 0 rgba(26,183,139,.4)!important;
+    animation:nus-online-pulse 1.8s ease-out infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-social-link svg{
+    animation:nus-social-float 2.2s ease-in-out infinite,
+              nus-social-pulse 2s ease-in-out infinite!important;
+    transform-origin:center;
+  }
+  .flow > .nus-mobile-meta-portal #nus-active-counter::before{
+    content:""!important;
+    display:inline-block!important;
+    width:7px!important;height:7px!important;flex:0 0 7px!important;
+    margin-right:5px!important;border-radius:50%!important;
+    vertical-align:middle!important;
+    background:#12a982!important;
+    box-shadow:0 0 0 3px rgba(18,169,130,.13)!important;
+  }
+  .flow > .nus-mobile-meta-portal #nus-active-counter::after{
+    content:"ONLINE"!important;
+    color:#087e68!important;font-size:8px!important;
+    font-weight:950!important;letter-spacing:.07em!important;
+    margin-left:4px!important;
+  }
+}
+
 </style>
   <style id="nus-kitchen-card-style">
 .option.kitchen{--accent:#ee7b19;--accent-2:#ffae31;--soft:#fff5e9}
