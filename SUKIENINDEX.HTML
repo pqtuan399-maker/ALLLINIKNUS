@@ -2344,10 +2344,10 @@ html,body{width:100%;min-width:0;max-width:100%}
       dayList.setAttribute('aria-label', 'Lịch tháng dạng ô lưới');
       const detailWrap = element('div', 'liturgical-day-view');
       const dayPager = element('div', 'liturgical-day-pager');
-      const previousDayButton = element('button', 'liturgical-day-step', '‹ Ngày trước');
+      const previousDayButton = element('button', 'liturgical-day-step', '‹ Hôm qua');
       previousDayButton.type = 'button';
       const selectedDayLabel = element('span', 'liturgical-day-pager-label', '');
-      const nextDayButton = element('button', 'liturgical-day-step', 'Ngày sau ›');
+      const nextDayButton = element('button', 'liturgical-day-step', 'Ngày mai ›');
       nextDayButton.type = 'button';
       dayPager.append(previousDayButton, selectedDayLabel, nextDayButton);
       const detail = element('section', 'liturgical-day-detail');
