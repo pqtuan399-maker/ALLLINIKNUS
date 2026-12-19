@@ -996,6 +996,70 @@ html,body{width:100%;min-width:320px;max-width:100%}
   }
 }
 </style>
+
+<style id="nus-mobile-single-scroll-sticky-header-v1">
+@media (max-width:850px){
+  html,body{
+    height:auto!important;
+    min-height:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .app,.panel{
+    height:auto!important;
+    min-height:100svh!important;
+    overflow:visible!important;
+  }
+  /* Pin the complete identity block; the document remains the only scroller. */
+  .panel>.hero{
+    position:sticky!important;
+    position:-webkit-sticky!important;
+    top:env(safe-area-inset-top,0px)!important;
+    z-index:1000!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    margin:0!important;
+    background:#123f56!important;
+    box-shadow:0 4px 14px rgba(8,30,45,.18)!important;
+    contain:paint;
+  }
+  /* The iframe is resized to its content by the existing height message.
+     Do not create a second scroll area around it. */
+  .event-section{
+    display:block!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    overscroll-behavior: auto!important;
+    -webkit-overflow-scrolling:auto!important;
+    padding:8px 9px 5px!important;
+    border:0!important;
+  }
+  .event-section iframe{
+    display:block!important;
+    width:100%!important;
+    height:520px;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:hidden!important;
+    border:0!important;
+    border-radius:13px!important;
+    box-shadow:none!important;
+  }
+  .flow{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    overscroll-behavior:auto!important;
+    -webkit-overflow-scrolling:auto!important;
+    padding:9px 10px 14px!important;
+  }
+  .footer{margin-bottom:max(6px,env(safe-area-inset-bottom))!important}
+}
+</style>
+
 </head>
   <body>
     <main class="app">
