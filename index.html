@@ -1387,9 +1387,21 @@ html,body{width:100%;min-width:320px;max-width:100%}
     width:100%!important;max-width:100%!important;min-width:0!important;
     margin:0!important;
   }
-  .app{min-height:100svh!important;height:auto!important}
-  .panel{min-height:100svh!important;height:auto!important}
+  /* Let the document end immediately after its last real content.
+     Do not reserve a full-screen blank area below the final card. */
+  body{height:auto!important;min-height:100svh!important;overflow-y:auto!important}
+  .app{
+    display:block!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-width:100%!important;
+  }
+  .panel{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-width:100%!important;overflow:visible!important;
+  }
   .panel>*{min-width:0!important;max-width:100%!important}
+  .flow{height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:12px!important}
+  .footer{height:auto!important;min-height:0!important;padding:0 0 8px!important}
   .app,.panel,.hero,.event-section,.flow,.footer{
     overflow-x:hidden!important;
   }
