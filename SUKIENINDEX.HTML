@@ -2120,8 +2120,8 @@ html,body{width:100%;min-width:0;max-width:100%}
 
     function lunarDateLabel(day, month, year) {
       const lunar = vietnameseLunarDate(day, month, year);
-      return lunar.day + '/' + (lunar.leap ? 'N' : '') + lunar.month +
-        ' âm lịch' + (lunar.leap ? ' (nhuận)' : '');
+      return lunar.day + ' tháng ' + lunar.month +
+        (lunar.leap ? ' nhuận' : '') + ' âm lịch';
     }
 
     function renderLiturgicalExplorer(month) {
