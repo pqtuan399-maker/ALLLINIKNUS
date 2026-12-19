@@ -1688,6 +1688,34 @@ html,body{width:100%;min-width:0;max-width:100%}
 }
 </style>
 
+
+<style id="tgp-neutral-liturgical-color-labels">
+/* Keep liturgical color information, but remove the visually heavy yellow blocks. */
+.liturgical-detail-color-badge,
+.liturgical-detail-color-text,
+.liturgical-detail-chip.liturgical-detail-color,
+.liturgical-agenda-color{
+  background:#edf3f5!important;
+  border-color:#dce7eb!important;
+  color:#496875!important;
+}
+.liturgical-detail-color-badge{
+  border:1px solid #dce7eb!important;
+  box-shadow:none!important;
+}
+.liturgical-detail-color-text{
+  border:1px solid #dce7eb!important;
+}
+.liturgical-calendar.is-dark .liturgical-detail-color-badge,
+.liturgical-calendar.is-dark .liturgical-detail-color-text,
+.liturgical-calendar.is-dark .liturgical-detail-chip.liturgical-detail-color,
+.liturgical-calendar.is-dark .liturgical-agenda-color{
+  background:#263f4b!important;
+  border-color:#405b67!important;
+  color:#d6e4e9!important;
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
