@@ -1689,31 +1689,19 @@ html,body{width:100%;min-width:0;max-width:100%}
 </style>
 
 
-<style id="tgp-neutral-liturgical-color-labels">
-/* Keep liturgical color information, but remove the visually heavy yellow blocks. */
+<style id="tgp-liturgical-color-labels">
+/* Nhãn màu áo lễ dùng sắc độ dịu theo đúng màu phụng vụ; không tô vàng đồng loạt. */
 .liturgical-detail-color-badge,
 .liturgical-detail-color-text,
 .liturgical-detail-chip.liturgical-detail-color,
 .liturgical-agenda-color{
-  background:#edf3f5!important;
-  border-color:#dce7eb!important;
-  color:#496875!important;
-}
-.liturgical-detail-color-badge{
-  border:1px solid #dce7eb!important;
+  border:1px solid var(--liturgical-label-border,#dce7eb)!important;
+  background:var(--liturgical-label-bg,#edf3f5)!important;
+  color:var(--liturgical-label-text,#496875)!important;
   box-shadow:none!important;
 }
-.liturgical-detail-color-text{
-  border:1px solid #dce7eb!important;
-}
-.liturgical-calendar.is-dark .liturgical-detail-color-badge,
-.liturgical-calendar.is-dark .liturgical-detail-color-text,
-.liturgical-calendar.is-dark .liturgical-detail-chip.liturgical-detail-color,
-.liturgical-calendar.is-dark .liturgical-agenda-color{
-  background:#263f4b!important;
-  border-color:#405b67!important;
-  color:#d6e4e9!important;
-}
+.liturgical-detail-color-badge{padding:6px 9px}
+.liturgical-detail-color-text,.liturgical-agenda-color{font-weight:850}
 </style>
 
 </head>
@@ -1979,6 +1967,27 @@ html,body{width:100%;min-width:0;max-width:100%}
         name => name.toLocaleLowerCase('vi') === key
       );
       return found ? LITURGICAL_COLOR_STYLE[found] : '';
+    }
+    function applyLiturgicalColorLabel(node, color) {
+      const key = String(color || '').trim().toLocaleLowerCase('vi');
+      const dark = !!document.querySelector('.liturgical-calendar.is-dark');
+      const palettes = {
+        'trắng': dark
+          ? ['#45443d','#d8d2bd','#eee9d9'] : ['#f1eee5','#d9d2bd','#625b49'],
+        'đỏ': dark
+          ? ['#512d35','#87505a','#ffd9dc'] : ['#f8e8e9','#e8c6ca','#963c48'],
+        'xanh': dark
+          ? ['#203f35','#3e6b57','#ccebd9'] : ['#e7f2eb','#c7dfd0','#286347'],
+        'tím': dark
+          ? ['#392d4b','#66527e','#e3d4f5'] : ['#f0eaf7','#d9c9e9','#68458f'],
+        'hồng': dark
+          ? ['#4b3040','#79516a','#f4d7e7'] : ['#f8edf2','#e8cfda','#9a5275']
+      };
+      const palette = palettes[key];
+      if (!palette || !node) return;
+      node.style.setProperty('--liturgical-label-bg', palette[0]);
+      node.style.setProperty('--liturgical-label-border', palette[1]);
+      node.style.setProperty('--liturgical-label-text', palette[2]);
     }
     function liturgicalTitle(day) {
       return String(day.heading || '').replace(/^Ngày\s+0?\d+\s*/, '').trim();
@@ -2382,6 +2391,7 @@ html,body{width:100%;min-width:0;max-width:100%}
         heading.append(dateBlock);
         if (day && day.color) {
           const colorBadge = element('span', 'liturgical-detail-color-badge');
+          applyLiturgicalColorLabel(colorBadge, day.color);
           const dot = element('i', 'liturgical-day-dot');
           const color = liturgicalColorStyle(day.color);
           if (color) dot.style.backgroundColor = color;
@@ -2409,7 +2419,11 @@ html,body{width:100%;min-width:0;max-width:100%}
           const rank = element('span', 'liturgical-detail-rank', 'Bậc lễ · ' + day.rank);
           meta.append(rank);
         }
-        if (day.color) meta.append(element('span', 'liturgical-detail-color-text', 'Màu áo lễ · ' + day.color));
+        if (day.color) {
+          const colorText = element('span', 'liturgical-detail-color-text', 'Màu áo lễ · ' + day.color);
+          applyLiturgicalColorLabel(colorText, day.color);
+          meta.append(colorText);
+        }
         if (meta.childNodes.length) detail.append(meta);
 
         const readings = (Array.isArray(day.readings) ? day.readings : [])
@@ -2472,6 +2486,7 @@ html,body{width:100%;min-width:0;max-width:100%}
           if (day.rank) tags.append(element('span', 'liturgical-agenda-rank', day.rank));
           if (day.color) {
             const colorTag = element('span', 'liturgical-agenda-color');
+            applyLiturgicalColorLabel(colorTag, day.color);
             const dot = element('i', 'liturgical-day-dot');
             const color = liturgicalColorStyle(day.color);
             if (color) dot.style.backgroundColor = color;
