@@ -1576,3 +1576,10 @@ html,body{width:100%;min-width:320px;max-width:100%}
   
 </body>
 </html>
+
+/* Mobile portrait: align the event/calendar frame with the full-width
+   content below it and prevent a horizontal overflow gutter. */
+@media screen and (max-width:600px) and (orientation:portrait){
+  .event-section{width:100%!important;padding:12px 13px 8px!important;overflow-x:hidden!important}
+  .event-section iframe{width:100%!important;max-width:100%!important;min-width:0!important}
+}
