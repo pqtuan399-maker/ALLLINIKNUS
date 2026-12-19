@@ -923,7 +923,65 @@
       .liturgical-day-reading{display:-webkit-box!important;font-size:5.4px;-webkit-line-clamp:2!important;line-height:1.08}
     }
 
-  </style>
+      /* GIAO DIỆN MỚI: KHỐI ĐẦU LỊCH + XEM TỪNG NGÀY, CÓ THỂ MỞ LƯỚI THÁNG */
+    .liturgical-calendar>.liturgical-header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 14px;background:#fff;border-bottom:1px solid #dce7ed;
+      box-shadow:0 3px 12px rgba(23,61,92,.07);
+    }
+    .liturgical-heading{display:flex;align-items:center;gap:9px;min-width:0}
+    .liturgical-brand-logo{width:38px;height:48px;object-fit:contain;flex:0 0 auto}
+    .liturgical-heading>svg{width:22px;height:22px;flex:0 0 22px}
+    .liturgical-school-theme{margin:3px 0 0;color:#997127;font-size:9px;font-weight:850;letter-spacing:.06em}
+    .liturgical-controls{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+    .liturgical-view-toggle{
+      display:grid;place-items:center;width:30px;height:30px;padding:0;
+      border:1px solid #d7e2e6;border-radius:8px;background:#f5f8f9;
+      color:#176d82;font-size:17px;font-weight:900;cursor:pointer;
+    }
+    .liturgical-day-view{min-width:0}
+    .liturgical-day-pager{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin:0 0 9px;padding:6px;border:1px solid #e1e9ec;border-radius:10px;background:#f7fafb;
+    }
+    .liturgical-day-step{
+      min-height:32px;padding:5px 10px;border:1px solid #d9e4e8;border-radius:8px;
+      background:#fff;color:#24566b;font-size:10px;font-weight:850;cursor:pointer;
+    }
+    .liturgical-day-step:disabled{opacity:.35;cursor:default}
+    .liturgical-day-pager-label{color:#173d5c;font-size:11px;font-weight:950;font-variant-numeric:tabular-nums}
+    .liturgical-agenda-list[hidden]{display:none!important}
+    .liturgical-explorer:not(.is-grid-visible){display:block}
+    .liturgical-explorer:not(.is-grid-visible) .liturgical-day-view{max-width:100%}
+    .liturgical-explorer.is-grid-visible{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    .liturgical-explorer.is-grid-visible .liturgical-agenda-list{
+      display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+      max-height:none;gap:4px;padding:3px;
+    }
+    .liturgical-explorer.is-grid-visible .liturgical-agenda-item{
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      min-height:0;aspect-ratio:1/1;padding:3px;gap:2px;border-radius:7px;
+    }
+    .liturgical-explorer.is-grid-visible .liturgical-agenda-date{flex:0 0 auto;padding:2px;background:transparent}
+    .liturgical-explorer.is-grid-visible .liturgical-agenda-date strong{font-size:clamp(11px,2vw,16px)}
+    .liturgical-explorer.is-grid-visible .liturgical-agenda-date small{display:none}
+    .liturgical-explorer.is-grid-visible .liturgical-agenda-copy{display:none}
+    @media(max-width:520px){
+      .liturgical-calendar>.liturgical-header{padding:9px;gap:5px}
+      .liturgical-brand-logo{width:30px;height:39px}
+      .liturgical-heading>svg{display:none}
+      .liturgical-title{font-size:9px}
+      .liturgical-subtitle{font-size:7px}
+      .liturgical-school-theme{font-size:7px}
+      .liturgical-controls{gap:3px}
+      .liturgical-nav{min-width:25px;width:25px;height:27px}
+      .liturgical-month-label{font-size:9px}
+      .liturgical-view-toggle{width:27px;height:27px}
+      .liturgical-day-step{font-size:9px;padding:5px 7px}
+    }
+
+</style>
 
 <style id="nus-event-image-frame-16x9">
 /* Khung ảnh chủ đề luôn giữ tỷ lệ 16:9, ảnh gốc hiển thị trọn vẹn, không bị cắt. */
@@ -1720,6 +1778,11 @@ html,body{width:100%;min-width:0;max-width:100%}
     liturgicalPanel.setAttribute('aria-label', 'Bảng Lịch Phụng vụ Công giáo 2026–2027');
     const liturgicalHeader = element('div', 'liturgical-header');
     const liturgicalHeading = element('div', 'liturgical-heading');
+    const liturgicalLogo = element('img', 'liturgical-brand-logo');
+    liturgicalLogo.src = 'background-assets/logo-nus.png';
+    liturgicalLogo.alt = 'Logo Nhà Ứng Sinh Thánh Gioan';
+    liturgicalLogo.width = 38;
+    liturgicalLogo.height = 48;
     const liturgicalIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     liturgicalIcon.setAttribute('viewBox', '0 0 24 24');
     liturgicalIcon.setAttribute('aria-hidden', 'true');
@@ -1727,9 +1790,10 @@ html,body{width:100%;min-width:0;max-width:100%}
     const liturgicalCopy = element('div', 'liturgical-heading-copy');
     liturgicalCopy.append(
       element('p', 'liturgical-title', 'LỊCH PHỤNG VỤ CÔNG GIÁO'),
-      element('p', 'liturgical-subtitle', 'TỔNG GIÁO PHẬN HÀ NỘI · NIÊN LỊCH 2026–2027')
+      element('p', 'liturgical-subtitle', 'NHÀ ỨNG SINH THÁNH GIOAN · TỔNG GIÁO PHẬN HÀ NỘI'),
+      element('p', 'liturgical-school-theme', 'CHỦ ĐỀ NĂM HỌC · 2026–2027')
     );
-    liturgicalHeading.append(liturgicalIcon, liturgicalCopy);
+    liturgicalHeading.append(liturgicalLogo, liturgicalIcon, liturgicalCopy);
     const liturgicalControls = element('div', 'liturgical-controls');
     const previousMonthButton = element('button', 'liturgical-nav', '‹');
     previousMonthButton.type = 'button';
@@ -1738,7 +1802,11 @@ html,body{width:100%;min-width:0;max-width:100%}
     const nextMonthButton = element('button', 'liturgical-nav', '›');
     nextMonthButton.type = 'button';
     nextMonthButton.setAttribute('aria-label', 'Xem tháng tiếp theo');
-    liturgicalControls.append(previousMonthButton, liturgicalMonthLabel, nextMonthButton);
+    const liturgicalViewToggle = element('button', 'liturgical-view-toggle', '▦');
+    liturgicalViewToggle.type = 'button';
+    liturgicalViewToggle.setAttribute('aria-label', 'Xem lịch tháng dạng ô lưới');
+    liturgicalViewToggle.setAttribute('aria-pressed', 'false');
+    liturgicalControls.append(previousMonthButton, liturgicalMonthLabel, nextMonthButton, liturgicalViewToggle);
     liturgicalHeader.append(liturgicalHeading, liturgicalControls);
     const liturgicalContent = element('div', 'liturgical-content');
     const liturgicalMonthSummary = element('section', 'liturgical-month-summary');
@@ -2143,17 +2211,31 @@ html,body{width:100%;min-width:0;max-width:100%}
 
       const explorer = element('div', 'liturgical-explorer');
       const dayList = element('div', 'liturgical-agenda-list');
-      dayList.setAttribute('aria-label', 'Danh sách ngày trong tháng');
+      dayList.setAttribute('aria-label', 'Lịch tháng dạng ô lưới');
+      const detailWrap = element('div', 'liturgical-day-view');
+      const dayPager = element('div', 'liturgical-day-pager');
+      const previousDayButton = element('button', 'liturgical-day-step', '‹ Ngày trước');
+      previousDayButton.type = 'button';
+      const selectedDayLabel = element('span', 'liturgical-day-pager-label', '');
+      const nextDayButton = element('button', 'liturgical-day-step', 'Ngày sau ›');
+      nextDayButton.type = 'button';
+      dayPager.append(previousDayButton, selectedDayLabel, nextDayButton);
       const detail = element('section', 'liturgical-day-detail');
       detail.setAttribute('aria-live', 'polite');
+      detailWrap.append(dayPager, detail);
       const dayButtons = new Map();
+      let calendarGridVisible = false;
 
       function renderSelectedDay(dateNumber) {
-        selectedNumber = dateNumber;
-        const day = dayMap.get(dateNumber);
-        dayButtons.forEach((button, number) => button.classList.toggle('is-active', number === dateNumber));
+        selectedNumber = Math.max(1, Math.min(daysInMonth, dateNumber));
+        const day = dayMap.get(selectedNumber);
+        selectedDayLabel.textContent = String(selectedNumber).padStart(2,'0') + '/' +
+          String(monthNumber).padStart(2,'0') + '/' + year;
+        previousDayButton.disabled = selectedNumber <= 1;
+        nextDayButton.disabled = selectedNumber >= daysInMonth;
+        dayButtons.forEach((button, number) => button.classList.toggle('is-active', number === selectedNumber));
         detail.replaceChildren();
-        const date = new Date(Date.UTC(year, monthNumber - 1, dateNumber, 12));
+        const date = new Date(Date.UTC(year, monthNumber - 1, selectedNumber, 12));
         const weekday = day && day.weekday
           ? day.weekday
           : new Intl.DateTimeFormat('vi-VN', { timeZone:'UTC', weekday:'long' })
@@ -2163,9 +2245,9 @@ html,body{width:100%;min-width:0;max-width:100%}
         dateBlock.append(
           element('p', 'liturgical-detail-kicker', 'NGÀY PHỤNG VỤ'),
           element('h3', 'liturgical-detail-date', weekday + ', ' +
-            String(dateNumber).padStart(2,'0') + '/' +
+            String(selectedNumber).padStart(2,'0') + '/' +
             String(monthNumber).padStart(2,'0') + '/' + year),
-          element('p', 'liturgical-detail-lunar', 'Âm lịch: ' + lunarDateLabel(dateNumber, monthNumber, year))
+          element('p', 'liturgical-detail-lunar', 'Âm lịch: ' + lunarDateLabel(selectedNumber, monthNumber, year))
         );
         heading.append(dateBlock);
         if (day && day.color) {
@@ -2269,8 +2351,21 @@ html,body{width:100%;min-width:0;max-width:100%}
         dayButtons.set(dateNumber, item);
         dayList.append(item);
       }
-      explorer.append(dayList, detail);
+      previousDayButton.addEventListener('click', () => renderSelectedDay(selectedNumber - 1));
+      nextDayButton.addEventListener('click', () => renderSelectedDay(selectedNumber + 1));
+      function setCalendarGrid(visible) {
+        calendarGridVisible = visible;
+        explorer.classList.toggle('is-grid-visible', visible);
+        dayList.hidden = !visible;
+        detailWrap.hidden = false;
+        liturgicalViewToggle.setAttribute('aria-pressed', String(visible));
+        liturgicalViewToggle.setAttribute('aria-label', visible ? 'Ẩn lịch ô lưới, xem từng ngày' : 'Xem lịch tháng dạng ô lưới');
+        liturgicalViewToggle.textContent = visible ? '▤' : '▦';
+      }
+      liturgicalViewToggle.onclick = () => setCalendarGrid(!calendarGridVisible);
+      explorer.append(dayList, detailWrap);
       liturgicalTableHost.append(explorer);
+      setCalendarGrid(false);
       renderSelectedDay(selectedNumber);
     }
 
@@ -2283,25 +2378,6 @@ html,body{width:100%;min-width:0;max-width:100%}
       previousMonthButton.disabled = liturgicalMonthIndex === 0;
       nextMonthButton.disabled = liturgicalMonthIndex === liturgicalMonths.length - 1;
       liturgicalMonthSummary.replaceChildren();
-
-      const intentionTitle = String(month.intentionTitle || '').trim();
-      const intentionText = String(month.intentionText || '').trim();
-      if (intentionTitle || intentionText) {
-        const intentionCard = element('section', 'liturgical-intention');
-        intentionCard.setAttribute('aria-label', 'Cầu nguyện theo ý Đức Thánh Cha');
-        intentionCard.append(element(
-          'p',
-          'liturgical-intention-kicker',
-          'CẦU NGUYỆN THEO Ý ĐỨC THÁNH CHA'
-        ));
-        if (intentionTitle) {
-          intentionCard.append(element('h3', 'liturgical-intention-title', intentionTitle));
-        }
-        if (intentionText) {
-          intentionCard.append(element('p', 'liturgical-intention-text', intentionText));
-        }
-        liturgicalMonthSummary.append(intentionCard);
-      }
 
       const seasonText = (month.seasonSummary || []).join(' · ');
       if (seasonText) {
