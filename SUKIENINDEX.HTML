@@ -1433,6 +1433,103 @@ html,body{width:100%;min-width:0;max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .embedded .events>*{scroll-behavior:auto!important;transition:none!important}
 }
+
+    /* LỊCH PHỤNG VỤ MỚI: DANH SÁCH NGÀY + BẢNG CHI TIẾT + ÂM LỊCH */
+    .liturgical-explorer{
+      display:grid;grid-template-columns:minmax(250px,.9fr) minmax(0,1.35fr);
+      gap:12px;align-items:start;min-width:0;
+    }
+    .liturgical-agenda-list{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+      min-width:0;max-height:560px;overflow:auto;overscroll-behavior:contain;
+      padding:2px 5px 2px 2px;scrollbar-width:thin;scrollbar-color:#b8cbd0 transparent;
+    }
+    .liturgical-agenda-item{
+      display:flex;align-items:center;gap:8px;min-width:0;min-height:62px;
+      padding:7px 8px;border:1px solid #e0e9ec;border-radius:10px;
+      background:#fff;color:#24485d;text-align:left;cursor:pointer;
+      transition:background .15s,border-color .15s,box-shadow .15s;
+    }
+    .liturgical-agenda-item:hover{border-color:#91b9bb;background:#f5fbfa}
+    .liturgical-agenda-item.is-active{
+      border:2px solid #168b83;background:#eaf7f4;
+      box-shadow:0 2px 9px rgba(22,139,131,.10);padding:6px 7px;
+    }
+    .liturgical-agenda-date{
+      display:flex;flex:0 0 54px;flex-direction:column;align-items:center;
+      justify-content:center;min-width:0;padding:5px 2px;border-radius:8px;background:#f0f5f6;
+    }
+    .liturgical-agenda-date strong{color:#176d82;font-size:17px;font-weight:950;line-height:1.05}
+    .liturgical-agenda-date small{color:#627985;font-size:8px;font-weight:750;line-height:1.3}
+    .liturgical-agenda-date .liturgical-agenda-lunar{margin-top:3px;color:#9a7130;font-size:7px;font-weight:900}
+    .liturgical-agenda-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+    .liturgical-agenda-title{
+      display:-webkit-box;overflow:hidden;color:#24475c;font-size:9px;font-weight:850;
+      line-height:1.3;overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    }
+    .liturgical-agenda-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .liturgical-agenda-rank,.liturgical-agenda-color{
+      display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border-radius:99px;
+      background:#edf2f4;color:#5a707b;font-size:7px;font-weight:850;line-height:1.2;
+    }
+    .liturgical-agenda-color{background:#f8f3e9;color:#856b3e}
+    .liturgical-agenda-color .liturgical-day-dot{width:7px;height:7px}
+    .liturgical-agenda-unavailable{color:#9b7770;font-size:7px;font-weight:750}
+    .liturgical-day-detail{
+      position:sticky;top:8px;min-width:0;min-height:300px;padding:15px;
+      border:1px solid #dbe7e9;border-radius:14px;
+      background:linear-gradient(145deg,#fff 0%,#f7faf9 100%);
+      box-shadow:0 5px 18px rgba(23,61,92,.055);
+    }
+    .liturgical-detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .liturgical-detail-date-block{min-width:0}
+    .liturgical-detail-kicker{margin:0 0 4px;color:#a07a36;font-size:8px;font-weight:950;letter-spacing:.12em}
+    .liturgical-detail-date{margin:0;color:#173d5c;font-size:clamp(14px,1.25vw,19px);font-weight:950;line-height:1.25}
+    .liturgical-detail-lunar{margin:5px 0 0;color:#96702e;font-size:10px;font-weight:850}
+    .liturgical-detail-color-badge{
+      display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+      padding:6px 9px;border:1px solid #e7dfcf;border-radius:99px;
+      background:#fbf7ef;color:#705a31;font-size:9px;font-weight:900;
+    }
+    .liturgical-detail-color-badge .liturgical-day-dot{width:10px;height:10px}
+    .liturgical-detail-feast{margin:13px 0 0;color:#24556a;font-size:clamp(12px,1.05vw,16px);font-weight:900;line-height:1.4}
+    .liturgical-detail-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .liturgical-detail-rank,.liturgical-detail-color-text{
+      padding:5px 8px;border-radius:7px;background:#eaf1f3;color:#426371;font-size:9px;font-weight:850;
+    }
+    .liturgical-detail-color-text{background:#f7f0e3;color:#84672f}
+    .liturgical-detail-section{margin-top:14px;padding-top:11px;border-top:1px solid #e5edef}
+    .liturgical-detail-section h5{margin:0 0 7px;color:#168078;font-size:9px;font-weight:950;letter-spacing:.12em}
+    .liturgical-detail-reading,.liturgical-detail-observances p{
+      margin:0 0 7px;color:#365766;font-size:11px;font-weight:650;line-height:1.55;overflow-wrap:anywhere;
+    }
+    .liturgical-detail-observances p{padding-left:11px;position:relative}
+    .liturgical-detail-observances p::before{content:"•";position:absolute;left:0;color:#b48a3b;font-weight:950}
+    .liturgical-detail-source{
+      display:inline-flex;align-items:center;justify-content:center;margin-top:14px;
+      min-height:34px;padding:7px 11px;border-radius:8px;background:#176f7a;
+      color:#fff;text-decoration:none;font-size:8px;font-weight:950;letter-spacing:.035em;
+    }
+    .liturgical-detail-source:hover{background:#105b65}
+    .liturgical-detail-missing{margin:12px 0 0;color:#9a625a;font-size:10px;line-height:1.5}
+    .liturgical-detail-lunar-note{margin:8px 0 0;color:#96702e;font-size:9px;line-height:1.45}
+    @media(max-width:700px){
+      .liturgical-explorer{grid-template-columns:minmax(0,1fr);gap:9px}
+      .liturgical-day-detail{position:relative;top:auto;min-height:0;order:0;padding:12px}
+      .liturgical-agenda-list{order:1;grid-template-columns:repeat(2,minmax(0,1fr));max-height:370px;gap:5px}
+      .liturgical-agenda-item{min-height:57px;padding:6px}
+      .liturgical-agenda-item.is-active{padding:5px}
+      .liturgical-agenda-date{flex-basis:46px}
+      .liturgical-agenda-date strong{font-size:15px}
+      .liturgical-agenda-title{font-size:8px}
+      .liturgical-detail-reading,.liturgical-detail-observances p{font-size:10px}
+    }
+    @media(max-width:390px){
+      .liturgical-agenda-list{grid-template-columns:1fr;max-height:330px}
+      .liturgical-agenda-item{min-height:51px}
+      .liturgical-agenda-date{flex-basis:51px}
+    }
+
 </style>
 
 </head>
@@ -1799,7 +1896,7 @@ html,body{width:100%;min-width:0;max-width:100%}
       }
 
       merged.forEach(add);
-      return result.slice(0, 6);
+      return result;
     }
 
     function liturgicalDateLabel(year, monthNumber, dateNumber, dayData) {
@@ -1919,141 +2016,262 @@ html,body{width:100%;min-width:0;max-width:100%}
     }, true);
     window.addEventListener('resize', hideLiturgicalHoverCard, { passive:true });
 
-    function createLiturgicalTable(month) {
+    // Âm lịch Việt Nam: tính theo sóc thiên văn và múi giờ UTC+7.
+    // Dùng thuật toán thiên văn chuẩn; không suy diễn từ số ngày âm của tháng trước.
+    function lunarJulianDay(day, month, year) {
+      const a = Math.floor((14 - month) / 12);
+      const y = year + 4800 - a;
+      const m = month + 12 * a - 3;
+      let jd = day + Math.floor((153 * m + 2) / 5) + 365 * y +
+        Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+      if (jd < 2299161) {
+        jd = day + Math.floor((153 * m + 2) / 5) + 365 * y +
+          Math.floor(y / 4) - 32083;
+      }
+      return jd;
+    }
+
+    function lunarNewMoon(k) {
+      const T = k / 1236.85, T2 = T * T, T3 = T2 * T;
+      const dr = Math.PI / 180;
+      let jd = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+      jd += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+      const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+      const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+      let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+      C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(2 * dr * Mpr);
+      C1 -= 0.0004 * Math.sin(3 * dr * Mpr);
+      C1 += 0.0104 * Math.sin(2 * dr * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+      C1 -= 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+      C1 -= 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+      C1 += 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      const deltaT = T < -11
+        ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+        : -0.000278 + 0.000265 * T + 0.000262 * T2;
+      return jd + C1 - deltaT;
+    }
+
+    function lunarNewMoonDay(k) {
+      return Math.floor(lunarNewMoon(k) + 0.5 + 7 / 24);
+    }
+
+    function lunarSunLongitude(jdn) {
+      const T = (jdn - 2451545) / 36525, T2 = T * T, dr = Math.PI / 180;
+      const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+      const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+      let L = (L0 + (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) +
+        (0.019993 - 0.000101 * T) * Math.sin(2 * dr * M) +
+        0.000290 * Math.sin(3 * dr * M)) * dr;
+      return L - 2 * Math.PI * Math.floor(L / (2 * Math.PI));
+    }
+
+    function lunarSunSector(jdn) {
+      return Math.floor(lunarSunLongitude(jdn - 0.5 - 7 / 24) / Math.PI * 6);
+    }
+
+    function lunarMonth11(year) {
+      const off = lunarJulianDay(31, 12, year) - 2415021;
+      const k = Math.floor(off / 29.530588853);
+      let nm = lunarNewMoonDay(k);
+      if (lunarSunSector(nm) >= 9) nm = lunarNewMoonDay(k - 1);
+      return nm;
+    }
+
+    function lunarLeapMonthOffset(a11) {
+      const k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+      let last = 0, i = 1;
+      let arc = lunarSunSector(lunarNewMoonDay(k + i));
+      do {
+        last = arc;
+        i += 1;
+        arc = lunarSunSector(lunarNewMoonDay(k + i));
+      } while (arc !== last && i < 14);
+      return i - 1;
+    }
+
+    function vietnameseLunarDate(day, month, year) {
+      const dayNumber = lunarJulianDay(day, month, year);
+      const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+      let monthStart = lunarNewMoonDay(k + 1);
+      if (monthStart > dayNumber) monthStart = lunarNewMoonDay(k);
+      let a11 = lunarMonth11(year), b11 = a11, lunarYear;
+      if (a11 >= monthStart) {
+        lunarYear = year;
+        a11 = lunarMonth11(year - 1);
+      } else {
+        lunarYear = year + 1;
+        b11 = lunarMonth11(year + 1);
+      }
+      const lunarDay = dayNumber - monthStart + 1;
+      const diff = Math.floor((monthStart - a11) / 29);
+      let lunarMonth = diff + 11, lunarLeap = false;
+      if (b11 - a11 > 365) {
+        const leapDiff = lunarLeapMonthOffset(a11);
+        if (diff >= leapDiff) {
+          lunarMonth = diff + 10;
+          if (diff === leapDiff) lunarLeap = true;
+        }
+      }
+      if (lunarMonth > 12) lunarMonth -= 12;
+      if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+      return { day:lunarDay, month:lunarMonth, year:lunarYear, leap:lunarLeap };
+    }
+
+    function lunarDateLabel(day, month, year) {
+      const lunar = vietnameseLunarDate(day, month, year);
+      return lunar.day + '/' + (lunar.leap ? 'N' : '') + lunar.month +
+        ' âm lịch' + (lunar.leap ? ' (nhuận)' : '');
+    }
+
+    function renderLiturgicalExplorer(month) {
       liturgicalTableHost.replaceChildren();
       hideLiturgicalHoverCard();
-
-      const weekdays = element('div', 'liturgical-weekdays');
-      ['CN', 'THỨ 2', 'THỨ 3', 'THỨ 4', 'THỨ 5', 'THỨ 6', 'THỨ 7'].forEach(label => {
-        weekdays.append(element('div', 'liturgical-weekday', label));
-      });
-      liturgicalTableHost.append(weekdays);
-
-      const grid = element('div', 'liturgical-month-grid');
-      const year = Number(month.year);
-      const monthNumber = Number(month.month);
-      const daysInMonth = Number(month.daysInMonth) ||
-        new Date(year, monthNumber, 0).getDate();
-      const firstWeekday = new Date(year, monthNumber - 1, 1).getDay();
+      const year = Number(month.year), monthNumber = Number(month.month);
+      const daysInMonth = Number(month.daysInMonth) || new Date(year, monthNumber, 0).getDate();
       const dayMap = new Map((month.days || []).map(day => [Number(day.day), day]));
-      const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
       const todayParts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+        timeZone:'Asia/Ho_Chi_Minh', year:'numeric', month:'2-digit', day:'2-digit'
       }).formatToParts(new Date());
       const today = Object.fromEntries(todayParts.map(part => [part.type, part.value]));
-      const todayYear = Number(today.year);
-      const todayMonth = Number(today.month);
-      const todayDate = Number(today.day);
+      const todayYear = Number(today.year), todayMonth = Number(today.month), todayDate = Number(today.day);
+      const currentMonthIsToday = year === todayYear && monthNumber === todayMonth;
+      let selectedNumber = currentMonthIsToday ? todayDate : 1;
+      if (!dayMap.has(selectedNumber)) {
+        selectedNumber = (month.days || []).length ? Number(month.days[0].day) : 1;
+      }
 
-      for (let cellIndex = 0; cellIndex < totalCells; cellIndex += 1) {
-        const dateNumber = cellIndex - firstWeekday + 1;
-        if (dateNumber < 1 || dateNumber > daysInMonth) {
-          grid.append(element('div', 'liturgical-day-empty'));
-          continue;
-        }
+      const explorer = element('div', 'liturgical-explorer');
+      const dayList = element('div', 'liturgical-agenda-list');
+      dayList.setAttribute('aria-label', 'Danh sách ngày trong tháng');
+      const detail = element('section', 'liturgical-day-detail');
+      detail.setAttribute('aria-live', 'polite');
+      const dayButtons = new Map();
 
+      function renderSelectedDay(dateNumber) {
+        selectedNumber = dateNumber;
         const day = dayMap.get(dateNumber);
-        const isSunday = cellIndex % 7 === 0;
-        const isToday = year === todayYear && monthNumber === todayMonth && dateNumber === todayDate;
-        const cell = element('article', 'liturgical-day-cell');
-        cell.classList.toggle('is-sunday', isSunday);
-        cell.classList.toggle('is-today', isToday);
-        cell.classList.toggle('is-missing', !day);
-        cell.tabIndex = 0;
-        cell.setAttribute('aria-describedby', 'liturgical-hover-card');
-        cell.addEventListener('pointerenter', event => {
-          cancelLiturgicalHoverHide();
-          if (event.pointerType !== 'touch') showLiturgicalHoverCard(day, month, dateNumber, cell);
-        });
-        cell.addEventListener('pointerleave', event => {
-          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) {
-            cancelLiturgicalHoverHide();
-            return;
-          }
-          // Giữ thẻ đủ lâu để người dùng đưa chuột xuống đọc và bấm liên kết.
-          scheduleLiturgicalHoverHide(2600);
-        });
-        cell.addEventListener('focus', () => showLiturgicalHoverCard(day, month, dateNumber, cell));
-        cell.addEventListener('blur', event => {
-          if (event.relatedTarget && liturgicalHoverCard.contains(event.relatedTarget)) {
-            cancelLiturgicalHoverHide();
-            return;
-          }
-          scheduleLiturgicalHoverHide(700);
-        });
-        cell.addEventListener('click', () => {
-          if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
-            showLiturgicalHoverCard(day, month, dateNumber, cell);
-          }
-        });
-
-        cell.setAttribute('aria-label', day
-          ? (month.label + ', ngày ' + dateNumber + ': ' + liturgicalTitle(day) +
-             (day.rank ? ', bậc lễ ' + day.rank : '') +
-             (day.color ? ', áo lễ ' + day.color : '') +
-             (day.readings && day.readings.length ? ', bài đọc ' + day.readings.join('; ') : ''))
-          : (month.label + ', ngày ' + dateNumber + ': nguồn chưa có dữ liệu'));
-
-        const top = element('div', 'liturgical-day-cell-top');
-        top.append(element('strong', 'liturgical-day-number', String(dateNumber).padStart(2, '0')));
-
+        dayButtons.forEach((button, number) => button.classList.toggle('is-active', number === dateNumber));
+        detail.replaceChildren();
+        const date = new Date(Date.UTC(year, monthNumber - 1, dateNumber, 12));
+        const weekday = day && day.weekday
+          ? day.weekday
+          : new Intl.DateTimeFormat('vi-VN', { timeZone:'UTC', weekday:'long' })
+              .format(date).replace(/^./, letter => letter.toLocaleUpperCase('vi'));
+        const heading = element('div', 'liturgical-detail-top');
+        const dateBlock = element('div', 'liturgical-detail-date-block');
+        dateBlock.append(
+          element('p', 'liturgical-detail-kicker', 'NGÀY PHỤNG VỤ'),
+          element('h3', 'liturgical-detail-date', weekday + ', ' +
+            String(dateNumber).padStart(2,'0') + '/' +
+            String(monthNumber).padStart(2,'0') + '/' + year),
+          element('p', 'liturgical-detail-lunar', 'Âm lịch: ' + lunarDateLabel(dateNumber, monthNumber, year))
+        );
+        heading.append(dateBlock);
         if (day && day.color) {
-          const dot = element('span', 'liturgical-day-dot');
-          const dayColor = liturgicalColorStyle(day.color);
-          if (dayColor) dot.style.backgroundColor = dayColor;
-          dot.classList.toggle('is-white', day.color.trim().toLocaleLowerCase('vi') === 'trắng');
-          dot.title = 'Màu áo lễ: ' + day.color;
-          top.append(dot);
-        } else if (!day) {
-          top.append(element('span', 'liturgical-missing-mark', '—'));
+          const colorBadge = element('span', 'liturgical-detail-color-badge');
+          const dot = element('i', 'liturgical-day-dot');
+          const color = liturgicalColorStyle(day.color);
+          if (color) dot.style.backgroundColor = color;
+          dot.classList.toggle('is-white', day.color.toLocaleLowerCase('vi') === 'trắng');
+          colorBadge.append(dot, document.createTextNode(day.color));
+          heading.append(colorBadge);
         }
-        cell.append(top);
+        detail.append(heading);
 
-        if (day) {
-          const candidates = (day.observances || []).filter(value => {
-            const text = String(value || '').trim();
-            return text && text.length <= 180 &&
-              !/^thứ\s+(hai|ba|tư|năm|sáu|bảy)/i.test(text) &&
-              !/^hôm nay/i.test(text);
-          });
-          const summary = candidates[0] || liturgicalTitle(day);
-          cell.append(element('span', 'liturgical-day-short', summary || 'Ngày thường'));
+        if (!day) {
+          detail.append(element('p', 'liturgical-detail-missing',
+            month.available
+              ? 'Ngày này chưa có bản ghi chi tiết từ nguồn lịch TGP Hà Nội.'
+              : (month.sourceIssue || 'Nguồn TGP Hà Nội chưa công bố dữ liệu cho tháng này.')));
+          const lunarOnly = element('p', 'liturgical-detail-lunar-note',
+            'Ngày âm lịch được tính theo lịch Việt Nam (múi giờ UTC+7); các mục phụng vụ chưa được tự suy đoán.');
+          detail.append(lunarOnly);
+          return;
+        }
 
-          if (day.rank) cell.append(element('span', 'liturgical-day-rank', day.rank));
-          const readings = Array.isArray(day.readings)
-            ? day.readings.map(value => String(value || '').trim()).filter(Boolean)
-            : [];
-          const readingText = readings.length
-            ? readings.join(' · ')
-            : 'Chưa có bài đọc trong dữ liệu nguồn';
-          const readingElement = element('span', 'liturgical-day-reading', readingText);
-          if (!readings.length) readingElement.classList.add('is-missing');
-          readingElement.title = readings.length
-            ? 'Bài đọc đầy đủ: ' + readingText
-            : 'Nguồn lịch chưa cung cấp bài đọc cho ngày này.';
-          readingElement.setAttribute('aria-label', 'Bài đọc: ' + readingText);
-          cell.append(readingElement);
-          cell.title = [
-            liturgicalTitle(day),
-            day.rank ? 'Bậc lễ: ' + day.rank : '',
-            day.color ? 'Màu áo: ' + day.color : '',
-            readings.length ? 'Bài đọc: ' + readingText : 'Chưa có bài đọc trong dữ liệu nguồn'
-          ].filter(Boolean).join(' • ');
+        const feastTitle = liturgicalTitle(day);
+        if (feastTitle) detail.append(element('h4', 'liturgical-detail-feast', feastTitle));
+        const meta = element('div', 'liturgical-detail-meta');
+        if (day.rank) {
+          const rank = element('span', 'liturgical-detail-rank', 'Bậc lễ · ' + day.rank);
+          meta.append(rank);
+        }
+        if (day.color) meta.append(element('span', 'liturgical-detail-color-text', 'Màu áo lễ · ' + day.color));
+        if (meta.childNodes.length) detail.append(meta);
+
+        const readings = (Array.isArray(day.readings) ? day.readings : [])
+          .map(value => String(value || '').trim()).filter(Boolean);
+        const readingSection = element('section', 'liturgical-detail-section');
+        readingSection.append(element('h5', '', 'BÀI ĐỌC'));
+        if (readings.length) {
+          readings.forEach(value => readingSection.append(element('p', 'liturgical-detail-reading', value)));
         } else {
-          cell.append(element('span', 'liturgical-day-short',
-            month.available ? 'Chưa có dữ liệu' : 'Chưa cập nhật'));
+          readingSection.append(element('p', 'liturgical-detail-missing', 'Nguồn TGP Hà Nội chưa cung cấp bài đọc cho ngày này.'));
         }
-        grid.append(cell);
-      }
-      liturgicalTableHost.append(grid);
+        detail.append(readingSection);
 
-      if (!dayMap.size) {
-        liturgicalTableHost.append(element(
-          'div',
-          'liturgical-source-warning',
-          month.sourceIssue || 'Nguồn chính thức chưa công bố dữ liệu cho tháng này.'
-        ));
+        const observances = liturgicalSpecialObservances(day);
+        if (observances.length) {
+          const eventSection = element('section', 'liturgical-detail-section liturgical-detail-observances');
+          eventSection.append(element('h5', '', 'DỊP LỄ ĐẶC BIỆT'));
+          observances.forEach(value => eventSection.append(element('p', '', value)));
+          detail.append(eventSection);
+        }
+        if (day.sourceUrl && /^https:\/\/(?:www\.)?tonggiaophanhanoi\.org\//i.test(day.sourceUrl)) {
+          const source = element('a', 'liturgical-detail-source', 'ĐỌC BÀI ĐỌC VÀ LỊCH GỐC TẠI TGP HÀ NỘI ↗');
+          source.href = day.sourceUrl;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          detail.append(source);
+        } else {
+          detail.append(element('p', 'liturgical-detail-missing', 'Chưa có liên kết nguồn ngày riêng được xác minh.'));
+        }
       }
+
+      for (let dateNumber = 1; dateNumber <= daysInMonth; dateNumber += 1) {
+        const day = dayMap.get(dateNumber);
+        const item = element('button', 'liturgical-agenda-item');
+        item.type = 'button';
+        item.setAttribute('aria-label', 'Chọn ngày ' + dateNumber + ', ' +
+          lunarDateLabel(dateNumber, monthNumber, year) + (day ? ', ' + liturgicalTitle(day) : ', chưa có dữ liệu phụng vụ'));
+        const date = new Date(Date.UTC(year, monthNumber - 1, dateNumber, 12));
+        const weekday = day && day.weekday
+          ? day.weekday
+          : new Intl.DateTimeFormat('vi-VN', { timeZone:'UTC', weekday:'short' }).format(date);
+        const dateColumn = element('span', 'liturgical-agenda-date');
+        dateColumn.append(
+          element('strong', '', String(dateNumber).padStart(2,'0')),
+          element('small', '', weekday),
+          element('small', 'liturgical-agenda-lunar', lunarDateLabel(dateNumber, monthNumber, year))
+        );
+        const copy = element('span', 'liturgical-agenda-copy');
+        copy.append(element('span', 'liturgical-agenda-title',
+          day ? liturgicalTitle(day) || 'Ngày phụng vụ' : 'Chưa có dữ liệu phụng vụ'));
+        if (day) {
+          const tags = element('span', 'liturgical-agenda-tags');
+          if (day.rank) tags.append(element('span', 'liturgical-agenda-rank', day.rank));
+          if (day.color) {
+            const colorTag = element('span', 'liturgical-agenda-color');
+            const dot = element('i', 'liturgical-day-dot');
+            const color = liturgicalColorStyle(day.color);
+            if (color) dot.style.backgroundColor = color;
+            dot.classList.toggle('is-white', day.color.toLocaleLowerCase('vi') === 'trắng');
+            colorTag.append(dot, document.createTextNode(day.color));
+            tags.append(colorTag);
+          }
+          copy.append(tags);
+        } else {
+          copy.append(element('span', 'liturgical-agenda-unavailable', 'Nguồn chưa cập nhật'));
+        }
+        item.append(dateColumn, copy);
+        item.addEventListener('click', () => renderSelectedDay(dateNumber));
+        dayButtons.set(dateNumber, item);
+        dayList.append(item);
+      }
+      explorer.append(dayList, detail);
+      liturgicalTableHost.append(explorer);
+      renderSelectedDay(selectedNumber);
     }
 
     function renderLiturgicalMonth() {
@@ -2099,7 +2317,7 @@ html,body{width:100%;min-width:0;max-width:100%}
         month.monthThemes.forEach(item => themes.append(element('span', 'liturgical-theme-tag', item)));
         liturgicalMonthSummary.append(themes);
       }
-      createLiturgicalTable(month);
+      renderLiturgicalExplorer(month);
     }
 
     previousMonthButton.addEventListener('click', () => {
