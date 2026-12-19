@@ -1843,6 +1843,24 @@ html,body{width:100%;min-width:0;max-width:100%}
     @media(max-width:380px){
       .nus-counter-metrics{grid-template-columns:minmax(0,1fr)!important}
     }
+
+/* Embedded mobile: disable horizontal panning inside the calendar iframe too. */
+@media(max-width:850px){
+  html:has(body.embedded-fit),body.embedded-fit{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    overflow-x:hidden!important;overscroll-behavior-x:none!important;
+    touch-action:pan-y pinch-zoom!important;
+  }
+  body.embedded-fit main.shell,
+  body.embedded-fit .events,
+  body.embedded-fit .liturgical-calendar,
+  body.embedded-fit .liturgical-content{
+    max-width:100%!important;min-width:0!important;
+    overflow-x:hidden!important;
+  }
+  body.embedded-fit .liturgical-table-wrap{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  body.embedded-fit .liturgical-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+}
 </style>
 
 </head>
