@@ -1232,6 +1232,134 @@ html,body{width:100%;min-width:320px;max-width:100%}
   }
   .footer{margin-bottom:max(6px,env(safe-area-inset-bottom))!important}
 }
+
+/* Mobile portrait only: lively access/developer cards; desktop styles remain untouched. */
+@media screen and (max-width:600px) and (orientation:portrait){
+  @keyframes nus-meta-card-breathe{
+    0%,100%{transform:translateY(0);box-shadow:0 5px 16px rgba(23,61,92,.09),0 0 0 1px rgba(17,151,139,.04),inset 0 1px 0 rgba(255,255,255,.96)}
+    50%{transform:translateY(-2px);box-shadow:0 10px 23px rgba(23,61,92,.14),0 0 0 3px rgba(17,151,139,.07),inset 0 1px 0 rgba(255,255,255,.98)}
+  }
+  @keyframes nus-meta-sheen{
+    0%{transform:translateX(-130%) skewX(-18deg);opacity:0}
+    18%{opacity:.55}
+    55%,100%{transform:translateX(260%) skewX(-18deg);opacity:0}
+  }
+  @keyframes nus-meta-icon-bob{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-2px) scale(1.08)}
+  }
+  @keyframes nus-meta-number-glow{
+    0%,100%{text-shadow:0 0 0 rgba(7,139,131,0)}
+    50%{text-shadow:0 0 12px rgba(7,139,131,.24)}
+  }
+  .flow > .nus-mobile-meta-portal{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    align-self:stretch!important;justify-self:stretch!important;
+    gap:12px!important;margin:16px 0 4px!important;padding:0!important;
+    box-sizing:border-box!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-card,
+  .flow > .nus-mobile-meta-portal .nus-developer-card{
+    position:relative!important;isolation:isolate!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    overflow:hidden!important;
+    border:1px solid rgba(18,139,132,.25)!important;
+    border-radius:15px!important;
+    background:linear-gradient(135deg,#fff 0%,#f0f8f8 58%,#eaf5f7 100%)!important;
+    animation:nus-meta-card-breathe 3.4s ease-in-out infinite!important;
+    will-change:transform,box-shadow;
+  }
+  .flow > .nus-mobile-meta-portal .nus-developer-card{
+    animation-delay:.65s!important;
+    border-color:rgba(35,112,170,.24)!important;
+    background:linear-gradient(135deg,#fff 0%,#f1f6fc 58%,#eaf2fb 100%)!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-card::after,
+  .flow > .nus-mobile-meta-portal .nus-developer-card::after{
+    content:""!important;position:absolute!important;z-index:-1!important;
+    top:-20%;bottom:-20%;left:0;width:28%!important;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)!important;
+    pointer-events:none!important;
+    animation:nus-meta-sheen 5.2s ease-in-out infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-developer-card::after{animation-delay:1.3s!important}
+  .flow > .nus-mobile-meta-portal .nus-counter-title svg{
+    color:#078b83!important;filter:drop-shadow(0 2px 4px rgba(7,139,131,.25));
+    animation:nus-meta-icon-bob 2.4s ease-in-out infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-developer-title svg{
+    color:#b47a20!important;filter:drop-shadow(0 2px 4px rgba(180,122,32,.24));
+    animation:nus-meta-icon-bob 2.7s ease-in-out infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-metric{
+    border-color:rgba(20,126,139,.17)!important;
+    background:rgba(255,255,255,.92)!important;
+    box-shadow:0 3px 9px rgba(20,64,80,.055),inset 0 1px 0 #fff!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-value{
+    font-variant-numeric:tabular-nums;
+    animation:nus-meta-number-glow 2.8s ease-in-out infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal #nus-active-counter::before{
+    width:8px!important;height:8px!important;
+    background:#11b981!important;
+    box-shadow:0 0 0 0 rgba(17,185,129,.38)!important;
+    animation:nus-online-pulse 1.55s ease-out infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal #nus-active-counter::after{
+    content:"ONLINE"!important;display:inline-block!important;
+    padding:2px 5px!important;margin-left:5px!important;
+    border-radius:5px!important;background:#e1f7ef!important;color:#087b5d!important;
+    font-size:8px!important;font-weight:950!important;letter-spacing:.07em!important;
+    vertical-align:middle!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-loading{
+    height:6px!important;margin-top:10px!important;
+    border:1px solid rgba(7,139,131,.13)!important;
+    background:#dcefeb!important;
+    box-shadow:inset 0 1px 2px rgba(13,73,70,.08)!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-counter-loading span{
+    width:35%!important;
+    background:linear-gradient(90deg,#087f76,#26c3a8,#b2f0dc,#087f76)!important;
+    background-size:220% 100%!important;
+    animation:nus-counter-sweep 1.05s ease-in-out infinite alternate,nus-meta-sheen 2.5s linear infinite!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-social-link{
+    position:relative!important;overflow:hidden!important;
+    min-height:37px!important;padding:7px 12px!important;
+    border-width:1px!important;border-radius:11px!important;
+    box-shadow:0 4px 10px rgba(22,55,78,.10)!important;
+    transition:transform .2s ease,box-shadow .2s ease!important;
+  }
+  .flow > .nus-mobile-meta-portal .youtube-social{
+    color:#c52222!important;border-color:rgba(218,42,42,.23)!important;
+    background:linear-gradient(135deg,#fff,#fff0ef)!important;
+  }
+  .flow > .nus-mobile-meta-portal .zalo-social{
+    color:#0869c7!important;border-color:rgba(8,119,232,.23)!important;
+    background:linear-gradient(135deg,#fff,#edf6ff)!important;
+  }
+  .flow > .nus-mobile-meta-portal .youtube-social svg{
+    fill:#e52d27!important;filter:drop-shadow(0 2px 3px rgba(229,45,39,.2));
+  }
+  .flow > .nus-mobile-meta-portal .zalo-social svg{
+    filter:drop-shadow(0 2px 3px rgba(8,119,232,.2));
+  }
+  .flow > .nus-mobile-meta-portal .nus-social-link svg{
+    animation:nus-meta-icon-bob 1.9s ease-in-out infinite!important;
+    transform-origin:center!important;
+  }
+  .flow > .nus-mobile-meta-portal .youtube-social svg{animation-delay:.25s!important}
+  .flow > .nus-mobile-meta-portal .zalo-social svg{animation-delay:.65s!important}
+  .flow > .nus-mobile-meta-portal .nus-social-link:active{
+    transform:scale(.96)!important;
+    box-shadow:0 2px 5px rgba(22,55,78,.12)!important;
+  }
+}
+
 </style>
 
 </head>
