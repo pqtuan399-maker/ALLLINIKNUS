@@ -1710,7 +1710,7 @@ html,body{width:100%;min-width:0;max-width:100%}
    content, with readable full-width cards and compact, content-driven spacing. */
 @media (max-width:760px){
   .embedded .shell,
-  .shell{width:calc(100% - 20px)!important;max-width:100%!important}
+  .shell{width:100%!important;max-width:100%!important;min-width:0!important}
   .embedded .events,
   .events{
     display:grid!important;
@@ -2796,8 +2796,7 @@ html,body{width:100%;min-width:0;max-width:100%}
       }
       if (totalReady && activeReady) {
         counterStatus.dataset.status = 'live';
-        counterStatus.textContent = 'Realtime • ' + presenceSessionCount +
-          ' phiên / ' + presenceUidCount + ' mã trình duyệt';
+        counterStatus.textContent = '';
       } else if (totalReady) {
         counterStatus.dataset.status = 'warning';
         counterStatus.textContent = 'Tổng lượt đã kết nối • số online chưa phản hồi';
@@ -2931,7 +2930,7 @@ html,body{width:100%;min-width:0;max-width:100%}
         activeCounter.title = sessionCount + ' phiên đang mở trên ' + uidCount + ' mã trình duyệt Firebase';
         activeReady = true;
         counterStatus.dataset.status = 'live';
-        counterStatus.textContent = 'Realtime • ' + sessionCount + ' phiên / ' + uidCount + ' mã trình duyệt';
+        counterStatus.textContent = '';
         updateCounterStatus();
       }, error => {
         activeCounter.textContent = '—';
