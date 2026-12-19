@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build a structured local calendar from the official Archdiocese of Hanoi pages."""
+"""Build the structured calendar from official TGP Hanoi monthly liturgy pages.
+
+The App Store listing identifies the companion mobile app and its user-facing
+features; it does not expose a machine-readable calendar feed. Calendar facts
+are therefore imported from the Archdiocese's own published monthly pages.
+"""
 from __future__ import annotations
 
 import calendar
