@@ -951,6 +951,30 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
+
+<style id="nus-fixed-brand-header">
+/* Keep the complete brand/title/verse block visible while content scrolls. */
+.panel>.hero{
+  position:sticky!important;
+  top:0!important;
+  z-index:60!important;
+  grid-row:1!important;
+  align-self:start!important;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  isolation:isolate;
+}
+@media(max-width:850px){
+  .panel>.hero{
+    position:sticky!important;
+    top:0!important;
+    z-index:60!important;
+    grid-row:1!important;
+  }
+}
+</style>
+
 </head>
   <body>
     <main class="app">
