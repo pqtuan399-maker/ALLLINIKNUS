@@ -1704,6 +1704,86 @@ html,body{width:100%;min-width:0;max-width:100%}
 .liturgical-detail-color-text,.liturgical-agenda-color{font-weight:850}
 </style>
 
+
+<style id="nus-mobile-compact-bottom-layout-v1">
+/* Mobile: keep access statistics and developer details after all event/calendar
+   content, with readable full-width cards and compact, content-driven spacing. */
+@media (max-width:760px){
+  .embedded .shell,
+  .shell{width:calc(100% - 20px)!important;max-width:100%!important}
+  .embedded .events,
+  .events{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-content:start;
+    gap:clamp(7px,2vw,11px)!important;
+    padding:0 0 max(8px,env(safe-area-inset-bottom))!important;
+  }
+  .events > .event,
+  .events > .liturgical-calendar{margin:0!important}
+  .events > #nus-bottom-meta{
+    grid-column:1/-1!important;
+    grid-row:auto!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:7px!important;
+    width:100%!important;
+    margin:2px 0 0!important;
+    order:999!important;
+  }
+  .events > #nus-bottom-meta > .nus-counter-card,
+  .events > #nus-bottom-meta > .nus-developer-card{
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    padding:10px 12px!important;
+    border-radius:12px!important;
+  }
+  .events > #nus-bottom-meta .nus-counter-title,
+  .events > #nus-bottom-meta .nus-developer-title{
+    margin-bottom:6px!important;
+    font-size:9px!important;
+    letter-spacing:.035em!important;
+  }
+  .events > #nus-bottom-meta .nus-counter-metrics{gap:6px!important}
+  .events > #nus-bottom-meta .nus-counter-metric{padding:6px 8px!important}
+  .events > #nus-bottom-meta .nus-counter-metric-label{font-size:8px!important}
+  .events > #nus-bottom-meta .nus-counter-value{font-size:19px!important}
+  .events > #nus-bottom-meta .nus-developer-name{
+    font-size:clamp(11px,3vw,13px)!important;
+    letter-spacing:0!important;
+    line-height:1.35!important;
+  }
+  .events > #nus-bottom-meta .nus-developer-social{
+    gap:6px!important;
+    margin-top:6px!important;
+  }
+  .events > #nus-bottom-meta .nus-social-link{
+    min-height:28px!important;
+    padding:5px 8px!important;
+    font-size:9px!important;
+    gap:5px!important;
+  }
+  .events > #nus-bottom-meta .nus-social-link svg{
+    width:14px!important;height:14px!important;flex-basis:14px!important;
+  }
+}
+@media (max-width:420px){
+  .embedded .events,.events{gap:7px!important}
+  .events > .event .event-content{padding:9px 10px!important}
+  .events > .liturgical-calendar .liturgical-content{padding:6px!important}
+  .events > #nus-bottom-meta > .nus-counter-card,
+  .events > #nus-bottom-meta > .nus-developer-card{padding:9px 10px!important}
+}
+/* Let the iframe's existing ResizeObserver/postMessage sizing follow its
+   actual content height; do not reserve a fixed empty viewport on phones. */
+@media (max-width:760px){
+  html,body{height:auto!important;min-height:0!important}
+  body{overflow-x:hidden!important;overflow-y:visible!important}
+  .embedded main.shell{padding-bottom:0!important}
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
