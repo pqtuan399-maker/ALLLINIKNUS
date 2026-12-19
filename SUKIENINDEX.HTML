@@ -2802,8 +2802,7 @@ html,body{width:100%;min-width:0;max-width:100%}
         counterStatus.textContent = 'Tổng lượt đã kết nối • số online chưa phản hồi';
       } else if (activeReady) {
         counterStatus.dataset.status = 'warning';
-        counterStatus.textContent = 'Online • ' + presenceSessionCount +
-          ' phiên / ' + presenceUidCount + ' mã trình duyệt • tổng lượt chưa phản hồi';
+        counterStatus.textContent = '';
       }
     }
 
