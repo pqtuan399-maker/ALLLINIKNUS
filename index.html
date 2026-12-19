@@ -646,6 +646,17 @@ html,body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
 /* Chỉ điện thoại ở chế độ dọc: đưa hai thẻ thống kê/nhà phát triển
    xuống dưới toàn bộ khu vực Thông tin & Sinh hoạt. PC không thay đổi. */
 @media screen and (max-width:600px) and (orientation:portrait){
+  .event-section{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;
+    padding:12px 13px 8px!important;
+    overflow:visible!important;
+  }
+  .event-section iframe{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    height:1px;min-height:0!important;max-height:none!important;
+    margin:0!important;border-radius:16px!important;
+  }
   .flow > .nus-mobile-meta-portal{
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
@@ -1395,6 +1406,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
               }
             });
             const mobilePortrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
+            if (mobilePortrait.matches) frame.style.height = '1px';
             let portaledMeta = null;
             function placeMetaForViewport() {
               try {
