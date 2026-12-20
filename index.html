@@ -1620,6 +1620,18 @@ html,body{width:100%;min-width:320px;max-width:100%}
   }
 }
 </style>
+
+<style id="nus-pc-pdf-background-v1">
+/* The artwork supplied in NUS.pdf is the full-page background on desktop only. */
+@media screen and (min-width:851px){
+  html,body{background-color:#eaf4f6!important;background-image:url("background-assets/NUS-background.webp")!important;background-position:center bottom!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+  body::before{display:none!important;animation:none!important}
+  .panel{background:rgba(248,251,252,.34)!important;backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important}
+  .panel::before,.panel::after{display:none!important}
+  .event-section{background:rgba(227,242,243,.22)!important}
+  .event-section iframe{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.54)!important}
+}
+</style>
 </head>
   <body>
     <main class="app">
@@ -1636,7 +1648,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=mobile-meta-20261219"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=calendar-removed-bg-20261220"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
