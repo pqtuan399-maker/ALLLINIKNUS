@@ -1573,6 +1573,53 @@ html,body{width:100%;min-width:320px;max-width:100%}
   }
 }
 </style>
+
+
+<style id="nus-ios-native-scroll-stability-v3">
+/* iPhone/iOS: keep exactly one native page scroller and remove scroll handoff
+   between html/body and the two stacked content sections. */
+@media screen and (max-width:850px){
+  html{
+    height:auto!important;min-height:100%!important;
+    overflow-x:clip!important;overflow-y:auto!important;
+    overscroll-behavior-x:none!important;overscroll-behavior-y:auto!important;
+    -webkit-overflow-scrolling:auto!important;
+  }
+  body{
+    position:relative!important;height:auto!important;min-height:100svh!important;
+    overflow-x:clip!important;overflow-y:visible!important;
+    overscroll-behavior-x:none!important;overscroll-behavior-y:auto!important;
+    -webkit-overflow-scrolling:auto!important;
+    touch-action:pan-y pinch-zoom!important;
+  }
+  .app,.panel{
+    height:auto!important;min-height:0!important;overflow:visible!important;
+    transform:none!important;contain:none!important;
+  }
+  .panel>.hero{
+    position:-webkit-sticky!important;position:sticky!important;
+    top:env(safe-area-inset-top,0px)!important;z-index:10000!important;
+    contain:none!important;transform:none!important;will-change:auto!important;
+  }
+  .event-section,.flow{
+    height:auto!important;min-height:0!important;
+    overflow-x:clip!important;overflow-y:visible!important;
+    overscroll-behavior: auto!important;
+    -webkit-overflow-scrolling:auto!important;
+    transform:none!important;will-change:auto!important;
+  }
+  .event-section iframe{
+    overflow:hidden!important;overscroll-behavior:none!important;
+    -webkit-overflow-scrolling:auto!important;
+  }
+}
+@media screen and (max-width:600px) and (orientation:portrait){
+  .flow > .nus-mobile-meta-portal .nus-counter-card,
+  .flow > .nus-mobile-meta-portal .nus-developer-card{
+    transform:none!important;will-change:auto!important;
+  }
+}
+</style>
 </head>
   <body>
     <main class="app">
