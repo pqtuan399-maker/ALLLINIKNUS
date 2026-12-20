@@ -1524,6 +1524,55 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
+
+<style id="nus-header-lock-final-v2">
+/* One pinned brand header across the complete page.
+   Desktop content scrolls in the two panes below the fixed grid header.
+   Mobile uses the document as its only vertical scroll container. */
+@media (min-width:851px){
+  html,body{overflow:hidden!important}
+  .panel{overflow:hidden!important}
+  .panel>.hero{
+    position:relative!important;
+    top:auto!important;
+    z-index:1000!important;
+    grid-row:1!important;
+    align-self:stretch!important;
+  }
+}
+@media (max-width:850px){
+  html{
+    height:auto!important;min-height:100%!important;
+    overflow-x:clip!important;overflow-y:visible!important;
+  }
+  body{
+    height:auto!important;min-height:100svh!important;
+    overflow-x:clip!important;overflow-y:visible!important;
+    overscroll-behavior-y:auto!important;
+  }
+  .app,.panel{
+    height:auto!important;min-height:100svh!important;
+    overflow:visible!important;
+  }
+  .panel>.hero{
+    position:-webkit-sticky!important;
+    position:sticky!important;
+    top:env(safe-area-inset-top,0px)!important;
+    z-index:10000!important;
+    flex:0 0 auto!important;
+    align-self:stretch!important;
+    width:100%!important;
+    margin:0!important;
+    contain:none!important;
+    background:linear-gradient(105deg,#102f49 0%,#174966 58%,#146c70 100%)!important;
+    box-shadow:0 5px 18px rgba(10,34,52,.24)!important;
+  }
+  .event-section,.flow{
+    overflow-x:clip!important;
+    overflow-y:visible!important;
+  }
+}
+</style>
 </head>
   <body>
     <main class="app">
