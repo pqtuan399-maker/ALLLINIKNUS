@@ -2197,7 +2197,7 @@ html.nus-desktop-zoom-layout .flow>.section-label.nus-cute-heading{
   margin:0 2px var(--nus-zoom-grid-gap,8px)!important;
   padding:3px 8px!important;
   overflow:visible!important;
-  font-size:calc(11px / var(--nus-desktop-scale,1))!important;
+  font-size:var(--nus-zoom-section-font-size,11px)!important;
 }
 html.nus-desktop-zoom-layout .flow>.section-label.nus-info-heading{
   margin-top:var(--nus-zoom-info-gap,9px)!important;
@@ -2209,9 +2209,9 @@ html.nus-desktop-zoom-layout .resource-grid{
 }
 html.nus-desktop-zoom-layout .meal-grid>.option,
 html.nus-desktop-zoom-layout .resource-grid>.option{
-  height:calc(82px / var(--nus-desktop-scale,1))!important;
-  min-height:calc(82px / var(--nus-desktop-scale,1))!important;
-  max-height:calc(82px / var(--nus-desktop-scale,1))!important;
+  height:var(--nus-zoom-card-height,82px)!important;
+  min-height:var(--nus-zoom-card-height,82px)!important;
+  max-height:var(--nus-zoom-card-height,82px)!important;
   grid-template-columns:var(--nus-zoom-icon-column,40px) minmax(0,1fr) var(--nus-zoom-arrow-column,18px)!important;
   gap:var(--nus-zoom-card-gap,6px)!important;
   padding:var(--nus-zoom-card-padding,6px)!important;
@@ -2226,7 +2226,7 @@ html.nus-desktop-zoom-layout .resource-grid>.option .icon-wrap{
 html.nus-desktop-zoom-layout .meal-grid>.option .app-icon,
 html.nus-desktop-zoom-layout .resource-grid>.option .app-icon{
   width:var(--nus-zoom-icon-image-size,32px)!important;
-  height:calc(var(--nus-zoom-icon-size,40px) * .82)!important;
+  height:var(--nus-zoom-icon-image-size,32px)!important;
   max-width:100%!important;
   max-height:100%!important;
 }
@@ -2791,7 +2791,15 @@ html.nus-desktop-zoom-layout .hero .logo{
         '--nus-zoom-footer-height',
         '--nus-zoom-section-height',
         '--nus-zoom-grid-gap',
-        '--nus-zoom-flow-padding'
+        '--nus-zoom-flow-padding',
+        '--nus-zoom-card-height',
+        '--nus-zoom-info-gap',
+        '--nus-zoom-section-font-size',
+        '--nus-zoom-header-title-size',
+        '--nus-zoom-header-subtitle-size',
+        '--nus-zoom-header-verse-size',
+        '--nus-zoom-header-logo-width',
+        '--nus-zoom-header-logo-height'
       ].forEach(name => root.style.removeProperty(name));
       return;
     }
@@ -2815,6 +2823,7 @@ html.nus-desktop-zoom-layout .hero .logo{
     root.style.setProperty('--nus-zoom-header-logo-height', (64 / scale) + 'px');
     root.style.setProperty('--nus-zoom-footer-height', (22 / scale) + 'px');
     root.style.setProperty('--nus-zoom-section-height', (38 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-section-font-size', (11 / scale) + 'px');
     root.style.setProperty('--nus-zoom-grid-gap', (8 / scale) + 'px');
     root.style.setProperty('--nus-zoom-flow-padding', (12 / scale) + 'px');
     root.classList.add('nus-desktop-zoom-layout');
