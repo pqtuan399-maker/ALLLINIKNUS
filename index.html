@@ -1808,9 +1808,9 @@ html,body{width:100%;min-width:320px;max-width:100%}
 </style>
 
 
-<style id="nus-architecture-ambient-glow-v1">
-/* Soft illumination drawn from the actual pencil details in the NUS background image.
-   No traced paths, fixed outlines, or visible guide strokes. */
+<style id="nus-architecture-ambient-glow-v2">
+/* Visible architectural illumination: use the real graphite detail in the original NUS artwork.
+   The effect is confined to the lower architectural illustration and remains below UI cards. */
 @media screen and (min-width:851px){
   .panel{position:relative!important;isolation:isolate!important}
   .panel > .nus-architecture-aura{
@@ -1823,8 +1823,8 @@ html,body{width:100%;min-width:320px;max-width:100%}
     overflow:hidden!important;
     pointer-events:none!important;
     user-select:none!important;
-    mix-blend-mode:screen;
-    opacity:.92;
+    opacity:1!important;
+    mix-blend-mode:screen!important;
   }
   .panel > .hero,
   .panel > .event-section,
@@ -1833,30 +1833,37 @@ html,body{width:100%;min-width:320px;max-width:100%}
     z-index:2!important;
   }
   .nus-architecture-light-field{
-    transform-box:fill-box;
+    opacity:.88;
     transform-origin:center;
-    opacity:.56;
-    animation:nus-architecture-light-breathe 10s ease-in-out infinite;
+    animation:nus-architecture-light-breathe 8.5s ease-in-out infinite!important;
   }
   .nus-architecture-light-details{
-    opacity:.72;
-    animation:nus-architecture-detail-breathe 13s ease-in-out infinite;
+    opacity:.96!important;
+    animation:nus-architecture-detail-breathe 7.5s ease-in-out infinite!important;
   }
   @keyframes nus-architecture-light-breathe{
-    0%,100%{opacity:.38;transform:scale(.985)}
-    50%{opacity:.72;transform:scale(1.025)}
+    0%,100%{opacity:.62;transform:scale(.995)}
+    50%{opacity:1;transform:scale(1.012)}
   }
   @keyframes nus-architecture-detail-breathe{
-    0%,100%{opacity:.48}
-    52%{opacity:.86}
+    0%,100%{opacity:.68}
+    50%{opacity:1}
   }
 }
 @media screen and (max-width:850px){
   .nus-architecture-aura{display:none!important}
 }
+html.nus-desktop-zoom-layout .nus-architecture-aura{
+  display:block!important;
+  opacity:1!important;
+}
 @media(prefers-reduced-motion:reduce){
   .nus-architecture-light-field,
-  .nus-architecture-light-details{animation:none!important;opacity:.42!important;transform:none!important}
+  .nus-architecture-light-details{
+    animation:none!important;
+    opacity:.9!important;
+    transform:none!important;
+  }
 }
 </style>
 <style id="nus-desktop-zoom-stable-v1">
@@ -2238,7 +2245,7 @@ html.nus-desktop-zoom-layout canvas{max-width:100%}
   <body>
     <main class="app">
       <section class="panel">
-        <svg class="nus-architecture-aura" viewBox="0 20 1908 1051" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <svg class="nus-architecture-aura" viewBox="0 0 1908 1071" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <defs>
     <!-- Diffuse pearl-blue and warm ivory illumination over the building mass. -->
     <radialGradient id="nus-architecture-cool-aura">
@@ -2255,16 +2262,16 @@ html.nus-desktop-zoom-layout canvas{max-width:100%}
     <!-- Pick up the genuine pencil details in the original NUS artwork and turn them into soft light. -->
     <filter id="nus-architecture-pencil-glow" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
       <feColorMatrix in="SourceGraphic" type="matrix" result="pencil-light" values="
-        0 0 0 0 .73
+        0 0 0 0 .76
         0 0 0 0 .91
-        0 0 0 0 .95
-        -.78 -.78 -.78 0 2.08"/>
-      <feGaussianBlur in="pencil-light" stdDeviation="7.5" result="soft-halo"/>
+        0 0 0 0 .98
+        -1.05 -1.05 -1.05 0 3.0"/>
+      <feGaussianBlur in="pencil-light" stdDeviation="5.8" result="soft-halo"/>
       <feComponentTransfer in="soft-halo" result="soft-halo-opacity">
-        <feFuncA type="linear" slope=".58"/>
+        <feFuncA type="linear" slope=".84"/>
       </feComponentTransfer>
       <feComponentTransfer in="pencil-light" result="detail-opacity">
-        <feFuncA type="linear" slope=".22"/>
+        <feFuncA type="linear" slope=".42"/>
       </feComponentTransfer>
       <feMerge>
         <feMergeNode in="soft-halo-opacity"/>
@@ -2274,7 +2281,7 @@ html.nus-desktop-zoom-layout canvas{max-width:100%}
 
     <!-- Keep the effect within the architectural illustration area, not the page header or cards. -->
     <clipPath id="nus-architecture-detail-clip">
-      <rect x="-8" y="500" width="1535" height="535" rx="22"/>
+      <rect x="-8" y="475" width="1924" height="596" rx="18"/>
     </clipPath>
   </defs>
 
@@ -2290,7 +2297,7 @@ html.nus-desktop-zoom-layout canvas{max-width:100%}
   <g class="nus-architecture-light-details" clip-path="url(#nus-architecture-detail-clip)">
     <image
       href="background-assets/NUS-background-original.png?v=20261221"
-      x="0" y="20" width="1908" height="1051"
+      x="0" y="0" width="1908" height="1071"
       preserveAspectRatio="xMidYMax slice"
       filter="url(#nus-architecture-pencil-glow)"
     />
