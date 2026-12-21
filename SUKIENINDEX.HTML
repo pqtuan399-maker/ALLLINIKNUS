@@ -339,7 +339,7 @@
 <style id="nus-physical-display-responsive-v2">/* Event/calendar iframe scales from its available viewport, not nominal inches. */
 :root{--nus-event-gutter:clamp(8px,1.2vw,22px)}html,body{width:100%;min-width:0;max-width:100%}.shell{width:min(100%,1120px);max-width:100%;margin-inline:auto}.events{width:100%;min-width:0;gap:clamp(9px,1vw,18px)}.event,.nus-counter-card,.nus-developer-card{min-width:0;max-width:100%}.event-image-frame{width:100%;aspect-ratio:16/9;min-width:0;overflow:hidden}.event-image-frame>.event-image{width:100%;height:100%;object-fit:contain;object-position:center}.event-content{min-width:0}.event-title{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}.nus-bottom-meta{min-width:0}.nus-counter-card,.nus-developer-card{min-width:0;overflow:hidden}.nus-counter-title,.nus-developer-title{min-width:0;line-height:1.25;overflow-wrap:anywhere}.nus-counter-metrics{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}.nus-counter-metric{min-width:0;overflow:hidden}.nus-counter-metric-label{font-size:clamp(7px,.48vw,9px);line-height:1.2;overflow-wrap:anywhere}.nus-developer-name{max-width:100%;font-size:clamp(8px,.58vw,12px);line-height:1.3;overflow-wrap:anywhere}.nus-developer-social{min-width:0;flex-wrap:wrap}.nus-social-link{max-width:100%;font-size:clamp(7px,.52vw,10px)}
 /* 320–480: compact mobile event layout. */
-@media(max-width:480px){.shell{width:calc(100% - 16px)}.embedded .shell{width:100%}.events{gap:8px}.event{border-radius:12px}.event-content{padding:10px}.event-title{white-space:normal;transform:none!important;width:100%!important;font-size:clamp(13px,4vw,18px)!important}.nus-bottom-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nus-counter-card,.nus-developer-card{padding:7px 6px;min-height:96px}.nus-counter-title,.nus-developer-title{font-size:clamp(7px,1.7vw,8px)}.nus-counter-metric-label{font-size:clamp(5.5px,1.35vw,6.5px)}.nus-developer-name{font-size:clamp(6px,1.55vw,7.5px)}.nus-social-link{font-size:clamp(5px,1.35vw,6.5px);padding:3px 4px}
+@media(max-width:480px){.shell{width:calc(100% - 16px)}.embedded .shell{width:100%}.events{gap:8px}.event{border-radius:12px}.event-content{padding:10px}.event-title{white-space:normal;transform:translateX(1%)!important;width:100%!important;font-size:clamp(13px,4vw,18px)!important}.nus-bottom-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nus-counter-card,.nus-developer-card{padding:7px 6px;min-height:96px}.nus-counter-title,.nus-developer-title{font-size:clamp(7px,1.7vw,8px)}.nus-counter-metric-label{font-size:clamp(5.5px,1.35vw,6.5px)}.nus-developer-name{font-size:clamp(6px,1.55vw,7.5px)}.nus-social-link{font-size:clamp(5px,1.35vw,6.5px);padding:3px 4px}
 }
 @media(max-width:350px){.nus-bottom-meta{grid-template-columns:1fr 1fr}.nus-counter-card,.nus-developer-card{padding:6px 5px}
 }
@@ -900,9 +900,9 @@
 .nus-developer-title .nus-developer-profile-icon{
   display:block!important;
   box-sizing:border-box!important;
-  width:76.5%!important;height:76.5%!important;
+  width:84.15%!important;height:84.15%!important;
   min-width:0!important;min-height:0!important;
-  max-width:76.5%!important;max-height:76.5%!important;
+  max-width:84.15%!important;max-height:84.15%!important;
   margin:0!important;padding:0!important;
   object-fit:cover!important;
   object-position:50% 50%!important;
