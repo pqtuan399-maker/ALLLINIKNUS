@@ -2323,9 +2323,8 @@ html.nus-desktop-zoom-layout .hero .logo{
   height:var(--nus-zoom-header-logo-height,64px)!important;
 }
 </style>
-<style id="nus-ios-card-magnify-hover-v1">
-/* Desktop pointer hover: iOS-like card lift and magnification.
-   Transforms do not change grid dimensions, so neighboring cards stay in place. */
+<style id="nus-ios-card-magnify-hover-v2">
+/* Refined iOS-inspired hover: restrained lift, gentle scale, soft depth. */
 @media (hover:hover) and (pointer:fine){
   .meal-grid>.option,
   .resource-grid>.option{
@@ -2334,72 +2333,75 @@ html.nus-desktop-zoom-layout .hero .logo{
     z-index:1!important;
     will-change:transform,box-shadow!important;
     transition:
-      transform .32s cubic-bezier(.2,.75,.25,1.22),
-      box-shadow .32s cubic-bezier(.2,.75,.25,1),
-      border-color .28s ease,
-      filter .28s ease!important;
+      transform .48s cubic-bezier(.22,.61,.36,1),
+      box-shadow .48s cubic-bezier(.22,.61,.36,1),
+      border-color .42s ease,
+      filter .42s ease!important;
   }
 
   .meal-grid>.option:hover,
   .resource-grid>.option:hover{
-    z-index:30!important;
-    transform:translateY(-7px) scale(1.045)!important;
-    border-color:var(--card-border-hover,var(--card-accent,#078b83))!important;
+    z-index:8!important;
+    transform:translateY(-3px) scale(1.016)!important;
+    border-color:color-mix(in srgb,var(--card-accent,#078b83) 42%,white)!important;
     box-shadow:
-      0 20px 34px rgba(15,42,59,.19),
-      0 7px 15px rgba(15,42,59,.10),
-      0 0 0 1px color-mix(in srgb,var(--card-accent,#078b83) 24%,transparent),
-      0 0 22px color-mix(in srgb,var(--card-glow,rgba(7,139,131,.18)) 78%,transparent),
+      0 10px 22px rgba(15,42,59,.105),
+      0 3px 8px rgba(15,42,59,.045),
+      0 0 0 1px color-mix(in srgb,var(--card-accent,#078b83) 10%,transparent),
       inset 0 1px 0 rgba(255,255,255,.98)!important;
-    filter:saturate(1.035);
+    filter:saturate(1.015);
   }
 
   .meal-grid>.option:hover::before,
   .resource-grid>.option:hover::before{
-    opacity:.82!important;
+    opacity:.42!important;
   }
 
   .meal-grid>.option:hover::after,
   .resource-grid>.option:hover::after{
-    top:7%!important;
-    bottom:7%!important;
-    width:5px!important;
-    opacity:1!important;
-    box-shadow:0 0 12px var(--card-glow,rgba(7,139,131,.2))!important;
+    top:12%!important;
+    bottom:12%!important;
+    width:4px!important;
+    opacity:.95!important;
+    box-shadow:0 0 7px color-mix(in srgb,var(--card-glow,rgba(7,139,131,.16)) 65%,transparent)!important;
+    transition:top .48s cubic-bezier(.22,.61,.36,1),bottom .48s cubic-bezier(.22,.61,.36,1),box-shadow .48s ease!important;
   }
 
   .meal-grid>.option:hover .app-icon,
   .resource-grid>.option:hover .app-icon{
-    transform:translateY(-2px) scale(1.12)!important;
-    filter:saturate(1.16) drop-shadow(0 7px 9px rgba(18,45,64,.18))!important;
+    transform:translateY(-1px) scale(1.035)!important;
+    filter:saturate(1.045) drop-shadow(0 3px 5px rgba(18,45,64,.10))!important;
+    transition:transform .48s cubic-bezier(.22,.61,.36,1),filter .48s ease!important;
   }
 
   .meal-grid>.option:hover .halo,
   .resource-grid>.option:hover .halo{
-    opacity:.82!important;
-    filter:blur(7px)!important;
+    opacity:.62!important;
+    filter:blur(6px)!important;
+    transition:opacity .48s ease,filter .48s ease!important;
   }
 
   .meal-grid>.option:hover .arrow,
   .resource-grid>.option:hover .arrow{
-    transform:translateX(3px)!important;
-    background:rgba(255,255,255,.96)!important;
+    transform:translateX(1.5px)!important;
+    background:rgba(255,255,255,.94)!important;
     color:var(--card-accent,#078b83)!important;
-    box-shadow:0 2px 8px rgba(17,42,58,.11)!important;
+    box-shadow:0 1px 5px rgba(17,42,58,.07)!important;
+    transition:transform .42s ease,background .42s ease,color .42s ease,box-shadow .42s ease!important;
   }
 
   .meal-grid>.option:focus-visible,
   .resource-grid>.option:focus-visible{
-    z-index:30!important;
-    transform:translateY(-5px) scale(1.025)!important;
-    outline:2px solid var(--card-accent,#078b83)!important;
+    z-index:8!important;
+    transform:translateY(-2px) scale(1.008)!important;
+    outline:2px solid color-mix(in srgb,var(--card-accent,#078b83) 55%,white)!important;
     outline-offset:3px!important;
   }
 
   .meal-grid>.option:active,
   .resource-grid>.option:active{
-    transform:translateY(-2px) scale(1.015)!important;
-    transition-duration:.1s!important;
+    transform:translateY(-1px) scale(1.006)!important;
+    transition-duration:.16s!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
