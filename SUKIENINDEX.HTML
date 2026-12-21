@@ -1857,7 +1857,8 @@
     const img = document.createElement('img');
     img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128';
     img.alt = '';
-    img.loading = 'lazy';
+    img.loading = 'eager';
+    img.referrerPolicy = 'no-referrer';
     img.onerror = () => { mark.textContent = fallback; };
     mark.textContent = '';
     mark.appendChild(img);
