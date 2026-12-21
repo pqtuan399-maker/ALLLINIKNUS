@@ -1649,7 +1649,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
-<style id="nus-meal-resource-text-marquee-v3">
+<style id="nus-meal-resource-text-marquee-v4">
 /* Giữ hai bảng tiêu đề; chỉ chạy dòng chữ liên tục từ trái sang phải. */
 .flow > .section-label{
   --nus-section-accent:#078b83;
@@ -1686,7 +1686,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 .nus-section-label-marquee{
   display:block;flex:0 0 auto;width:max-content;max-width:none;
-  padding-right:clamp(52px,8vw,108px);
+  padding-right:var(--nus-marquee-gap,100vw);
   white-space:nowrap;text-align:left;
 }
 @keyframes nus-section-text-loop-right{
@@ -1721,7 +1721,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
-<script id="nus-section-marquee-speed-v1">
+<script id="nus-section-marquee-speed-v2">
 (() => {
   const setup = () => {
     const viewports = document.querySelectorAll('.nus-section-label-viewport');
@@ -1730,26 +1730,32 @@ html,body{width:100%;min-width:320px;max-width:100%}
       const firstCopy = track && track.firstElementChild;
       const viewportWidth = viewport.clientWidth;
       if (!track || !firstCopy || !viewportWidth) return;
+
+      // Tạo khoảng cách bằng đúng chiều rộng khung chạy.
+      // Như vậy hai cụm chữ không xuất hiện đồng thời trong khung.
+      firstCopy.style.setProperty('--nus-marquee-gap', viewportWidth + 'px');
       const loopDistance = firstCopy.getBoundingClientRect().width;
-      // Bản cũ đi 2 lần chiều rộng khung trong 9 giây.
-      // Giữ đúng một nửa vận tốc pixel, nhưng lặp liền mạch không có khoảng trống.
+
+      // Nửa vận tốc cũ: 9 giây cho mỗi chiều rộng khung.
+      // Một chu kỳ mới đi đúng một khoảng lặp (chữ + chiều rộng khung).
       const duration = 9 * loopDistance / viewportWidth;
       track.style.setProperty('--nus-marquee-duration', Math.max(2, duration).toFixed(2) + 's');
     };
+
     viewports.forEach(viewport => {
       update(viewport);
       if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(() => update(viewport));
         observer.observe(viewport);
-        const firstCopy = viewport.querySelector('.nus-section-label-marquee');
-        if (firstCopy) observer.observe(firstCopy);
       }
     });
+
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => viewports.forEach(update));
     }
     window.addEventListener('resize', () => viewports.forEach(update), {passive:true});
   };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setup, {once:true});
   } else setup();
