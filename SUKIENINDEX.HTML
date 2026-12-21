@@ -881,22 +881,35 @@
 }
 </style>
 <style id="nus-developer-profile-icon-v1">
-.nus-developer-title .nus-developer-profile-icon{
-  display:block!important;
+.nus-developer-title .nus-developer-avatar-frame{
+  display:inline-grid!important;
+  place-items:center!important;
   align-self:center!important;
-  vertical-align:middle!important;
   box-sizing:border-box!important;
   width:28px!important;height:28px!important;
   min-width:28px!important;min-height:28px!important;
   max-width:28px!important;max-height:28px!important;
   flex:0 0 28px!important;
   margin:0!important;padding:0!important;
-  object-fit:cover!important;
-  object-position:50% 50%!important;
   border:1px solid rgba(36,72,93,.22)!important;
   border-radius:50%!important;
-  background:#eaf0f2!important;
+  background:#e7e6e4!important;
   box-shadow:0 1px 4px rgba(23,61,92,.15)!important;
+  overflow:hidden!important;
+}
+.nus-developer-title .nus-developer-profile-icon{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:85%!important;height:85%!important;
+  min-width:0!important;min-height:0!important;
+  max-width:85%!important;max-height:85%!important;
+  margin:0!important;padding:0!important;
+  object-fit:cover!important;
+  object-position:50% 50%!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
   image-rendering:auto!important;
   transform:none!important;
   animation:none!important;
@@ -942,7 +955,7 @@
       </div>
       <div class="nus-developer-card">
         <div class="nus-developer-title">
-          <img class="nus-developer-profile-icon" src="https://pqtuan399-maker.github.io/ALLLINIKNUS/background-assets/developer-profile-icon.jpg?v=3d06ea9" alt="Ảnh khuôn mặt nhà phát triển" width="28" height="28">
+          <span class="nus-developer-avatar-frame" role="img" aria-label="Ảnh khuôn mặt nhà phát triển"><img class="nus-developer-profile-icon" src="https://pqtuan399-maker.github.io/ALLLINIKNUS/background-assets/developer-profile-icon.jpg?v=84d139c" alt="" width="24" height="24"></span>
           NHÀ PHÁT TRIỂN
         </div>
         <div class="nus-developer-identity">
