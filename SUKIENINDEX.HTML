@@ -662,6 +662,21 @@
   .embedded .event-title{font-size:23px!important;line-height:1.3!important}
 }
 </style>
+
+<style id="nus-monthly-topic-single-line-v1">
+/* Keep monthly theme titles on one line; JavaScript calculates the best fitting size. */
+.embedded .events>.event .event-title{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  text-wrap:nowrap!important;
+  line-height:1.2!important;
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -757,9 +772,7 @@
       if (content) el.textContent = content;
       return el;
     }
-    // Cỡ chữ thích ứng với cả độ dài nội dung và chiều rộng màn hình.
-    // Tiêu đề ngắn được hiển thị lớn; tiêu đề dài tự giảm vừa đủ và xuống dòng,
-    // không bị bóp ngang hoặc thu nhỏ xuống mức khó đọc.
+    // Tiêu đề ngắn hiển thị lớn; tiêu đề dài tự giảm cỡ chữ để nằm trên đúng một dòng.
     const fitCanvas = document.createElement('canvas');
     const fitContext = fitCanvas.getContext('2d');
     function fitEventTitle(title) {
@@ -769,25 +782,38 @@
 
       title.style.width = '100%';
       title.style.transform = 'none';
-      title.style.whiteSpace = 'normal';
+      title.style.whiteSpace = 'nowrap';
 
       const isMobile = window.matchMedia('(max-width:480px)').matches;
-      const minSize = isMobile ? 20 : 22;
       const maxSize = Math.min(isMobile ? 30 : 36,
-        Math.max(minSize, available * (isMobile ? 0.075 : 0.04)));
+        Math.max(isMobile ? 22 : 24, available * (isMobile ? 0.085 : 0.045)));
+      const minSize = isMobile ? 12 : 15;
       const computed = window.getComputedStyle(title);
       const family = computed.fontFamily || 'Arial, sans-serif';
       const weight = computed.fontWeight || '900';
       const value = title.textContent.trim();
-      const targetWidth = available * 2.25;
 
-      let size = maxSize;
-      fitContext.font = weight + ' ' + size + 'px ' + family;
-      while (size > minSize && fitContext.measureText(value).width > targetWidth) {
-        size = Math.max(minSize, size - 0.5);
+      const measureAt = size => {
         fitContext.font = weight + ' ' + size + 'px ' + family;
+        return fitContext.measureText(value).width;
+      };
+
+      // Binary search for the largest font size that fits the full text on one line.
+      let low = minSize;
+      let high = maxSize;
+      for (let n = 0; n < 12; n++) {
+        const mid = (low + high) / 2;
+        if (measureAt(mid) <= available) low = mid;
+        else high = mid;
       }
+      let size = low;
+
+      // Very long titles on narrow phones: preserve one line as a last resort.
+      const measured = measureAt(size);
+      const scale = measured > available ? Math.max(0.62, available / measured) : 1;
       title.style.setProperty('font-size', size + 'px', 'important');
+      title.style.transform = scale < 1 ? 'scaleX(' + scale + ')' : 'none';
+      title.style.transformOrigin = 'left center';
     }
 
     for (const event of EVENTS) {
