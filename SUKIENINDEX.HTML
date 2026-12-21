@@ -763,6 +763,24 @@
   letter-spacing:.045em;line-height:1.35;
 }
 .nus-donate-payment-fields{display:grid;gap:9px}
+.nus-donate-bank-picker{margin-top:11px}
+.nus-donate-bank-label{margin:0 0 8px;color:#617986;font-size:10px;font-weight:850;line-height:1.4}
+.nus-donate-bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nus-donate-bank-button{
+  display:flex;align-items:center;gap:7px;min-width:0;min-height:43px;padding:6px 7px;
+  border:1px solid #d8e4e9;border-radius:11px;background:#fff;color:#24485d;
+  font:inherit;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.nus-donate-bank-button:hover{transform:translateY(-2px);border-color:#0a9b90;background:#f4fbfa;box-shadow:0 5px 13px rgba(18,72,86,.09)}
+.nus-donate-bank-button:active{transform:translateY(0) scale(.98)}
+.nus-donate-bank-mark{
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:30px;padding:2px;
+  border-radius:8px;background:#edf4f6;color:#1b5368;font-size:8px;font-weight:950;line-height:1.05;text-align:center;
+}
+.nus-donate-bank-name{min-width:0;font-size:9px;font-weight:850;line-height:1.2;overflow-wrap:anywhere}
+@media(max-width:480px){.nus-donate-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nus-donate-bank-button{min-height:42px;padding:6px}.nus-donate-bank-mark{flex-basis:32px;width:32px;height:29px}.nus-donate-bank-name{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.nus-donate-bank-button{transition:none}}
+
 .nus-donate-payment-field{display:grid;gap:5px;min-width:0}
 .nus-donate-payment-field label{
   color:#617986;font-size:10px;font-weight:850;
@@ -1640,51 +1658,49 @@
       <p class="nus-donate-payment-title">CHUYỂN KHOẢN TỪ ỨNG DỤNG NGÂN HÀNG</p>
       <div class="nus-donate-payment-fields">
         <div class="nus-donate-payment-field">
-          <label for="nus-donate-bank-app">Chọn ứng dụng ngân hàng của bạn</label>
-          <select id="nus-donate-bank-app" name="bank-app">
-            <option value="">— Chọn ngân hàng / ứng dụng —</option>
-          <option value="icb" data-autofill="1">VietinBank iPay · tự điền thông tin</option>
-          <option value="bidv" data-autofill="1">BIDV SmartBanking · tự điền thông tin</option>
-          <option value="ocb" data-autofill="1">OCB OMNI · tự điền thông tin</option>
-          <option value="acb" data-autofill="1">ACB ONE · tự điền thông tin</option>
-          <option value="mb" data-autofill="1">MB Bank · tự điền thông tin</option>
-          <option value="vcb" data-autofill="0">VCB Digibank</option>
-          <option value="tcb" data-autofill="0">Techcombank Mobile</option>
-          <option value="vpb" data-autofill="0">VPBank NEO</option>
-          <option value="vib-2" data-autofill="0">MyVIB</option>
-          <option value="shb" data-autofill="0">SHB SAHA</option>
-          <option value="lpb" data-autofill="0">LPBank</option>
-          <option value="seab" data-autofill="0">SeAMobile</option>
-          <option value="scb" data-autofill="0">SCB Mobile Banking</option>
-          <option value="cake" data-autofill="0">CAKE</option>
-          <option value="hdb" data-autofill="0">HDBank</option>
-          <option value="vba" data-autofill="0">Agribank Plus</option>
-          <option value="tpb" data-autofill="0">TPBank Mobile</option>
-          <option value="timo" data-autofill="0">Timo</option>
-          <option value="shbvn" data-autofill="0">Shinhan SOL Việt Nam</option>
-          <option value="abb" data-autofill="0">ABBank</option>
-          <option value="eib" data-autofill="0">Eximbank EDigi</option>
-          <option value="coopbank" data-autofill="0">Co-opBank Mobile Banking</option>
-          <option value="pvcb" data-autofill="0">PVConnect</option>
-          <option value="wvn" data-autofill="0">Woori WON Vietnam</option>
-          <option value="klb" data-autofill="0">KienlongBank Plus</option>
-          <option value="bvb" data-autofill="0">BAOVIET Smart</option>
-          <option value="vab" data-autofill="0">Vietbank Digital Plus</option>
-          <option value="ncb" data-autofill="0">NCB iziMobile</option>
-          <option value="acb-biz" data-autofill="0">ACB ONE Biz</option>
-          <option value="mbv" data-autofill="0">MBV Bank</option>
-          <option value="pbvn" data-autofill="0">PB engage VN</option>
-          <option value="sgicb" data-autofill="0">SAIGONBANK Smart Banking</option>
-          <option value="cimb" data-autofill="0">OCTO by CIMB Vietnam</option>
-          </select>
-        </div>
-        <div class="nus-donate-payment-field">
-          <label for="nus-donate-amount">Số tiền muốn ủng hộ (VNĐ)</label>
+          <label for="nus-donate-amount">1. Nhập số tiền muốn ủng hộ (VNĐ)</label>
           <input id="nus-donate-amount" name="amount" type="number" inputmode="numeric" min="1000" step="1000" placeholder="Ví dụ: 50000" autocomplete="off">
         </div>
       </div>
-      <button class="nus-donate-open-app" type="button" id="nus-donate-open-app">↗ CHUYỂN KHOẢN / ỦNG HỘ</button>
-      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Chọn ngân hàng của bạn (ngân hàng người gửi) và nhập số tiền. Sau đó ứng dụng ngân hàng bạn đã chọn sẽ được mở để kiểm tra và xác nhận giao dịch.</p>
+      <div class="nus-donate-bank-picker">
+        <p class="nus-donate-bank-label">2. Chạm vào ngân hàng bạn đang sử dụng để mở ứng dụng</p>
+        <div class="nus-donate-bank-grid">
+          <button class="nus-donate-bank-button" type="button" data-bank-app="icb" data-autofill="1" aria-label="Mở ứng dụng VietinBank"><span class="nus-donate-bank-mark">VIETINBANK</span><span class="nus-donate-bank-name">VietinBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="bidv" data-autofill="1" aria-label="Mở ứng dụng BIDV"><span class="nus-donate-bank-mark">BIDV</span><span class="nus-donate-bank-name">BIDV</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="ocb" data-autofill="1" aria-label="Mở ứng dụng OCB"><span class="nus-donate-bank-mark">OCB</span><span class="nus-donate-bank-name">OCB</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="acb" data-autofill="1" aria-label="Mở ứng dụng ACB"><span class="nus-donate-bank-mark">ACB</span><span class="nus-donate-bank-name">ACB</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="mb" data-autofill="1" aria-label="Mở ứng dụng MB Bank"><span class="nus-donate-bank-mark">MB</span><span class="nus-donate-bank-name">MB Bank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="vcb" data-autofill="0" aria-label="Mở ứng dụng Vietcombank"><span class="nus-donate-bank-mark">VCB</span><span class="nus-donate-bank-name">Vietcombank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="tcb" data-autofill="0" aria-label="Mở ứng dụng Techcombank"><span class="nus-donate-bank-mark">TCB</span><span class="nus-donate-bank-name">Techcombank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="vpb" data-autofill="0" aria-label="Mở ứng dụng VPBank"><span class="nus-donate-bank-mark">VPB</span><span class="nus-donate-bank-name">VPBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="vib-2" data-autofill="0" aria-label="Mở ứng dụng VIB"><span class="nus-donate-bank-mark">VIB</span><span class="nus-donate-bank-name">VIB</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="shb" data-autofill="0" aria-label="Mở ứng dụng SHB"><span class="nus-donate-bank-mark">SHB</span><span class="nus-donate-bank-name">SHB</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="lpb" data-autofill="0" aria-label="Mở ứng dụng LPBank"><span class="nus-donate-bank-mark">LPB</span><span class="nus-donate-bank-name">LPBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="seab" data-autofill="0" aria-label="Mở ứng dụng SeABank"><span class="nus-donate-bank-mark">SEA</span><span class="nus-donate-bank-name">SeABank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="scb" data-autofill="0" aria-label="Mở ứng dụng SCB"><span class="nus-donate-bank-mark">SCB</span><span class="nus-donate-bank-name">SCB</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="cake" data-autofill="0" aria-label="Mở ứng dụng CAKE"><span class="nus-donate-bank-mark">CAKE</span><span class="nus-donate-bank-name">CAKE</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="hdb" data-autofill="0" aria-label="Mở ứng dụng HDBank"><span class="nus-donate-bank-mark">HDB</span><span class="nus-donate-bank-name">HDBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="vba" data-autofill="0" aria-label="Mở ứng dụng Agribank"><span class="nus-donate-bank-mark">AGR</span><span class="nus-donate-bank-name">Agribank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="tpb" data-autofill="0" aria-label="Mở ứng dụng TPBank"><span class="nus-donate-bank-mark">TPB</span><span class="nus-donate-bank-name">TPBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="timo" data-autofill="0" aria-label="Mở ứng dụng Timo"><span class="nus-donate-bank-mark">TIMO</span><span class="nus-donate-bank-name">Timo</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="shbvn" data-autofill="0" aria-label="Mở ứng dụng Shinhan SOL"><span class="nus-donate-bank-mark">SHINHAN</span><span class="nus-donate-bank-name">Shinhan SOL</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="abb" data-autofill="0" aria-label="Mở ứng dụng ABBank"><span class="nus-donate-bank-mark">ABB</span><span class="nus-donate-bank-name">ABBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="eib" data-autofill="0" aria-label="Mở ứng dụng Eximbank"><span class="nus-donate-bank-mark">EIB</span><span class="nus-donate-bank-name">Eximbank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="coopbank" data-autofill="0" aria-label="Mở ứng dụng Co-opBank"><span class="nus-donate-bank-mark">CO-OP</span><span class="nus-donate-bank-name">Co-opBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="pvcb" data-autofill="0" aria-label="Mở ứng dụng PVcomBank"><span class="nus-donate-bank-mark">PV</span><span class="nus-donate-bank-name">PVcomBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="wvn" data-autofill="0" aria-label="Mở ứng dụng Woori Bank"><span class="nus-donate-bank-mark">WOORI</span><span class="nus-donate-bank-name">Woori Bank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="klb" data-autofill="0" aria-label="Mở ứng dụng KienlongBank"><span class="nus-donate-bank-mark">KLB</span><span class="nus-donate-bank-name">KienlongBank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="bvb" data-autofill="0" aria-label="Mở ứng dụng BAOVIET Bank"><span class="nus-donate-bank-mark">BVB</span><span class="nus-donate-bank-name">BAOVIET Bank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="vab" data-autofill="0" aria-label="Mở ứng dụng VietABank"><span class="nus-donate-bank-mark">VAB</span><span class="nus-donate-bank-name">VietABank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="ncb" data-autofill="0" aria-label="Mở ứng dụng NCB"><span class="nus-donate-bank-mark">NCB</span><span class="nus-donate-bank-name">NCB</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="acb-biz" data-autofill="0" aria-label="Mở ứng dụng ACB ONE Biz"><span class="nus-donate-bank-mark">ACB BIZ</span><span class="nus-donate-bank-name">ACB ONE Biz</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="mbv" data-autofill="0" aria-label="Mở ứng dụng MBV Bank"><span class="nus-donate-bank-mark">MBV</span><span class="nus-donate-bank-name">MBV Bank</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="pbvn" data-autofill="0" aria-label="Mở ứng dụng Public Bank Vietnam"><span class="nus-donate-bank-mark">PBVN</span><span class="nus-donate-bank-name">Public Bank Vietnam</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="sgicb" data-autofill="0" aria-label="Mở ứng dụng SAIGONBANK"><span class="nus-donate-bank-mark">SGB</span><span class="nus-donate-bank-name">SAIGONBANK</span></button>
+          <button class="nus-donate-bank-button" type="button" data-bank-app="cimb" data-autofill="0" aria-label="Mở ứng dụng CIMB"><span class="nus-donate-bank-mark">CIMB</span><span class="nus-donate-bank-name">CIMB</span></button>
+        </div>
+      </div>
+      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Nhập số tiền, sau đó nhấn trực tiếp vào ngân hàng của bạn. Ứng dụng được chọn sẽ mở để bạn kiểm tra và xác nhận giao dịch.</p>
     </div>
     </div>
     <p class="nus-donate-foot">Mở ứng dụng ngân hàng và quét mã QR để chuyển khoản. Vui lòng kiểm tra thông tin người nhận trước khi xác nhận.</p>
@@ -1696,9 +1712,8 @@
   const openButton = document.getElementById('nus-donate-open');
   const closeButton = document.getElementById('nus-donate-close');
   const copyButton = document.getElementById('nus-donate-copy');
-  const bankSelect = document.getElementById('nus-donate-bank-app');
   const amountInput = document.getElementById('nus-donate-amount');
-  const openBankButton = document.getElementById('nus-donate-open-app');
+  const bankButtons = Array.from(dialog.querySelectorAll('[data-bank-app]'));
   const paymentHint = document.getElementById('nus-donate-payment-hint');
   const account = '0845507399';
   const transferNote = 'UNG HO FRANCISCO JAVIER PHAT TRIEN WEB APP';
@@ -1739,45 +1754,36 @@
     window.setTimeout(() => { copyButton.textContent = 'SAO CHÉP'; }, 1800);
   });
 
-  if (openBankButton && bankSelect && amountInput && paymentHint) {
-    openBankButton.addEventListener('click', () => {
-      const app = bankSelect.value;
-      const amount = Number(amountInput.value);
-      if (!app) {
-        paymentHint.dataset.state = 'error';
-        paymentHint.textContent = 'Vui lòng chọn ứng dụng ngân hàng bạn đang sử dụng.';
-        bankSelect.focus();
-        return;
-      }
-      if (!Number.isSafeInteger(amount) || amount < 1000) {
-        paymentHint.dataset.state = 'error';
-        paymentHint.textContent = 'Vui lòng nhập số tiền ủng hộ từ 1.000 VNĐ trở lên.';
-        amountInput.focus();
-        return;
-      }
-
-      const paymentUrl = new URL('https://dl.vietqr.io/pay');
-      paymentUrl.searchParams.set('app', app);
-      paymentUrl.searchParams.set('ba', account + '@mb');
-      paymentUrl.searchParams.set('am', String(amount));
-      paymentUrl.searchParams.set('tn', transferNote);
-      paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
-      paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
-
-      const selected = bankSelect.options[bankSelect.selectedIndex];
-      const autoFill = selected && selected.dataset.autofill === '1';
-      paymentHint.dataset.state = 'ready';
-      paymentHint.textContent = autoFill
-        ? 'Đang mở ứng dụng ngân hàng của bạn (ngân hàng người gửi) với thông tin chuyển khoản được điền sẵn. Vui lòng kiểm tra trước khi xác nhận.'
-        : 'Đang mở ứng dụng ngân hàng của bạn (ngân hàng người gửi). Nếu chưa tự điền, hãy nhập MB Bank · STK 0845507399 · PHAM QUOC TUAN; nội dung: UNG HO FRANCISCO JAVIER PHAT TRIEN WEB APP.';
-
-      let targetWindow = window;
-      try {
-        if (window.top && window.top.location.origin === window.location.origin) {
-          targetWindow = window.top;
+  if (bankButtons.length && amountInput && paymentHint) {
+    bankButtons.forEach(bankButton => {
+      bankButton.addEventListener('click', () => {
+        const app = bankButton.dataset.bankApp;
+        const amount = Number(amountInput.value);
+        if (!Number.isSafeInteger(amount) || amount < 1000) {
+          paymentHint.dataset.state = 'error';
+          paymentHint.textContent = 'Vui lòng nhập số tiền ủng hộ từ 1.000 VNĐ trở lên trước khi chọn ngân hàng.';
+          amountInput.focus();
+          return;
         }
-      } catch (_) {}
-      targetWindow.location.assign(paymentUrl.toString());
+
+        const paymentUrl = new URL('https://dl.vietqr.io/pay');
+        paymentUrl.searchParams.set('app', app);
+        paymentUrl.searchParams.set('ba', account + '@mb');
+        paymentUrl.searchParams.set('am', String(amount));
+        paymentUrl.searchParams.set('tn', transferNote);
+        paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
+        paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
+
+        paymentHint.dataset.state = 'ready';
+        paymentHint.textContent = bankButton.dataset.autofill === '1'
+          ? 'Đang mở ứng dụng ngân hàng bạn vừa chọn với thông tin chuyển khoản được điền sẵn (nếu ứng dụng hỗ trợ). Vui lòng kiểm tra trước khi xác nhận.'
+          : 'Đang mở ứng dụng ngân hàng bạn vừa chọn. Nếu chưa tự điền, vui lòng kiểm tra và nhập thông tin người nhận MB Bank · STK 0845507399 · PHAM QUOC TUAN.';
+        let targetWindow = window;
+        try {
+          if (window.top && window.top.location.origin === window.location.origin) targetWindow = window.top;
+        } catch (_) {}
+        targetWindow.location.assign(paymentUrl.toString());
+      });
     });
   }
 })();
