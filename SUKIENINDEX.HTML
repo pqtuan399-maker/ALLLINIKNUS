@@ -757,13 +757,37 @@
       if (content) el.textContent = content;
       return el;
     }
-    // Giữ tiêu đề tháng ở cỡ chữ lớn; cho phép xuống dòng thay vì tự thu nhỏ.
+    // Cỡ chữ thích ứng với cả độ dài nội dung và chiều rộng màn hình.
+    // Tiêu đề ngắn được hiển thị lớn; tiêu đề dài tự giảm vừa đủ và xuống dòng,
+    // không bị bóp ngang hoặc thu nhỏ xuống mức khó đọc.
+    const fitCanvas = document.createElement('canvas');
+    const fitContext = fitCanvas.getContext('2d');
     function fitEventTitle(title) {
-      if (!title || !title.parentElement) return;
+      if (!title || !title.parentElement || !fitContext) return;
+      const available = title.parentElement.clientWidth;
+      if (!available) return;
+
       title.style.width = '100%';
       title.style.transform = 'none';
       title.style.whiteSpace = 'normal';
-      title.style.fontSize = 'clamp(24px, 2.2vw, 32px)';
+
+      const isMobile = window.matchMedia('(max-width:480px)').matches;
+      const minSize = isMobile ? 20 : 22;
+      const maxSize = Math.min(isMobile ? 30 : 36,
+        Math.max(minSize, available * (isMobile ? 0.075 : 0.04)));
+      const computed = window.getComputedStyle(title);
+      const family = computed.fontFamily || 'Arial, sans-serif';
+      const weight = computed.fontWeight || '900';
+      const value = title.textContent.trim();
+      const targetWidth = available * 2.25;
+
+      let size = maxSize;
+      fitContext.font = weight + ' ' + size + 'px ' + family;
+      while (size > minSize && fitContext.measureText(value).width > targetWidth) {
+        size = Math.max(minSize, size - 0.5);
+        fitContext.font = weight + ' ' + size + 'px ' + family;
+      }
+      title.style.setProperty('font-size', size + 'px', 'important');
     }
 
     for (const event of EVENTS) {
