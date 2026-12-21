@@ -1652,25 +1652,26 @@ html,body{width:100%;min-width:320px;max-width:100%}
 
 
 
-<style id="nus-section-marquee-clean-css-v1">
-/* Hai tiêu đề nhấn mạnh; chỉ phần chữ chạy từ trái sang phải. */
-.flow > .section-label.nus-marquee-heading{
+
+<style id="nus-section-cute-mascots-v1">
+/* Hai mascot riêng kéo theo tiêu đề; không còn marquee hoặc animation chữ chạy. */
+.flow > .section-label.nus-cute-heading{
   --nus-section-accent:#078b83;
-  position:relative!important;
-  isolation:isolate!important;
   display:flex!important;
+  flex-direction:row!important;
   align-items:center!important;
-  gap:11px!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
   min-width:0!important;
-  min-height:45px!important;
+  min-height:52px!important;
   margin:2px 2px 14px!important;
-  padding:10px 16px 12px!important;
+  padding:5px 15px 5px 10px!important;
   overflow:hidden!important;
   color:#164858!important;
   font-size:clamp(12px,.88vw,15px)!important;
   font-weight:950!important;
-  letter-spacing:.12em!important;
-  line-height:1.25!important;
+  letter-spacing:.105em!important;
+  line-height:1.2!important;
   text-transform:uppercase!important;
   border:1px solid color-mix(in srgb,var(--nus-section-accent) 22%,white)!important;
   border-left:4px solid var(--nus-section-accent)!important;
@@ -1679,87 +1680,130 @@ html,body{width:100%;min-width:320px;max-width:100%}
   box-shadow:0 5px 16px rgba(19,58,76,.075),inset 0 1px 0 rgba(255,255,255,.96)!important;
   animation:none!important;
 }
-.flow > .section-label.nus-marquee-heading:not(.resource-label){
-  --nus-section-accent:#078b83;
-}
-.flow > .section-label.nus-marquee-heading.resource-label{
+.flow > .section-label.nus-meal-heading{--nus-section-accent:#078b83}
+.flow > .section-label.nus-info-heading{
   --nus-section-accent:#2874c7;
   margin-top:22px!important;
 }
-.flow > .section-label.nus-marquee-heading::before{
-  content:"";
-  flex:0 0 9px;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:var(--nus-section-accent);
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--nus-section-accent) 13%,transparent);
-  animation:none!important;
-}
-.flow > .section-label.nus-marquee-heading::after{
+.flow > .section-label.nus-cute-heading::before,
+.flow > .section-label.nus-cute-heading::after{
   display:none!important;
+  content:none!important;
   animation:none!important;
 }
-.nus-marquee-window{
+.nus-heading-mascot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 48px;
+  width:48px;
+  height:44px;
+  overflow:visible;
+}
+.nus-mascot-art{
+  display:block;
+  width:48px;
+  height:42px;
+  overflow:visible;
+}
+.nus-mascot-art .mascot-body{
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  animation:nus-mascot-bob 1.35s ease-in-out infinite;
+}
+.nus-mascot-art .mascot-arm{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:nus-mascot-pull 1.35s ease-in-out infinite;
+}
+.nus-mascot-art .mascot-foot{
+  transform-box:fill-box;
+  transform-origin:top center;
+  animation:nus-mascot-step .52s ease-in-out infinite alternate;
+}
+.nus-mascot-art .foot-right{animation-delay:-.26s}
+.nus-mascot-art .mascot-steam{
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  animation:nus-mascot-steam 1.8s ease-in-out infinite;
+}
+.nus-heading-rope{
   position:relative;
   display:block;
-  flex:1 1 auto;
-  min-width:0;
-  height:1.3em;
-  overflow:hidden;
-  white-space:nowrap;
+  flex:0 1 24px;
+  min-width:10px;
+  height:2px;
+  margin-inline:0 2px;
+  border-top:2px dashed var(--nus-section-accent);
+  opacity:.72;
+  transform-origin:left center;
+  animation:nus-heading-rope-pull 1.35s ease-in-out infinite;
 }
-.nus-marquee-text{
+.nus-heading-rope::after{
+  content:"";
   position:absolute;
-  top:50%;
-  left:0;
+  right:-2px;
+  top:-4px;
+  width:5px;
+  height:5px;
+  border:1.5px solid var(--nus-section-accent);
+  border-radius:50%;
+  background:#fff;
+}
+.nus-heading-text{
   display:block;
-  width:max-content;
-  max-width:none;
+  flex:0 1 auto;
+  min-width:0;
   white-space:nowrap;
-  line-height:1.2;
-  transform:translate3d(-100%,-50%,0);
-  animation:nus-marquee-single-pass var(--nus-marquee-duration,36s) linear infinite;
-  will-change:left,transform;
+  text-overflow:clip;
+  transform-origin:left center;
+  animation:nus-heading-tug 1.35s ease-in-out infinite;
 }
-@keyframes nus-marquee-single-pass{
-  from{left:0;transform:translate3d(-100%,-50%,0)}
-  to{left:100%;transform:translate3d(0,-50%,0)}
+@keyframes nus-mascot-bob{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  48%{transform:translateY(-2px) rotate(1.5deg)}
+  68%{transform:translateY(0) rotate(-1deg)}
 }
-/* Không thêm animation lên các thẻ nội dung bên dưới. */
-.flow .meal-grid .option,
-.flow .resource-grid .option,
-.flow .meal-grid .option *,
-.flow .resource-grid .option *,
-.flow .meal-grid .option::before,
-.flow .resource-grid .option::before,
-.flow .meal-grid .option::after,
-.flow .resource-grid .option::after{
-  animation:none!important;
+@keyframes nus-mascot-pull{
+  0%,100%{transform:rotate(0)}
+  52%{transform:rotate(-5deg)}
+  70%{transform:rotate(3deg)}
+}
+@keyframes nus-mascot-step{
+  from{transform:rotate(-9deg) translateY(0)}
+  to{transform:rotate(9deg) translateY(-1px)}
+}
+@keyframes nus-mascot-steam{
+  0%,100%{opacity:.45;transform:translateY(2px)}
+  50%{opacity:1;transform:translateY(-2px)}
+}
+@keyframes nus-heading-rope-pull{
+  0%,58%,100%{transform:scaleX(.88);opacity:.62}
+  72%{transform:scaleX(1.12);opacity:1}
+}
+@keyframes nus-heading-tug{
+  0%,58%,100%{transform:translateX(0)}
+  72%{transform:translateX(2px)}
+  84%{transform:translateX(0)}
 }
 @media(max-width:850px){
-  .flow > .section-label.nus-marquee-heading{
-    min-height:43px!important;
+  .flow > .section-label.nus-cute-heading{
+    min-height:48px!important;
     margin-bottom:12px!important;
-    padding:10px 13px 12px!important;
+    padding:4px 11px 4px 8px!important;
     font-size:12px!important;
-    letter-spacing:.105em!important;
+    letter-spacing:.075em!important;
+    gap:6px!important;
   }
-  .flow > .section-label.nus-marquee-heading.resource-label{
-    margin-top:20px!important;
-  }
+  .flow > .section-label.nus-info-heading{margin-top:20px!important}
+  .nus-heading-mascot{flex-basis:44px;width:44px;height:40px}
+  .nus-mascot-art{width:44px;height:39px}
+  .nus-heading-rope{flex-basis:16px;min-width:8px}
 }
 @media(prefers-reduced-motion:reduce){
-  .nus-marquee-text{
-    position:relative!important;
-    top:auto!important;
-    left:auto!important;
-    width:100%!important;
-    white-space:normal!important;
-    text-align:center!important;
-    transform:none!important;
-    animation:none!important;
-  }
+  .nus-mascot-art *,
+  .nus-heading-rope,
+  .nus-heading-text{animation:none!important}
 }
 </style>
 </head>
@@ -1830,7 +1874,25 @@ html,body{width:100%;min-width:320px;max-width:100%}
           })();
         </script>
         <div class="flow">
-          <h2 class="section-label nus-marquee-heading" aria-label="Đăng ký bữa ăn"><span class="nus-marquee-window" aria-hidden="true"><span class="nus-marquee-text">Đăng ký bữa ăn</span></span></h2>
+          <h2 class="section-label nus-cute-heading nus-meal-heading" aria-label="Đăng ký bữa ăn">
+  <span class="nus-heading-mascot" aria-hidden="true">
+    <svg class="nus-mascot-art nus-meal-mascot" viewBox="0 0 58 50" role="img">
+      <path class="mascot-steam" d="M18 8c-4-4 3-5 0-8M29 7c-4-4 3-5 0-8" fill="none" stroke="#e8a84b" stroke-width="2" stroke-linecap="round"/>
+      <path class="mascot-arm" d="M13 25 5 19M43 25 53 18" fill="none" stroke="#c87843" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="5" cy="19" r="2.3" fill="#ffd8aa"/>
+      <circle cx="53" cy="18" r="2.3" fill="#ffd8aa"/>
+      <path class="mascot-body" d="M9 18c4-5 36-5 40 0l-3 13c-2 7-10 11-17 11S14 38 12 31Z" fill="#fff8ee" stroke="#d58b54" stroke-width="2"/>
+      <path d="M8 18c0-5 42-5 42 0s-42 5-42 0Z" fill="#f6c66e" stroke="#d58b54" stroke-width="2"/>
+      <path d="M18 26h.5M38 26h.5" stroke="#5a493e" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M23 31q6 6 12 0" fill="none" stroke="#b95b54" stroke-width="2" stroke-linecap="round"/>
+      <path class="mascot-foot foot-left" d="m20 41-3 5m3-5 4 4" fill="none" stroke="#c87843" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="mascot-foot foot-right" d="m38 41 3 5m-3-5-4 4" fill="none" stroke="#c87843" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="15" cy="30" r="2" fill="#f0aaa0" opacity=".9"/><circle cx="43" cy="30" r="2" fill="#f0aaa0" opacity=".9"/>
+    </svg>
+  </span>
+  <span class="nus-heading-rope" aria-hidden="true"></span>
+  <span class="nus-heading-text">ĐĂNG KÝ BỮA ĂN</span>
+</h2>
           <div class="meal-grid">
             <a
               class="option regular"
@@ -1884,7 +1946,27 @@ html,body{width:100%;min-width:320px;max-width:100%}
               <div class="arrow" aria-hidden="true">›</div>
             </a>
           </div>
-          <h2 class="section-label resource-label nus-marquee-heading" aria-label="Thông tin &amp; sinh hoạt"><span class="nus-marquee-window" aria-hidden="true"><span class="nus-marquee-text">Thông tin &amp; sinh hoạt</span></span></h2>
+          <h2 class="section-label resource-label nus-cute-heading nus-info-heading" aria-label="Thông tin &amp; sinh hoạt">
+  <span class="nus-heading-mascot" aria-hidden="true">
+    <svg class="nus-mascot-art nus-book-mascot" viewBox="0 0 58 50" role="img">
+      <path class="mascot-arm" d="M13 26 5 19M45 26 54 18" fill="none" stroke="#3e80ba" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="5" cy="19" r="2.3" fill="#b9ddff"/><circle cx="54" cy="18" r="2.3" fill="#b9ddff"/>
+      <g class="mascot-body">
+        <path d="M7 14q11-5 22 3 11-8 22-3v25q-11-5-22 3-11-8-22-3Z" fill="#eaf5ff" stroke="#4389c4" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M29 17v25" stroke="#4389c4" stroke-width="1.8"/>
+        <path d="M12 19q8-3 13 1m-13 5q8-3 13 1m9-5q6-4 12-1m-12 7q6-4 12-1" fill="none" stroke="#9bc4e6" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M22 29h.5M36 29h.5" stroke="#315b7e" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M25 34q4 4 8 0" fill="none" stroke="#d36a72" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17" cy="32" r="2" fill="#f2a7aa"/><circle cx="41" cy="32" r="2" fill="#f2a7aa"/>
+      </g>
+      <path class="mascot-foot foot-left" d="m20 43-3 4m3-4 4 3" fill="none" stroke="#3e80ba" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="mascot-foot foot-right" d="m38 43 3 4m-3-4-4 3" fill="none" stroke="#3e80ba" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M48 7q4-5 7 0-3 1-3 4" fill="none" stroke="#e8b34e" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="nus-heading-rope" aria-hidden="true"></span>
+  <span class="nus-heading-text">THÔNG TIN &amp; SINH HOẠT</span>
+</h2>
           <div class="resource-grid">
             <a
               class="option music"
@@ -2103,49 +2185,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
   });
 </script>
   
-<script id="nus-section-marquee-clean-js-v1">
-(() => {
-  const initialize = () => {
-    const windows = document.querySelectorAll('.nus-marquee-window');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
 
-    const update = windowEl => {
-      const text = windowEl.querySelector('.nus-marquee-text');
-      if (!text) return;
-      const windowWidth = windowEl.clientWidth;
-      const textWidth = text.getBoundingClientRect().width;
-      if (!windowWidth || !textWidth) return;
-
-      // Speed is half of the previous implementation:
-      // 18 seconds per window-width of travel, including the text width.
-      const duration = 18 * (windowWidth + textWidth) / windowWidth;
-      text.style.setProperty('--nus-marquee-duration', duration.toFixed(2) + 's');
-    };
-
-    windows.forEach(windowEl => {
-      update(windowEl);
-      if ('ResizeObserver' in window) {
-        const observer = new ResizeObserver(() => update(windowEl));
-        observer.observe(windowEl);
-        const text = windowEl.querySelector('.nus-marquee-text');
-        if (text) observer.observe(text);
-      }
-    });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => windows.forEach(update));
-    }
-    window.addEventListener('resize', () => windows.forEach(update), {passive:true});
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initialize, {once:true});
-  } else {
-    initialize();
-  }
-})();
-</script>
 </body>
 </html>
 
