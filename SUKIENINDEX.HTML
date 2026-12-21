@@ -1684,7 +1684,7 @@
         </div>
       </div>
       <button class="nus-donate-open-app" type="button" id="nus-donate-open-app">↗ CHUYỂN KHOẢN / ỦNG HỘ</button>
-      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Chọn ngân hàng và nhập số tiền. Ứng dụng ngân hàng sẽ được mở để bạn kiểm tra và xác nhận giao dịch.</p>
+      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Chọn ngân hàng của bạn (ngân hàng người gửi) và nhập số tiền. Sau đó ứng dụng ngân hàng bạn đã chọn sẽ được mở để kiểm tra và xác nhận giao dịch.</p>
     </div>
     </div>
     <p class="nus-donate-foot">Mở ứng dụng ngân hàng và quét mã QR để chuyển khoản. Vui lòng kiểm tra thông tin người nhận trước khi xác nhận.</p>
@@ -1768,8 +1768,8 @@
       const autoFill = selected && selected.dataset.autofill === '1';
       paymentHint.dataset.state = 'ready';
       paymentHint.textContent = autoFill
-        ? 'Đang mở ứng dụng đã chọn với thông tin chuyển khoản được điền sẵn. Bạn hãy kiểm tra trước khi xác nhận.'
-        : 'Đang mở ứng dụng đã chọn. Nếu chưa tự điền, hãy nhập MB Bank · STK 0845507399 · PHAM QUOC TUAN; nội dung: UNG HO FRANCISCO JAVIER PHAT TRIEN WEB APP.';
+        ? 'Đang mở ứng dụng ngân hàng của bạn (ngân hàng người gửi) với thông tin chuyển khoản được điền sẵn. Vui lòng kiểm tra trước khi xác nhận.'
+        : 'Đang mở ứng dụng ngân hàng của bạn (ngân hàng người gửi). Nếu chưa tự điền, hãy nhập MB Bank · STK 0845507399 · PHAM QUOC TUAN; nội dung: UNG HO FRANCISCO JAVIER PHAT TRIEN WEB APP.';
 
       let targetWindow = window;
       try {
