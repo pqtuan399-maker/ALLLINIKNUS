@@ -2323,6 +2323,93 @@ html.nus-desktop-zoom-layout .hero .logo{
   height:var(--nus-zoom-header-logo-height,64px)!important;
 }
 </style>
+<style id="nus-ios-card-magnify-hover-v1">
+/* Desktop pointer hover: iOS-like card lift and magnification.
+   Transforms do not change grid dimensions, so neighboring cards stay in place. */
+@media (hover:hover) and (pointer:fine){
+  .meal-grid>.option,
+  .resource-grid>.option{
+    position:relative!important;
+    transform-origin:center center!important;
+    z-index:1!important;
+    will-change:transform,box-shadow!important;
+    transition:
+      transform .32s cubic-bezier(.2,.75,.25,1.22),
+      box-shadow .32s cubic-bezier(.2,.75,.25,1),
+      border-color .28s ease,
+      filter .28s ease!important;
+  }
+
+  .meal-grid>.option:hover,
+  .resource-grid>.option:hover{
+    z-index:30!important;
+    transform:translateY(-7px) scale(1.045)!important;
+    border-color:var(--card-border-hover,var(--card-accent,#078b83))!important;
+    box-shadow:
+      0 20px 34px rgba(15,42,59,.19),
+      0 7px 15px rgba(15,42,59,.10),
+      0 0 0 1px color-mix(in srgb,var(--card-accent,#078b83) 24%,transparent),
+      0 0 22px color-mix(in srgb,var(--card-glow,rgba(7,139,131,.18)) 78%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.98)!important;
+    filter:saturate(1.035);
+  }
+
+  .meal-grid>.option:hover::before,
+  .resource-grid>.option:hover::before{
+    opacity:.82!important;
+  }
+
+  .meal-grid>.option:hover::after,
+  .resource-grid>.option:hover::after{
+    top:7%!important;
+    bottom:7%!important;
+    width:5px!important;
+    opacity:1!important;
+    box-shadow:0 0 12px var(--card-glow,rgba(7,139,131,.2))!important;
+  }
+
+  .meal-grid>.option:hover .app-icon,
+  .resource-grid>.option:hover .app-icon{
+    transform:translateY(-2px) scale(1.12)!important;
+    filter:saturate(1.16) drop-shadow(0 7px 9px rgba(18,45,64,.18))!important;
+  }
+
+  .meal-grid>.option:hover .halo,
+  .resource-grid>.option:hover .halo{
+    opacity:.82!important;
+    filter:blur(7px)!important;
+  }
+
+  .meal-grid>.option:hover .arrow,
+  .resource-grid>.option:hover .arrow{
+    transform:translateX(3px)!important;
+    background:rgba(255,255,255,.96)!important;
+    color:var(--card-accent,#078b83)!important;
+    box-shadow:0 2px 8px rgba(17,42,58,.11)!important;
+  }
+
+  .meal-grid>.option:focus-visible,
+  .resource-grid>.option:focus-visible{
+    z-index:30!important;
+    transform:translateY(-5px) scale(1.025)!important;
+    outline:2px solid var(--card-accent,#078b83)!important;
+    outline-offset:3px!important;
+  }
+
+  .meal-grid>.option:active,
+  .resource-grid>.option:active{
+    transform:translateY(-2px) scale(1.015)!important;
+    transition-duration:.1s!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .meal-grid>.option,
+  .resource-grid>.option{
+    transition:none!important;
+    will-change:auto!important;
+  }
+}
+</style>
 </head>
   <body>
     <main class="app">
