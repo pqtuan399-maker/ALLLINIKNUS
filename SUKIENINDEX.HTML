@@ -1849,7 +1849,7 @@
       paymentHint.dataset.state = 'ready';
       paymentHint.textContent =
         'Mã QR đã được cập nhật với số tiền ' + amount.toLocaleString('vi-VN') +
-        ' VNĐ. Trên điện thoại, hãy lưu ảnh QR vào thư viện, mở ' +
+        ' VNĐ. Trên điện thoại, nhấn giữ ảnh QR phía trên để lưu vào thư viện ảnh, sau đó mở ' +
         selectedButton.querySelector('.nus-donate-bank-name').textContent.trim() +
         ', chọn Quét mã và tải ảnh QR từ thư viện nếu ví hỗ trợ. Nếu không, dùng chức năng chuyển tiền đến MB Bank 0845507399. Kiểm tra tên PHAM QUOC TUAN trước khi xác nhận.';
       qrImage.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1857,7 +1857,7 @@
     }
 
     // Đây là deeplink công khai hiện có cho web-to-bank-app. Dùng anchor thật để thao tác mở app
-    // xuất phát trực tiếp từ lần chạm của người dùng, thay vì điều hướng bằng location.assign().
+    // xuất phát trực tiếp từ lần chạm của người dùng để trình duyệt nhận diện liên kết mở ứng dụng.
     const paymentUrl = new URL('https://dl.vietqr.io/pay');
     paymentUrl.searchParams.set('app', selectedButton.dataset.bankApp);
     paymentUrl.searchParams.set('ba', account + '@mb');
