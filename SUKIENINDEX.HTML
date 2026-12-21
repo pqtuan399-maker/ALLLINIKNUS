@@ -769,14 +769,11 @@
 .nus-donate-bank-button{
   display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;padding:8px 10px;
   border:1px solid #d8e4e9;border-radius:12px;background:#fff;color:#24485d;
-  font:inherit;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
+  font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease,background .16s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
-.nus-donate-bank-button:hover{transform:translateY(-2px);border-color:#0a9b90;background:#f4fbfa;box-shadow:0 5px 13px rgba(18,72,86,.09)}
-.nus-donate-bank-button:active{transform:translateY(0) scale(.98)}
-.nus-donate-bank-button.is-selected{
-  border-color:#078b83;background:#eaf8f5;
-  box-shadow:0 0 0 2px rgba(7,139,131,.16),0 5px 13px rgba(18,72,86,.08);
-}
+.nus-donate-bank-button:hover{transform:none;border-color:#d8e4e9;background:#fff;box-shadow:none}
+.nus-donate-bank-button:active{transform:none;box-shadow:none}
+.nus-donate-bank-button.is-selected{border-color:#078b83;background:#eaf8f5;box-shadow:none}
 .nus-donate-bank-button.is-selected .nus-donate-bank-mark{background:#078b83;color:#fff}
 .nus-donate-bank-button:focus-visible{outline:3px solid #078b83;outline-offset:2px}
 .nus-donate-bank-mark{
@@ -1788,12 +1785,18 @@
   let selectedButton = null;
   let selectedType = '';
 
-  // URI mở ứng dụng trực tiếp đã được đối chiếu với tài liệu tích hợp đối tác.
-  // Không dùng dl.vietqr.io hay trang điều phối trung gian.
-  const verifiedDirectBankLinks = {
-    bidv: 'bidv.smartbanking.partner://payment',
-    'vib-2': 'myvib2://'
-  };
+  // VietQR điều hướng sang ứng dụng ngân hàng được chọn trên điện thoại.
+  // Nếu thiết bị không mở được ứng dụng, trang VietQR hiển thị QR dự phòng.
+  function buildBankPaymentUrl(bankApp, amount) {
+    const url = new URL('https://dl.vietqr.io/pay');
+    url.searchParams.set('app', bankApp);
+    url.searchParams.set('ba', account + '@mb');
+    url.searchParams.set('am', String(amount));
+    url.searchParams.set('tn', transferNote);
+    url.searchParams.set('bn', 'PHAM QUOC TUAN');
+    url.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
+    return url.toString();
+  }
 
   function updateBankAppLink() {
     if (!selectedButton || selectedType !== 'bank') return;
@@ -1803,8 +1806,7 @@
       actionLink.removeAttribute('target');
       return;
     }
-    const directUri = verifiedDirectBankLinks[selectedButton.dataset.bankApp];
-    actionLink.href = directUri || '#';
+    actionLink.href = buildBankPaymentUrl(selectedButton.dataset.bankApp, amount);
     actionLink.removeAttribute('target');
   }
 
@@ -1857,10 +1859,11 @@
     const fallback = mark.textContent.trim();
     const img = document.createElement('img');
     const iconSources = [
+      'https://logo.clearbit.com/' + encodeURIComponent(domain) + '?size=128',
+      'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128',
       'https://favicon.im/' + encodeURIComponent(domain) + '?larger=true',
       'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(domain) + '.ico',
-      'https://' + domain + '/favicon.ico',
-      'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128'
+      'https://' + domain + '/favicon.ico'
     ];
     let iconSourceIndex = 0;
     img.alt = '';
@@ -1927,21 +1930,14 @@
       return;
     }
 
-    // Chỉ mở URI trực tiếp đã xác minh; không có fallback qua website trung gian.
-    const directUri = verifiedDirectBankLinks[selectedButton.dataset.bankApp];
-    if (!directUri) {
-      event.preventDefault();
-      paymentHint.dataset.state = 'error';
-      paymentHint.textContent = 'Ngân hàng này chưa có URI mở ứng dụng trực tiếp được xác minh. Hiện chỉ BIDV và VIB có liên kết trực tiếp đã đối chiếu; vui lòng chọn một trong hai ứng dụng này.';
-      return;
-    }
-    actionLink.href = directUri;
+    // Gọi luồng VietQR cho ngân hàng người gửi đã chọn.
+    actionLink.href = buildBankPaymentUrl(selectedButton.dataset.bankApp, amount);
     actionLink.removeAttribute('target');
     paymentHint.dataset.state = 'ready';
     paymentHint.textContent =
-      'Đang mở trực tiếp ứng dụng ' + selectedButton.querySelector('.nus-donate-bank-name').textContent.trim() +
-      '. Trong ứng dụng, kiểm tra người nhận MB Bank 0845507399, số tiền ' + amount.toLocaleString('vi-VN') +
-      ' VNĐ và nội dung ủng hộ trước khi xác nhận chuyển khoản.';
+      'Đang chuyển sang luồng mở ứng dụng ' + selectedButton.querySelector('.nus-donate-bank-name').textContent.trim() +
+      '. Nếu điện thoại không tự mở ứng dụng, dùng mã QR dự phòng trên trang VietQR. Hãy kiểm tra người nhận PHAM QUOC TUAN, MB Bank 0845507399, số tiền ' +
+      amount.toLocaleString('vi-VN') + ' VNĐ và nội dung ủng hộ trước khi xác nhận.';
   });
 })();
 </script>
