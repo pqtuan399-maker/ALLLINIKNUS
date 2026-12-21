@@ -754,6 +754,44 @@
 .nus-donate-transfer-note{
   margin:7px 0 0;color:#71838e;font-size:10px;line-height:1.45;
 }
+.nus-donate-payment{
+  margin:13px 0 0;padding:13px 14px;border:1px solid #dce9ed;
+  border-radius:15px;background:linear-gradient(145deg,#f8fbfc,#eef6f7);
+}
+.nus-donate-payment-title{
+  margin:0 0 10px;color:#224b61;font-size:11px;font-weight:950;
+  letter-spacing:.045em;line-height:1.35;
+}
+.nus-donate-payment-fields{display:grid;gap:9px}
+.nus-donate-payment-field{display:grid;gap:5px;min-width:0}
+.nus-donate-payment-field label{
+  color:#617986;font-size:10px;font-weight:850;
+}
+.nus-donate-payment-field select,
+.nus-donate-payment-field input{
+  display:block;width:100%;min-width:0;min-height:40px;
+  box-sizing:border-box;padding:8px 10px;
+  border:1px solid #d5e2e8;border-radius:10px;
+  background:#fff;color:#1c3d52;font:inherit;font-size:12px;
+  outline:none;
+}
+.nus-donate-payment-field select:focus,
+.nus-donate-payment-field input:focus{
+  border-color:#0a9b90;box-shadow:0 0 0 3px rgba(10,155,144,.11);
+}
+.nus-donate-open-app{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:43px;margin-top:11px;padding:10px 12px;
+  border:0;border-radius:12px;background:linear-gradient(120deg,#087f76,#0b9d90);
+  color:#fff;font:inherit;font-size:11px;font-weight:950;letter-spacing:.025em;
+  cursor:pointer;box-shadow:0 5px 13px rgba(8,127,118,.17);
+}
+.nus-donate-open-app:active{transform:scale(.99)}
+.nus-donate-payment-hint{
+  min-height:0;margin:8px 0 0;color:#718590;font-size:9px;line-height:1.45;
+}
+.nus-donate-payment-hint[data-state="error"]{color:#b54742;font-weight:800}
+.nus-donate-payment-hint[data-state="ready"]{color:#087e75}
 .nus-donate-foot{margin:12px 2px 0;color:#81919b;font-size:10px;line-height:1.45;text-align:center}
 @media(max-width:480px){
   .nus-donate-shell{padding:15px 15px 17px}
@@ -1361,6 +1399,57 @@
         <strong class="nus-donate-number">0845507399</strong>
         <button class="nus-donate-copy" type="button" id="nus-donate-copy">SAO CHÉP</button>
       </div>
+    <div class="nus-donate-payment">
+      <p class="nus-donate-payment-title">CHUYỂN KHOẢN TỪ ỨNG DỤNG NGÂN HÀNG</p>
+      <div class="nus-donate-payment-fields">
+        <div class="nus-donate-payment-field">
+          <label for="nus-donate-bank-app">Chọn ứng dụng ngân hàng của bạn</label>
+          <select id="nus-donate-bank-app" name="bank-app">
+            <option value="">— Chọn ngân hàng / ứng dụng —</option>
+          <option value="icb" data-autofill="1">VietinBank iPay · tự điền thông tin</option>
+          <option value="bidv" data-autofill="1">BIDV SmartBanking · tự điền thông tin</option>
+          <option value="ocb" data-autofill="1">OCB OMNI · tự điền thông tin</option>
+          <option value="acb" data-autofill="1">ACB ONE · tự điền thông tin</option>
+          <option value="mb" data-autofill="1">MB Bank · tự điền thông tin</option>
+          <option value="vcb" data-autofill="0">VCB Digibank</option>
+          <option value="tcb" data-autofill="0">Techcombank Mobile</option>
+          <option value="vpb" data-autofill="0">VPBank NEO</option>
+          <option value="vib-2" data-autofill="0">MyVIB</option>
+          <option value="shb" data-autofill="0">SHB SAHA</option>
+          <option value="lpb" data-autofill="0">LPBank</option>
+          <option value="seab" data-autofill="0">SeAMobile</option>
+          <option value="scb" data-autofill="0">SCB Mobile Banking</option>
+          <option value="cake" data-autofill="0">CAKE</option>
+          <option value="hdb" data-autofill="0">HDBank</option>
+          <option value="vba" data-autofill="0">Agribank Plus</option>
+          <option value="tpb" data-autofill="0">TPBank Mobile</option>
+          <option value="timo" data-autofill="0">Timo</option>
+          <option value="shbvn" data-autofill="0">Shinhan SOL Việt Nam</option>
+          <option value="nab" data-autofill="0">Nam A Bank Open Banking</option>
+          <option value="abb" data-autofill="0">ABBank</option>
+          <option value="eib" data-autofill="0">Eximbank EDigi</option>
+          <option value="coopbank" data-autofill="0">Co-opBank Mobile Banking</option>
+          <option value="pvcb" data-autofill="0">PVConnect</option>
+          <option value="wvn" data-autofill="0">Woori WON Vietnam</option>
+          <option value="klb" data-autofill="0">KienlongBank Plus</option>
+          <option value="bvb" data-autofill="0">BAOVIET Smart</option>
+          <option value="vab" data-autofill="0">Vietbank Digital Plus</option>
+          <option value="ncb" data-autofill="0">NCB iziMobile</option>
+          <option value="acb-biz" data-autofill="0">ACB ONE Biz</option>
+          <option value="mbv" data-autofill="0">MBV Bank</option>
+          <option value="pbvn" data-autofill="0">PB engage VN</option>
+          <option value="sgicb" data-autofill="0">SAIGONBANK Smart Banking</option>
+          <option value="cimb" data-autofill="0">OCTO by CIMB Vietnam</option>
+          </select>
+        </div>
+        <div class="nus-donate-payment-field">
+          <label for="nus-donate-amount">Số tiền muốn ủng hộ (VNĐ)</label>
+          <input id="nus-donate-amount" name="amount" type="number" inputmode="numeric" min="1000" step="1000" placeholder="Ví dụ: 50000" autocomplete="off">
+        </div>
+      </div>
+      <button class="nus-donate-open-app" type="button" id="nus-donate-open-app">↗ CHUYỂN KHOẢN / ỦNG HỘ</button>
+      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Chọn ngân hàng và nhập số tiền. Ứng dụng ngân hàng sẽ được mở để bạn kiểm tra và xác nhận giao dịch.</p>
+    </div>
     </div>
     <p class="nus-donate-foot">Mở ứng dụng ngân hàng và quét mã QR để chuyển khoản. Vui lòng kiểm tra thông tin người nhận trước khi xác nhận.</p>
   </div>
@@ -1371,7 +1460,12 @@
   const openButton = document.getElementById('nus-donate-open');
   const closeButton = document.getElementById('nus-donate-close');
   const copyButton = document.getElementById('nus-donate-copy');
+  const bankSelect = document.getElementById('nus-donate-bank-app');
+  const amountInput = document.getElementById('nus-donate-amount');
+  const openBankButton = document.getElementById('nus-donate-open-app');
+  const paymentHint = document.getElementById('nus-donate-payment-hint');
   const account = '0845507399';
+  const transferNote = 'UNG HO FRANCISCO JAVIER PHAT TRIEN WEB APP';
   if (!dialog || !openButton || !closeButton || !copyButton) return;
 
   openButton.addEventListener('click', () => {
@@ -1394,19 +1488,62 @@
       }
     } catch (_) {}
     if (!copied) {
-      const field = document.createElement('textarea');
+      const ownerDoc = dialog.ownerDocument || document;
+      const field = ownerDoc.createElement('textarea');
       field.value = account;
       field.setAttribute('readonly', '');
       field.style.position = 'fixed';
       field.style.opacity = '0';
-      document.body.appendChild(field);
+      ownerDoc.body.appendChild(field);
       field.select();
-      try { copied = document.execCommand('copy'); } catch (_) {}
+      try { copied = ownerDoc.execCommand('copy'); } catch (_) {}
       field.remove();
     }
     copyButton.textContent = copied ? 'ĐÃ SAO CHÉP' : '0845507399';
     window.setTimeout(() => { copyButton.textContent = 'SAO CHÉP'; }, 1800);
   });
+
+  if (openBankButton && bankSelect && amountInput && paymentHint) {
+    openBankButton.addEventListener('click', () => {
+      const app = bankSelect.value;
+      const amount = Number(amountInput.value);
+      if (!app) {
+        paymentHint.dataset.state = 'error';
+        paymentHint.textContent = 'Vui lòng chọn ứng dụng ngân hàng bạn đang sử dụng.';
+        bankSelect.focus();
+        return;
+      }
+      if (!Number.isSafeInteger(amount) || amount < 1000) {
+        paymentHint.dataset.state = 'error';
+        paymentHint.textContent = 'Vui lòng nhập số tiền ủng hộ từ 1.000 VNĐ trở lên.';
+        amountInput.focus();
+        return;
+      }
+
+      const paymentUrl = new URL('https://dl.vietqr.io/pay');
+      paymentUrl.searchParams.set('app', app);
+      paymentUrl.searchParams.set('ba', account + '@mb');
+      paymentUrl.searchParams.set('am', String(amount));
+      paymentUrl.searchParams.set('tn', transferNote);
+      paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
+      paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
+
+      const selected = bankSelect.options[bankSelect.selectedIndex];
+      const autoFill = selected && selected.dataset.autofill === '1';
+      paymentHint.dataset.state = 'ready';
+      paymentHint.textContent = autoFill
+        ? 'Đang mở ứng dụng đã chọn với thông tin chuyển khoản được điền sẵn. Bạn hãy kiểm tra trước khi xác nhận.'
+        : 'Đang mở ứng dụng đã chọn. Nếu thông tin chưa tự điền, hãy kiểm tra và nhập nội dung chuyển khoản theo hướng dẫn trong cửa sổ này.';
+
+      let targetWindow = window;
+      try {
+        if (window.top && window.top.location.origin === window.location.origin) {
+          targetWindow = window.top;
+        }
+      } catch (_) {}
+      targetWindow.location.assign(paymentUrl.toString());
+    });
+  }
 })();
 </script>
 </body>
