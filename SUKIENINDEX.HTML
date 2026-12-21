@@ -765,61 +765,70 @@
   .donate-social{transition:none!important}
 }
 </style>
-<style id="nus-social-uniform-size-v2">
-/* Zalo, YouTube and DONATE: one identical, compact button size. */
+<style id="nus-social-uniform-size-v3">
+/* Keep the three social actions at the same compact button height and type scale.
+   Width follows each label naturally, as in the original Zalo and YouTube buttons. */
 .nus-developer-social{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  justify-content:start!important;
-  gap:4px!important;
-  width:min(150px,100%)!important;
-  max-width:150px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+  width:auto!important;
+  max-width:100%!important;
   margin-top:6px!important;
 }
 .nus-developer-social > .nus-social-link{
-  display:flex!important;
+  display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
   box-sizing:border-box!important;
-  width:100%!important;
+  flex:0 1 auto!important;
+  width:auto!important;
   min-width:0!important;
-  max-width:none!important;
-  height:27px!important;
-  min-height:27px!important;
-  max-height:27px!important;
+  max-width:100%!important;
+  height:24px!important;
+  min-height:24px!important;
+  max-height:24px!important;
   margin:0!important;
-  padding:3px 2px!important;
-  gap:2px!important;
+  padding:3px 7px!important;
+  gap:4px!important;
   border-radius:999px!important;
-  font-size:clamp(6px,.55vw,7px)!important;
+  font-size:8px!important;
   font-weight:850!important;
   line-height:1!important;
   white-space:nowrap!important;
-  overflow:hidden!important;
-  text-overflow:clip!important;
 }
 .nus-developer-social > .nus-social-link svg{
   display:block!important;
-  flex:0 0 9px!important;
-  width:9px!important;
-  height:9px!important;
-  max-width:9px!important;
-  max-height:9px!important;
+  flex:0 0 11px!important;
+  width:11px!important;
+  height:11px!important;
+  max-width:11px!important;
+  max-height:11px!important;
   margin:0!important;
 }
+.nus-developer-social > button.nus-social-link{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  font-family:inherit!important;
+  font-size:8px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  cursor:pointer!important;
+}
 @media(max-width:480px){
-  .nus-developer-social{
-    width:min(150px,100%)!important;
-    max-width:150px!important;
-    gap:4px!important;
-  }
+  .nus-developer-social{gap:5px!important}
   .nus-developer-social > .nus-social-link{
-    height:27px!important;
-    min-height:27px!important;
-    max-height:27px!important;
-    padding:3px 2px!important;
-    font-size:6.5px!important;
+    height:24px!important;
+    min-height:24px!important;
+    max-height:24px!important;
+    padding:3px 6px!important;
+    font-size:7px!important;
+  }
+  .nus-developer-social > .nus-social-link svg{
+    flex-basis:10px!important;width:10px!important;height:10px!important;
+    max-width:10px!important;max-height:10px!important;
   }
 }
 </style>
