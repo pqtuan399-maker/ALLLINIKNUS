@@ -765,10 +765,10 @@
 .nus-donate-payment-fields{display:grid;gap:9px}
 .nus-donate-bank-picker{margin-top:11px}
 .nus-donate-bank-label{margin:0 0 8px;color:#617986;font-size:10px;font-weight:850;line-height:1.4}
-.nus-donate-bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nus-donate-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .nus-donate-bank-button{
-  display:flex;align-items:center;gap:7px;min-width:0;min-height:43px;padding:6px 7px;
-  border:1px solid #d8e4e9;border-radius:11px;background:#fff;color:#24485d;
+  display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;padding:8px 10px;
+  border:1px solid #d8e4e9;border-radius:12px;background:#fff;color:#24485d;
   font:inherit;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
 }
 .nus-donate-bank-button:hover{transform:translateY(-2px);border-color:#0a9b90;background:#f4fbfa;box-shadow:0 5px 13px rgba(18,72,86,.09)}
@@ -780,11 +780,13 @@
 .nus-donate-bank-button.is-selected .nus-donate-bank-mark{background:#078b83;color:#fff}
 .nus-donate-bank-button:focus-visible{outline:3px solid #078b83;outline-offset:2px}
 .nus-donate-bank-mark{
-  display:grid;place-items:center;flex:0 0 34px;width:34px;height:30px;padding:2px;
-  border-radius:8px;background:#edf4f6;color:#1b5368;font-size:8px;font-weight:950;line-height:1.05;text-align:center;
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:4px;
+  overflow:hidden;border:1px solid #edf1f3;border-radius:10px;background:#fff;color:#1b5368;
+  font-size:8px;font-weight:950;line-height:1.05;text-align:center;
 }
-.nus-donate-bank-name{min-width:0;font-size:9px;font-weight:850;line-height:1.2;overflow-wrap:anywhere}
-@media(max-width:480px){.nus-donate-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nus-donate-bank-button{min-height:42px;padding:6px}.nus-donate-bank-mark{flex-basis:32px;width:32px;height:29px}.nus-donate-bank-name{font-size:9px}}
+.nus-donate-bank-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.nus-donate-bank-name{min-width:0;font-size:11px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:480px){.nus-donate-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.nus-donate-bank-button{min-height:56px;padding:7px}.nus-donate-bank-mark{flex-basis:36px;width:36px;height:36px}.nus-donate-bank-name{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.nus-donate-bank-button{transition:none}}
 
 .nus-donate-payment-field{display:grid;gap:5px;min-width:0}
@@ -828,7 +830,7 @@
 }
 
 .nus-donate-wallet-picker{margin-top:13px;padding-top:11px;border-top:1px solid #dce7ed}
-.nus-donate-wallet-picker .nus-donate-bank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nus-donate-wallet-picker .nus-donate-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nus-donate-wallet-picker .nus-donate-transfer-note{margin-top:8px}
 @media(max-width:480px){.nus-donate-wallet-picker .nus-donate-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -1833,12 +1835,41 @@
     }
   }
 
+  // Logo chính thức/biểu tượng website của từng ngân hàng; có chữ viết tắt dự phòng khi ảnh lỗi.
+  const bankLogoDomains = {
+    icb:'vietinbank.vn',bidv:'bidv.com.vn',ocb:'ocb.com.vn',acb:'acb.com.vn',mb:'mbbank.com.vn',
+    vcb:'vietcombank.com.vn',tcb:'techcombank.com.vn',vpb:'vpbank.com.vn','vib-2':'vib.com.vn',
+    shb:'shb.com.vn',lpb:'lpbank.com.vn',seab:'seabank.com.vn',scb:'scb.com.vn',cake:'cake.vn',
+    hdb:'hdbank.com.vn',vba:'agribank.com.vn',tpb:'tpb.vn',timo:'timo.vn',shbvn:'shinhan.com.vn',
+    abb:'abbank.vn',eib:'eximbank.com.vn',coopbank:'coopbank.vn',pvcb:'pvcombank.com.vn',
+    wvn:'woori.com.vn',klb:'kienlongbank.com',bvb:'baovietbank.vn',vab:'vietabank.com.vn',
+    ncb:'ncb-bank.vn','acb-biz':'acb.com.vn',mbv:'mbv.com.vn',pbvn:'publicbank.com.vn',
+    sgicb:'saigonbank.com.vn',cimb:'cimb.com.vn'
+  };
+  const walletLogoDomains = {
+    momo:'momo.vn',zalopay:'zalopay.vn',shopeepay:'shopeepay.vn',
+    viettelmoney:'viettelmoney.vn',vnptmoney:'vnptmoney.vn',vnpay:'vnpay.vn'
+  };
+  const attachBrandIcon = (button, domain) => {
+    const mark = button.querySelector('.nus-donate-bank-mark');
+    if (!mark || !domain) return;
+    const fallback = mark.textContent.trim();
+    const img = document.createElement('img');
+    img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = () => { mark.textContent = fallback; };
+    mark.textContent = '';
+    mark.appendChild(img);
+  };
   [...bankButtons].forEach(button => {
     button.setAttribute('aria-pressed', 'false');
+    attachBrandIcon(button, bankLogoDomains[button.dataset.bankApp]);
     button.addEventListener('click', () => selectPaymentOption(button, 'bank'));
   });
   [...walletButtons].forEach(button => {
     button.setAttribute('aria-pressed', 'false');
+    attachBrandIcon(button, walletLogoDomains[button.dataset.walletApp]);
     button.addEventListener('click', () => selectPaymentOption(button, 'wallet'));
   });
 
