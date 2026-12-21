@@ -1807,8 +1807,8 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
-<style id="nus-building-outline-light-css-v2">
-/* Independently traced architectural silhouette: roof edges, stepped parapets, and outer right wall. */
+<style id="nus-building-outline-light-css-v3">
+/* Refined architectural contour traced from the actual roof silhouette and outer right facade. */
 @media screen and (min-width:851px){
   .panel{position:relative!important;isolation:isolate!important}
   .panel > .nus-building-outline-svg{
@@ -1830,11 +1830,11 @@ html,body{width:100%;min-width:320px;max-width:100%}
   }
   .nus-building-outline-base{
     fill:none;
-    stroke:#7897a4;
-    stroke-width:2.15;
+    stroke:#7f9da5;
+    stroke-width:1.25;
     stroke-linecap:round;
     stroke-linejoin:round;
-    opacity:.23;
+    opacity:.28;
     vector-effect:non-scaling-stroke;
   }
   .nus-building-outline-glow,
@@ -1843,19 +1843,19 @@ html,body{width:100%;min-width:320px;max-width:100%}
     stroke:url(#nus-building-outline-gradient);
     stroke-linecap:round;
     stroke-linejoin:round;
-    stroke-dasharray:58 942;
+    stroke-dasharray:105 895;
     stroke-dashoffset:0;
-    animation:nus-building-outline-pass 18s linear infinite;
+    animation:nus-building-outline-pass 28s linear infinite;
     vector-effect:non-scaling-stroke;
   }
   .nus-building-outline-glow{
-    stroke-width:12;
-    opacity:.82;
+    stroke-width:8;
+    opacity:.42;
     filter:url(#nus-building-outline-blur);
   }
   .nus-building-outline-core{
-    stroke-width:3.2;
-    opacity:.98;
+    stroke-width:2.05;
+    opacity:.94;
     filter:url(#nus-building-outline-soft-glow);
   }
   @keyframes nus-building-outline-pass{
@@ -1884,16 +1884,16 @@ html,body{width:100%;min-width:320px;max-width:100%}
       <stop offset="1" stop-color="#b4f5ff"/>
     </linearGradient>
     <filter id="nus-building-outline-blur" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="5"/>
+      <feGaussianBlur stdDeviation="3.5"/>
     </filter>
     <filter id="nus-building-outline-soft-glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="1.25" result="blur"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <path class="nus-building-outline-base" d="M -8,690 C 125,690 275,711 420,742 Q 466,754 490,762 L 488,679 Q 488,660 510,650 L 626,619 L 676,655 L 758,629 L 789,669 L 819,662 L 819,621 Q 819,606 842,603 C 925,591 1046,595 1128,612 L 1148,618 L 1162,652 L 1186,650 L 1218,601 L 1272,616 L 1297,649 C 1356,660 1413,682 1465,699 L 1472,900"/>
-  <path class="nus-building-outline-glow" pathLength="1000" d="M -8,690 C 125,690 275,711 420,742 Q 466,754 490,762 L 488,679 Q 488,660 510,650 L 626,619 L 676,655 L 758,629 L 789,669 L 819,662 L 819,621 Q 819,606 842,603 C 925,591 1046,595 1128,612 L 1148,618 L 1162,652 L 1186,650 L 1218,601 L 1272,616 L 1297,649 C 1356,660 1413,682 1465,699 L 1472,900"/>
-  <path class="nus-building-outline-core" pathLength="1000" d="M -8,690 C 125,690 275,711 420,742 Q 466,754 490,762 L 488,679 Q 488,660 510,650 L 626,619 L 676,655 L 758,629 L 789,669 L 819,662 L 819,621 Q 819,606 842,603 C 925,591 1046,595 1128,612 L 1148,618 L 1162,652 L 1186,650 L 1218,601 L 1272,616 L 1297,649 C 1356,660 1413,682 1465,699 L 1472,900"/>
+  <path class="nus-building-outline-base" d="M -8,700 C 118,699 248,722 363,751 C 417,765 459,780 488,780 C 492,746 492,708 498,679 Q 501,661 516,656 L 551,644 Q 564,640 574,632 L 624,600 Q 638,593 649,606 L 670,628 L 741,612 Q 756,608 767,620 L 790,642 L 812,638 L 819,585 Q 822,566 841,562 C 916,548 1038,548 1111,560 Q 1131,563 1141,581 L 1158,610 L 1186,609 L 1214,570 Q 1224,557 1240,562 L 1278,573 Q 1295,580 1305,600 L 1320,620 C 1362,632 1417,654 1455,673 Q 1471,681 1471,701 L 1471,900"/>
+  <path class="nus-building-outline-glow" pathLength="1000" d="M -8,700 C 118,699 248,722 363,751 C 417,765 459,780 488,780 C 492,746 492,708 498,679 Q 501,661 516,656 L 551,644 Q 564,640 574,632 L 624,600 Q 638,593 649,606 L 670,628 L 741,612 Q 756,608 767,620 L 790,642 L 812,638 L 819,585 Q 822,566 841,562 C 916,548 1038,548 1111,560 Q 1131,563 1141,581 L 1158,610 L 1186,609 L 1214,570 Q 1224,557 1240,562 L 1278,573 Q 1295,580 1305,600 L 1320,620 C 1362,632 1417,654 1455,673 Q 1471,681 1471,701 L 1471,900"/>
+  <path class="nus-building-outline-core" pathLength="1000" d="M -8,700 C 118,699 248,722 363,751 C 417,765 459,780 488,780 C 492,746 492,708 498,679 Q 501,661 516,656 L 551,644 Q 564,640 574,632 L 624,600 Q 638,593 649,606 L 670,628 L 741,612 Q 756,608 767,620 L 790,642 L 812,638 L 819,585 Q 822,566 841,562 C 916,548 1038,548 1111,560 Q 1131,563 1141,581 L 1158,610 L 1186,609 L 1214,570 Q 1224,557 1240,562 L 1278,573 Q 1295,580 1305,600 L 1320,620 C 1362,632 1417,654 1455,673 Q 1471,681 1471,701 L 1471,900"/>
 </svg>
 
         <div class="hero">
