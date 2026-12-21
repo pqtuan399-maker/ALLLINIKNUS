@@ -1807,58 +1807,54 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
-<style id="nus-building-outline-light-css-v4">
-/* Refined architectural contour traced from the actual roof silhouette and outer right facade. */
+<style id="nus-building-outline-light-css-v5">
+/* Only moving light segments are rendered; all guide/outline strokes remain invisible. */
 @media screen and (min-width:851px){
   .panel{position:relative!important;isolation:isolate!important}
   .panel > .nus-building-outline-svg{
-    position:absolute!important;
-    inset:0!important;
-    display:block!important;
-    width:100%!important;
-    height:100%!important;
-    z-index:1!important;
-    overflow:hidden!important;
-    pointer-events:none!important;
-    user-select:none!important;
+    position:absolute!important;inset:0!important;
+    display:block!important;width:100%!important;height:100%!important;
+    z-index:1!important;overflow:hidden!important;
+    pointer-events:none!important;user-select:none!important;
   }
   .panel > .hero,
   .panel > .event-section,
   .panel > .flow{
-    position:relative!important;
-    z-index:2!important;
+    position:relative!important;z-index:2!important;
   }
-  .nus-building-outline-base{
+  .nus-outline-beam{
     fill:none;
-    stroke:#7f9da5;
-    stroke-width:1.05;
+    stroke:url(#nus-outline-light-gradient);
     stroke-linecap:round;
     stroke-linejoin:round;
-    opacity:.22;
-    vector-effect:non-scaling-stroke;
-  }
-  .nus-building-outline-glow,
-  .nus-building-outline-core{
-    fill:none;
-    stroke:url(#nus-building-outline-gradient);
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    stroke-dasharray:86 914;
+    stroke-dasharray:74 926;
     stroke-dashoffset:0;
-    animation:nus-building-outline-pass 34s linear infinite;
     vector-effect:non-scaling-stroke;
+    animation:nus-outline-light-travel 30s linear infinite;
   }
-  .nus-building-outline-glow{
-    stroke-width:6.5;
-    opacity:.34;
-    filter:url(#nus-building-outline-blur);
+  .nus-outline-beam-glow{
+    stroke-width:7.5;
+    opacity:.36;
+    filter:url(#nus-outline-light-blur);
   }
-  .nus-building-outline-core{
-    stroke-width:1.8;
-    opacity:.92;
-    filter:url(#nus-building-outline-soft-glow);
+  .nus-outline-beam-core{
+    stroke-width:2.1;
+    opacity:.94;
+    filter:url(#nus-outline-light-soft-glow);
   }
-  @keyframes nus-building-outline-pass{
+  .nus-outline-tree{
+    animation-duration:27s;
+    animation-delay:-8s;
+  }
+  .nus-outline-entrance-left{
+    animation-duration:19s;
+    animation-delay:-4s;
+  }
+  .nus-outline-entrance-right{
+    animation-duration:20s;
+    animation-delay:-11s;
+  }
+  @keyframes nus-outline-light-travel{
     from{stroke-dashoffset:0}
     to{stroke-dashoffset:-1000}
   }
@@ -1867,8 +1863,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
   .nus-building-outline-svg{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .nus-building-outline-glow,
-  .nus-building-outline-core{animation:none!important;stroke-dasharray:1000 0;opacity:.12}
+  .nus-outline-beam{animation:none!important;opacity:0!important}
 }
 </style>
 </head>
@@ -1877,23 +1872,35 @@ html,body{width:100%;min-width:320px;max-width:100%}
       <section class="panel">
         <svg class="nus-building-outline-svg" viewBox="0 20 1908 1051" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="nus-building-outline-gradient" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e8fbff"/>
-      <stop offset=".42" stop-color="#bdeef0"/>
-      <stop offset=".68" stop-color="#fff3d9"/>
-      <stop offset="1" stop-color="#e3f8f6"/>
+    <linearGradient id="nus-outline-light-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8f8fb" stop-opacity=".18"/>
+      <stop offset=".34" stop-color="#b4edf2" stop-opacity=".78"/>
+      <stop offset=".56" stop-color="#fff7df" stop-opacity="1"/>
+      <stop offset=".78" stop-color="#c4f2ef" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#e3fbff" stop-opacity=".12"/>
     </linearGradient>
-    <filter id="nus-building-outline-blur" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="3.5"/>
+    <filter id="nus-outline-light-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
     </filter>
-    <filter id="nus-building-outline-soft-glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="nus-outline-light-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="soft"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <path class="nus-building-outline-base" d="M -8,700 C 118,699 248,722 363,751 C 417,765 459,780 488,780 C 492,746 492,708 498,679 Q 501,661 516,656 L 551,644 Q 564,640 574,632 L 624,600 Q 638,593 649,606 L 670,628 L 741,612 Q 756,608 767,620 L 790,642 L 812,638 L 819,585 Q 822,566 841,562 C 916,548 1038,548 1111,560 Q 1131,563 1141,581 L 1158,610 L 1186,609 L 1214,570 Q 1224,557 1240,562 L 1278,573 Q 1295,580 1305,600 L 1320,620 C 1362,632 1417,654 1455,673 Q 1471,681 1471,701 L 1471,900"/>
-  <path class="nus-building-outline-glow" pathLength="1000" d="M -8,700 C 118,699 248,722 363,751 C 417,765 459,780 488,780 C 492,746 492,708 498,679 Q 501,661 516,656 L 551,644 Q 564,640 574,632 L 624,600 Q 638,593 649,606 L 670,628 L 741,612 Q 756,608 767,620 L 790,642 L 812,638 L 819,585 Q 822,566 841,562 C 916,548 1038,548 1111,560 Q 1131,563 1141,581 L 1158,610 L 1186,609 L 1214,570 Q 1224,557 1240,562 L 1278,573 Q 1295,580 1305,600 L 1320,620 C 1362,632 1417,654 1455,673 Q 1471,681 1471,701 L 1471,900"/>
-  <path class="nus-building-outline-core" pathLength="1000" d="M -8,700 C 118,699 248,722 363,751 C 417,765 459,780 488,780 C 492,746 492,708 498,679 Q 501,661 516,656 L 551,644 Q 564,640 574,632 L 624,600 Q 638,593 649,606 L 670,628 L 741,612 Q 756,608 767,620 L 790,642 L 812,638 L 819,585 Q 822,566 841,562 C 916,548 1038,548 1111,560 Q 1131,563 1141,581 L 1158,610 L 1186,609 L 1214,570 Q 1224,557 1240,562 L 1278,573 Q 1295,580 1305,600 L 1320,620 C 1362,632 1417,654 1455,673 Q 1471,681 1471,701 L 1471,900"/>
+
+  <!-- Building roofline and outer façade -->
+  <path class="nus-outline-beam nus-outline-beam-glow" pathLength="1000" d="M -10,700 C 85,705 235,728 360,757 C 400,767 420,778 437,780 C 444,780 447,773 447,760 L 447,694 Q 447,678 462,671 L 521,649 Q 538,643 550,657 L 573,681 L 639,657 Q 656,652 668,668 L 685,688 L 756,664 Q 773,659 784,674 L 805,698 L 819,694 L 820,635 Q 820,617 840,612 C 925,598 1038,598 1120,613 Q 1139,616 1146,634 L 1160,662 L 1185,660 L 1218,614 Q 1229,599 1246,605 L 1281,618 Q 1299,624 1308,644 L 1321,670 C 1365,681 1417,702 1458,721 Q 1475,730 1475,748 L 1475,1005"/>
+  <path class="nus-outline-beam nus-outline-beam-core" pathLength="1000" d="M -10,700 C 85,705 235,728 360,757 C 400,767 420,778 437,780 C 444,780 447,773 447,760 L 447,694 Q 447,678 462,671 L 521,649 Q 538,643 550,657 L 573,681 L 639,657 Q 656,652 668,668 L 685,688 L 756,664 Q 773,659 784,674 L 805,698 L 819,694 L 820,635 Q 820,617 840,612 C 925,598 1038,598 1120,613 Q 1139,616 1146,634 L 1160,662 L 1185,660 L 1218,614 Q 1229,599 1246,605 L 1281,618 Q 1299,624 1308,644 L 1321,670 C 1365,681 1417,702 1458,721 Q 1475,730 1475,748 L 1475,1005"/>
+
+  <!-- Organic silhouette of the tree row along the left wing -->
+  <path class="nus-outline-beam nus-outline-beam-glow nus-outline-tree" pathLength="1000" d="M -12,835 C 8,827 18,803 37,801 C 53,799 60,818 70,831 C 83,846 96,837 106,819 C 116,801 132,791 145,802 C 158,814 154,835 167,847 C 181,860 192,845 201,825 C 211,802 221,782 238,783 C 254,784 260,804 267,824 C 274,845 286,855 301,845 C 314,835 318,813 331,799 C 345,785 361,793 370,811 C 379,831 376,849 392,858 C 408,866 422,849 430,830 C 439,809 454,797 468,806 C 482,815 480,839 495,852 C 508,864 525,853 536,835 C 548,816 563,809 577,821 C 591,834 590,854 606,868 C 619,879 636,868 650,855"/>
+  <path class="nus-outline-beam nus-outline-beam-core nus-outline-tree" pathLength="1000" d="M -12,835 C 8,827 18,803 37,801 C 53,799 60,818 70,831 C 83,846 96,837 106,819 C 116,801 132,791 145,802 C 158,814 154,835 167,847 C 181,860 192,845 201,825 C 211,802 221,782 238,783 C 254,784 260,804 267,824 C 274,845 286,855 301,845 C 314,835 318,813 331,799 C 345,785 361,793 370,811 C 379,831 376,849 392,858 C 408,866 422,849 430,830 C 439,809 454,797 468,806 C 482,815 480,839 495,852 C 508,864 525,853 536,835 C 548,816 563,809 577,821 C 591,834 590,854 606,868 C 619,879 636,868 650,855"/>
+
+  <!-- Front courtyard trees framing the entrance -->
+  <path class="nus-outline-beam nus-outline-beam-glow nus-outline-entrance-left" pathLength="1000" d="M 738,898 C 750,881 755,852 770,831 C 785,810 807,803 826,816 C 843,830 849,852 861,876 C 869,892 881,902 896,908"/>
+  <path class="nus-outline-beam nus-outline-beam-core nus-outline-entrance-left" pathLength="1000" d="M 738,898 C 750,881 755,852 770,831 C 785,810 807,803 826,816 C 843,830 849,852 861,876 C 869,892 881,902 896,908"/>
+  <path class="nus-outline-beam nus-outline-beam-glow nus-outline-entrance-right" pathLength="1000" d="M 1248,903 C 1262,881 1271,851 1288,831 C 1305,809 1328,802 1347,817 C 1365,832 1370,855 1383,879 C 1392,895 1407,906 1421,911"/>
+  <path class="nus-outline-beam nus-outline-beam-core nus-outline-entrance-right" pathLength="1000" d="M 1248,903 C 1262,881 1271,851 1288,831 C 1305,809 1328,802 1347,817 C 1365,832 1370,855 1383,879 C 1392,895 1407,906 1421,911"/>
 </svg>
 
         <div class="hero">
