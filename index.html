@@ -2596,7 +2596,7 @@ html.nus-desktop-zoom-layout .hero .logo{
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=donate-width-name-proportional-4-20261221"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=donate-mobile-bank-app-v1-20261221"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
@@ -2615,26 +2615,75 @@ html.nus-desktop-zoom-layout .hero .logo{
             const mobilePortrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
             if (mobilePortrait.matches) frame.style.height = '1px';
             let portaledMeta = null;
+            let flowOrderObserver = null;
+
             function placeMetaForViewport() {
               try {
                 const childDoc = frame.contentDocument;
                 const meta = portaledMeta || childDoc?.getElementById('nus-bottom-meta');
-                const resourceGrid = document.querySelector('.flow .resource-grid');
-                if (!meta || !resourceGrid) return;
+                const flow = document.querySelector('.flow');
+                const donateDialog = childDoc?.getElementById('nus-donate-dialog');
+                const donateStyle = childDoc?.getElementById('nus-donate-dialog-v1');
+                if (!meta || !flow) return;
+
                 if (mobilePortrait.matches) {
-                  if (meta.ownerDocument !== document || meta.parentElement !== document.querySelector('.flow')) {
-                    document.querySelector('.flow').appendChild(meta);
+                  /* Chuyển hai thẻ thống kê/nhà phát triển xuống sau TOÀN BỘ
+                     nội dung đăng ký và thông tin; .flow là phần cuối của panel. */
+                  if (meta.ownerDocument !== document || meta.parentElement !== flow ||
+                      flow.lastElementChild !== meta) {
+                    flow.appendChild(meta);
                   }
                   meta.classList.add('nus-mobile-meta-portal');
                   portaledMeta = meta;
-                } else if (meta.ownerDocument !== childDoc || meta.parentElement !== childDoc.querySelector('main.shell')) {
-                  meta.classList.remove('nus-mobile-meta-portal');
-                  const events = childDoc.getElementById('events');
-                  if (events) events.insertAdjacentElement('afterend', meta);
-                  portaledMeta = null;
+
+                  /* Trên điện thoại, iframe chỉ cao 1px. Chuyển cả cửa sổ DONATE
+                     ra trang cha để hộp QR và nút mở app không bị kẹt trong iframe. */
+                  if (donateDialog && donateDialog.ownerDocument !== document) {
+                    document.body.appendChild(donateDialog);
+                  }
+                  if (donateStyle && !document.getElementById('nus-donate-dialog-v1')) {
+                    document.head.appendChild(donateStyle.cloneNode(true));
+                  }
+                } else {
+                  if (meta.ownerDocument !== childDoc ||
+                      meta.parentElement !== childDoc.querySelector('main.shell')) {
+                    meta.classList.remove('nus-mobile-meta-portal');
+                    const events = childDoc.getElementById('events');
+                    if (events) events.insertAdjacentElement('afterend', meta);
+                    portaledMeta = null;
+                  }
+                  if (donateDialog && donateDialog.ownerDocument !== childDoc) {
+                    childDoc.body.appendChild(donateDialog);
+                  }
+                  const copiedDonateStyle = document.getElementById('nus-donate-dialog-v1');
+                  if (copiedDonateStyle) copiedDonateStyle.remove();
                 }
               } catch (_) {}
             }
+
+            function keepMetaAtPageEnd() {
+              const flow = document.querySelector('.flow');
+              if (!flow || flowOrderObserver) return;
+              flowOrderObserver = new MutationObserver(() => {
+                if (!mobilePortrait.matches || !portaledMeta) return;
+                if (portaledMeta.parentElement === flow &&
+                    flow.lastElementChild !== portaledMeta) {
+                  flow.appendChild(portaledMeta);
+                }
+              });
+              flowOrderObserver.observe(flow, { childList:true });
+            }
+
+            const onDocumentReady = () => {
+              keepMetaAtPageEnd();
+              placeMetaForViewport();
+            };
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', onDocumentReady, { once:true });
+            } else {
+              onDocumentReady();
+            }
+
             frame.addEventListener('load', () => {
               frame.contentWindow.postMessage(
                 { type: 'nus-event-size-request' },
