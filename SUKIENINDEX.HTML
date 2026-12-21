@@ -915,6 +915,135 @@
   animation:none!important;
 }
 </style>
+<style id="nus-suggested-news-widget-v1">
+/* Small recommended-article module directly below the monthly topic image. */
+.nus-suggested-news{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:clamp(9px,1vw,13px)!important;
+  border:1px solid rgba(35,82,103,.12)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(242,248,249,.96))!important;
+  box-shadow:0 4px 14px rgba(23,61,92,.055)!important;
+}
+.nus-suggested-news-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  min-width:0!important;
+  margin:0 0 7px!important;
+}
+.nus-suggested-news-title{
+  min-width:0!important;
+  margin:0!important;
+  color:#24485d!important;
+  font-size:clamp(8px,.68vw,10px)!important;
+  font-weight:950!important;
+  letter-spacing:.055em!important;
+  line-height:1.25!important;
+}
+.nus-suggested-news-more{
+  flex:0 0 auto!important;
+  color:#168b83!important;
+  font-size:clamp(6px,.52vw,8px)!important;
+  font-weight:900!important;
+  letter-spacing:.035em!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+}
+.nus-suggested-news-list{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+.nus-suggested-news-item{
+  display:grid!important;
+  grid-template-columns:clamp(76px,8.3vw,104px) minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:9px!important;
+  min-width:0!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  padding:5px!important;
+  border:1px solid rgba(35,82,103,.075)!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.82)!important;
+  color:inherit!important;
+  text-decoration:none!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.nus-suggested-news-item:hover{
+  background:#fff!important;
+  border-color:rgba(22,139,131,.25)!important;
+  transform:translateY(-1px)!important;
+}
+.nus-suggested-news-image{
+  display:block!important;
+  width:100%!important;
+  height:clamp(48px,4.8vw,66px)!important;
+  min-width:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:7px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  background:#eaf1f4!important;
+}
+.nus-suggested-news-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+  gap:4px!important;
+}
+.nus-suggested-news-item-title{
+  display:-webkit-box!important;
+  width:100%!important;
+  overflow:hidden!important;
+  color:#25475b!important;
+  font-size:clamp(8px,.69vw,10px)!important;
+  font-weight:850!important;
+  line-height:1.28!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+}
+.nus-suggested-news-date{
+  display:block!important;
+  color:#7c8c96!important;
+  font-size:clamp(6px,.5vw,7.5px)!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+  letter-spacing:.025em!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news{padding:8px!important;border-radius:12px!important}
+  .nus-suggested-news-head{margin-bottom:6px!important}
+  .nus-suggested-news-title{font-size:8px!important}
+  .nus-suggested-news-more{font-size:7px!important}
+  .nus-suggested-news-list{gap:5px!important}
+  .nus-suggested-news-item{
+    grid-template-columns:82px minmax(0,1fr)!important;
+    gap:8px!important;padding:4px!important;border-radius:9px!important;
+  }
+  .nus-suggested-news-image{height:52px!important}
+  .nus-suggested-news-item-title{font-size:9px!important;line-height:1.24!important}
+  .nus-suggested-news-date{font-size:6.5px!important}
+}
+@media(max-width:380px){
+  .nus-suggested-news-item{grid-template-columns:72px minmax(0,1fr)!important;gap:7px!important}
+  .nus-suggested-news-image{height:47px!important}
+  .nus-suggested-news-item-title{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-suggested-news-item{transition:none!important}
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -1120,6 +1249,79 @@
       window.addEventListener('resize', () => fitEventTitle(title));
     }
 
+
+    // BẢN TIN GỢI Ý: ba bài mới nhất từ chuyên mục Nhà Ứng Sinh TGP Hà Nội.
+    // Mỗi bài dùng đúng một ảnh đại diện và một liên kết duy nhất đến bài gốc.
+    const SUGGESTED_NEWS = [
+      {
+        title: "Đêm nhạc Thánh ca Acoustic tại Nhà Ứng sinh Thánh Gio-an Hà Nội",
+        date: "14/12/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/12/ung-sinh-dem-nhac-1.jpg",
+        url: "https://www.tonggiaophanhanoi.org/dem-nhac-thanh-ca-acoustic-tai-nha-ung-sinh-thanh-gio-an-ha-noi/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an tĩnh tâm Mùa Vọng",
+        date: "07/12/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/12/ung-sinh-7-12-2026-3.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-tinh-tam-mua-vong/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an cầu nguyện cho các tín hữu đã qua đời",
+        date: "16/11/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/11/nha-ung-sinh-1.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-cau-nguyen-cho-cac-tin-huu-da-qua-doi/"
+      }
+    ];
+
+    function renderSuggestedNews() {
+      const host = document.getElementById('events');
+      if (!host || !SUGGESTED_NEWS.length) return;
+
+      const panel = element('section', 'nus-suggested-news');
+      panel.id = 'nus-suggested-news';
+      panel.setAttribute('aria-labelledby', 'nus-suggested-news-title');
+
+      const header = element('div', 'nus-suggested-news-head');
+      const heading = element('h3', 'nus-suggested-news-title', 'BÀI VIẾT ĐƯỢC ĐỀ XUẤT');
+      heading.id = 'nus-suggested-news-title';
+      const more = element('a', 'nus-suggested-news-more', 'XEM TẤT CẢ');
+      more.href = 'https://www.tonggiaophanhanoi.org/category/on-thien-trieu/nha-ung-sinh/';
+      more.target = '_blank';
+      more.rel = 'noopener noreferrer';
+      more.setAttribute('aria-label', 'Xem tất cả bài viết Nhà Ứng Sinh trên website Tổng Giáo phận Hà Nội');
+      header.append(heading, more);
+
+      const list = element('div', 'nus-suggested-news-list');
+      for (const item of SUGGESTED_NEWS) {
+        const link = element('a', 'nus-suggested-news-item');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', item.title + ' — ' + item.date);
+
+        const image = element('img', 'nus-suggested-news-image');
+        image.src = item.image;
+        image.alt = item.title;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+
+        const copy = element('span', 'nus-suggested-news-copy');
+        const title = element('span', 'nus-suggested-news-item-title', item.title);
+        const date = element('span', 'nus-suggested-news-date', item.date + ' · TGP HÀ NỘI');
+        copy.append(title, date);
+        link.append(image, copy);
+        list.append(link);
+      }
+
+      panel.append(header, list);
+      const monthlyTopic = host.querySelector('.event');
+      if (monthlyTopic && monthlyTopic.nextSibling) {
+        host.insertBefore(panel, monthlyTopic.nextSibling);
+      } else {
+        host.append(panel);
+      }
+    }
+    renderSuggestedNews();
 
     // Hai thẻ cuối trang: Thống kê truy cập và Nhà phát triển.
     // Liên kết YouTube và Zalo đã nằm trong thẻ Nhà phát triển.
