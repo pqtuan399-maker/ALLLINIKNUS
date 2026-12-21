@@ -810,10 +810,10 @@
 
       // Very long titles on narrow phones: preserve one line as a last resort.
       const measured = measureAt(size);
-      const scale = measured > available ? Math.max(0.62, available / measured) : 1;
+      const scale = measured > available ? available / measured : 1;
       title.style.setProperty('font-size', size + 'px', 'important');
-      title.style.transform = scale < 1 ? 'scaleX(' + scale + ')' : 'none';
-      title.style.transformOrigin = 'left center';
+      title.style.setProperty('transform', scale < 1 ? 'scaleX(' + scale + ')' : 'none', 'important');
+      title.style.setProperty('transform-origin', 'left center', 'important');
     }
 
     for (const event of EVENTS) {
