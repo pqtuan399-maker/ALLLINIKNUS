@@ -1646,7 +1646,7 @@
         </div>
       </div>
       <button class="nus-donate-open-app" id="nus-donate-download-qr" type="button">TẢI ẢNH QR VỀ ĐIỆN THOẠI</button>
-      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Nhập số tiền rồi nhấn nút tải ảnh QR. Bạn có thể mở ứng dụng ngân hàng bất kỳ và quét mã đã lưu trong điện thoại.</p>
+      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Nhập số tiền rồi nhấn nút. Trên iPhone, ảnh QR sẽ mở riêng; nhấn giữ ảnh và chọn “Lưu vào Ảnh”.</p>
     </div>
     </div>
     <p class="nus-donate-foot">Mở ứng dụng ngân hàng và quét mã QR để chuyển khoản. Vui lòng kiểm tra thông tin người nhận trước khi xác nhận.</p>
@@ -1742,17 +1742,15 @@
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
     if (isIOS) {
-      const imageTab = document.createElement('a');
-      imageTab.href = url;
-      imageTab.target = '_blank';
-      imageTab.rel = 'noopener';
-      imageTab.style.position = 'fixed';
-      imageTab.style.left = '-9999px';
-      document.body.appendChild(imageTab);
-      imageTab.click();
-      imageTab.remove();
+      // Open the image directly within the real tap gesture. Hidden synthetic
+      // anchor clicks are often blocked by iOS in-app browsers.
+      const imageTab = window.open(url, '_blank');
       paymentHint.dataset.state = 'ready';
-      paymentHint.textContent = 'Ảnh QR đang mở ở trang mới. Nhấn giữ trực tiếp vào mã QR, chọn “Lưu vào Ảnh” hoặc “Lưu hình ảnh”.';
+      if (imageTab) {
+        paymentHint.textContent = 'Ảnh QR đã mở ở trang mới. Nhấn giữ trực tiếp vào ảnh, chọn “Lưu vào Ảnh”.';
+      } else {
+        paymentHint.textContent = 'Trình duyệt đã chặn mở tab mới. Hãy chạm giữ ảnh QR đang hiển thị phía trên để lưu vào Ảnh.';
+      }
       return;
     }
 
