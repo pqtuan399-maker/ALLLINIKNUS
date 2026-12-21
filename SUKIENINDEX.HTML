@@ -1671,12 +1671,12 @@
       <p class="nus-donate-payment-title">CHUYỂN KHOẢN TỪ NGÂN HÀNG HOẶC VÍ ĐIỆN TỬ</p>
       <div class="nus-donate-payment-fields">
         <div class="nus-donate-payment-field">
-          <label for="nus-donate-amount">1. Nhập số tiền muốn ủng hộ (VNĐ)</label>
+          <label for="nus-donate-amount">BƯỚC 2 · Nhập số tiền muốn ủng hộ (VNĐ)</label>
           <input id="nus-donate-amount" name="amount" type="number" inputmode="numeric" min="1000" step="1000" placeholder="Ví dụ: 50000" autocomplete="off">
         </div>
       </div>
       <div class="nus-donate-bank-picker">
-        <p class="nus-donate-bank-label">2. Chọn ngân hàng bạn đang sử dụng</p>
+        <p class="nus-donate-bank-label">BƯỚC 3 · Chọn ngân hàng bạn đang sử dụng</p>
         <div class="nus-donate-bank-grid">
           <button class="nus-donate-bank-button" type="button" data-bank-app="icb" data-autofill="1" aria-label="Mở ứng dụng VietinBank"><span class="nus-donate-bank-mark">VIETINBANK</span><span class="nus-donate-bank-name">VietinBank</span></button>
           <button class="nus-donate-bank-button" type="button" data-bank-app="bidv" data-autofill="1" aria-label="Mở ứng dụng BIDV"><span class="nus-donate-bank-mark">BIDV</span><span class="nus-donate-bank-name">BIDV</span></button>
@@ -1855,13 +1855,28 @@
     if (!mark || !domain) return;
     const fallback = mark.textContent.trim();
     const img = document.createElement('img');
-    img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128';
+    const iconSources = [
+      'https://favicon.im/' + encodeURIComponent(domain) + '?larger=true',
+      'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(domain) + '.ico',
+      'https://' + domain + '/favicon.ico',
+      'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128'
+    ];
+    let iconSourceIndex = 0;
     img.alt = '';
     img.loading = 'eager';
+    img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
-    img.onerror = () => { mark.textContent = fallback; };
+    img.onerror = () => {
+      iconSourceIndex += 1;
+      if (iconSourceIndex < iconSources.length) {
+        img.src = iconSources[iconSourceIndex];
+      } else {
+        mark.textContent = fallback;
+      }
+    };
     mark.textContent = '';
     mark.appendChild(img);
+    img.src = iconSources[iconSourceIndex];
   };
   [...bankButtons].forEach(button => {
     button.setAttribute('aria-pressed', 'false');
