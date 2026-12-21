@@ -594,6 +594,37 @@
 .embedded .nus-bottom-meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(7px,1vw,12px)!important;margin-top:clamp(8px,1vw,14px)!important}
 @media(max-width:760px){.embedded .events,.events{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;grid-template-areas:"topic"!important}.embedded .nus-bottom-meta,.nus-bottom-meta{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+<style id="nus-topic-card-full-width-hq-v2">
+/* Expand the monthly topic image to the full width on PC and mobile. */
+.embedded .events{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  grid-template-areas:"topic"!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.embedded .events>.event{
+  grid-area:topic!important;
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  justify-self:stretch!important;align-self:stretch!important;
+  margin:0!important;
+}
+.embedded .events>.event>.event-image-frame{
+  display:block!important;width:100%!important;max-width:none!important;
+  aspect-ratio:16/9!important;height:auto!important;min-height:0!important;
+}
+.embedded .events>.event>.event-image-frame>.event-image{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:center center!important;
+}
+.embedded .events>.event>.event-content{width:100%!important;max-width:none!important}
+@media(max-width:760px){
+  .embedded .events>.event,
+  .embedded .events>.event>.event-image-frame{width:100%!important;max-width:none!important}
+}
+</style>
 </head>
 <body>
   <header class="masthead">
