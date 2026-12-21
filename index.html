@@ -2200,11 +2200,11 @@ html.nus-desktop-zoom-layout .flow>.section-label.nus-cute-heading{
   font-size:calc(11px / var(--nus-desktop-scale,1))!important;
 }
 html.nus-desktop-zoom-layout .flow>.section-label.nus-info-heading{
-  margin-top:calc(9px / var(--nus-desktop-scale,1))!important;
+  margin-top:var(--nus-zoom-info-gap,9px)!important;
 }
 html.nus-desktop-zoom-layout .meal-grid,
 html.nus-desktop-zoom-layout .resource-grid{
-  grid-auto-rows:calc(82px / var(--nus-desktop-scale,1))!important;
+  grid-auto-rows:var(--nus-zoom-card-height,94px)!important;
   gap:var(--nus-zoom-grid-gap,8px)!important;
 }
 html.nus-desktop-zoom-layout .meal-grid>.option,
@@ -2225,7 +2225,7 @@ html.nus-desktop-zoom-layout .resource-grid>.option .icon-wrap{
 }
 html.nus-desktop-zoom-layout .meal-grid>.option .app-icon,
 html.nus-desktop-zoom-layout .resource-grid>.option .app-icon{
-  width:calc(var(--nus-zoom-icon-size,40px) * .82)!important;
+  width:var(--nus-zoom-icon-image-size,32px)!important;
   height:calc(var(--nus-zoom-icon-size,40px) * .82)!important;
   max-width:100%!important;
   max-height:100%!important;
@@ -2306,21 +2306,21 @@ html.nus-desktop-zoom-layout .resource-grid>.option .arrow{
   align-self:center!important;
   width:var(--nus-zoom-arrow-column,18px)!important;
   height:var(--nus-zoom-arrow-column,18px)!important;
-  font-size:calc(var(--nus-zoom-arrow-column,18px) * .9)!important;
+  font-size:var(--nus-zoom-arrow-font-size,16px)!important;
   transform:none!important;
 }
 html.nus-desktop-zoom-layout .hero h1{
-  font-size:calc(26px / var(--nus-desktop-scale,1))!important;
+  font-size:var(--nus-zoom-header-title-size,26px)!important;
 }
 html.nus-desktop-zoom-layout .hero .subtitle{
-  font-size:calc(9px / var(--nus-desktop-scale,1))!important;
+  font-size:var(--nus-zoom-header-subtitle-size,9px)!important;
 }
 html.nus-desktop-zoom-layout .hero .verse{
-  font-size:calc(12px / var(--nus-desktop-scale,1))!important;
+  font-size:var(--nus-zoom-header-verse-size,12px)!important;
 }
 html.nus-desktop-zoom-layout .hero .logo{
-  width:calc(58px / var(--nus-desktop-scale,1))!important;
-  height:calc(64px / var(--nus-desktop-scale,1))!important;
+  width:var(--nus-zoom-header-logo-width,58px)!important;
+  height:var(--nus-zoom-header-logo-height,64px)!important;
 }
 </style>
 </head>
@@ -2769,6 +2769,8 @@ html.nus-desktop-zoom-layout .hero .logo{
 
       card.style.setProperty('--nus-zoom-icon-column', (iconPx / scale) + 'px');
       card.style.setProperty('--nus-zoom-icon-size', (iconPx / scale) + 'px');
+      card.style.setProperty('--nus-zoom-icon-image-size', (iconPx * .82 / scale) + 'px');
+      card.style.setProperty('--nus-zoom-arrow-font-size', (arrowPx * .9 / scale) + 'px');
       card.style.setProperty('--nus-zoom-arrow-column', (arrowPx / scale) + 'px');
       card.style.setProperty('--nus-zoom-card-gap', (gapPx / scale) + 'px');
       card.style.setProperty('--nus-zoom-card-padding', (padPx / scale) + 'px');
@@ -2804,6 +2806,13 @@ html.nus-desktop-zoom-layout .hero .logo{
     root.style.setProperty('--nus-desktop-canvas-width', (viewportWidth / scale) + 'px');
     root.style.setProperty('--nus-desktop-canvas-height', (viewportHeight / scale) + 'px');
     root.style.setProperty('--nus-zoom-header-height', (68 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-card-height', (82 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-info-gap', (9 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-header-title-size', (26 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-header-subtitle-size', (9 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-header-verse-size', (12 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-header-logo-width', (58 / scale) + 'px');
+    root.style.setProperty('--nus-zoom-header-logo-height', (64 / scale) + 'px');
     root.style.setProperty('--nus-zoom-footer-height', (22 / scale) + 'px');
     root.style.setProperty('--nus-zoom-section-height', (38 / scale) + 'px');
     root.style.setProperty('--nus-zoom-grid-gap', (8 / scale) + 'px');
