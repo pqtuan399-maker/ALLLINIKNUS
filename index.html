@@ -1806,38 +1806,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
   .nus-heading-text{animation:none!important}
 }
 </style>
-<style id="nus-stjohn-desktop-presence-css-v1">
-@media screen and (min-width:851px){
-  #nus-stjohn-desktop-presence{
-    position:fixed!important;
-    left:clamp(8px,1.2vw,22px)!important;
-    bottom:0!important;
-    z-index:9000!important;
-    display:block!important;
-    width:clamp(112px,12.5vw,178px)!important;
-    height:auto!important;
-    max-height:34vh!important;
-    object-fit:contain!important;
-    object-position:left bottom!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:0!important;
-    background:transparent!important;
-    box-shadow:none!important;
-    opacity:.98!important;
-    pointer-events:none!important;
-    user-select:none!important;
-    -webkit-user-select:none!important;
-  }
-}
-@media screen and (max-width:850px){
-  #nus-stjohn-desktop-presence{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #nus-stjohn-desktop-presence{animation:none!important}
-}
-</style>
+
 </head>
   <body>
     <main class="app">
@@ -2219,42 +2188,7 @@ html,body{width:100%;min-width:320px;max-width:100%}
   
 
 
-<video
-  id="nus-stjohn-desktop-presence"
-  muted
-  loop
-  playsinline
-  preload="none"
-  aria-hidden="true"
-  tabindex="-1"
-  data-src="background-assets/stjohn-writing-smooth.webm?v=20261221"
-></video>
-<script id="nus-stjohn-desktop-presence-js-v1">
-(() => {
-  const video = document.getElementById('nus-stjohn-desktop-presence');
-  if (!video) return;
-  const desktop = window.matchMedia('(min-width:851px)');
-  const sync = () => {
-    if (desktop.matches) {
-      if (!video.getAttribute('src')) {
-        video.src = video.dataset.src;
-        video.load();
-      }
-      const playing = video.play();
-      if (playing && typeof playing.catch === 'function') playing.catch(() => {});
-    } else {
-      video.pause();
-      if (video.hasAttribute('src')) {
-        video.removeAttribute('src');
-        video.load();
-      }
-    }
-  };
-  sync();
-  if (desktop.addEventListener) desktop.addEventListener('change', sync);
-  else desktop.addListener(sync);
-})();
-</script>
+
 </body>
 </html>
 
