@@ -2007,8 +2007,8 @@ html.nus-desktop-zoom-layout .event-section iframe{
   width:100%!important;
   max-width:100%!important;
   min-width:0!important;
-  height:520px!important;
-  min-height:360px!important;
+  height:520px;
+  min-height:360px;
   max-height:none!important;
   margin:0!important;
   border-radius:16px!important;
@@ -2682,7 +2682,7 @@ html.nus-desktop-zoom-layout canvas{max-width:100%}
   const root = document.documentElement;
   const finePointer = window.matchMedia('(pointer:fine)');
   const update = () => {
-    const isDesktopPointer = finePointer.matches;
+    const isDesktopPointer = finePointer.matches || window.innerWidth > 850;
     if (!isDesktopPointer) {
       root.classList.remove('nus-desktop-zoom-layout');
       root.style.removeProperty('--nus-desktop-scale');
