@@ -2413,6 +2413,79 @@ html.nus-desktop-zoom-layout .hero .logo{
   }
 }
 </style>
+<style id="nus-social-portal-uniform-size-v3">
+/* These controls are portaled out of the event iframe on mobile portrait.
+   Normalize the button element with the same sizing as the Zalo/YouTube links. */
+@media screen and (max-width:600px) and (orientation:portrait){
+  .flow > .nus-mobile-meta-portal .nus-developer-social{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    gap:5px!important;
+    width:auto!important;
+    max-width:100%!important;
+    margin-top:6px!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-social-link{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    flex:0 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:24px!important;
+    min-height:24px!important;
+    max-height:24px!important;
+    margin:0!important;
+    padding:3px 7px!important;
+    gap:4px!important;
+    border:1px solid #dce7ed!important;
+    border-radius:999px!important;
+    background:#fff!important;
+    font-family:inherit!important;
+    font-size:8px!important;
+    font-weight:850!important;
+    line-height:1!important;
+    text-decoration:none!important;
+    white-space:nowrap!important;
+  }
+  .flow > .nus-mobile-meta-portal .nus-social-link svg{
+    display:block!important;
+    flex:0 0 11px!important;
+    width:11px!important;
+    height:11px!important;
+    margin:0!important;
+  }
+  .flow > .nus-mobile-meta-portal .donate-social{
+    appearance:none!important;
+    -webkit-appearance:none!important;
+    color:#936516!important;
+    border-color:rgba(190,143,56,.38)!important;
+    background:linear-gradient(135deg,#fffaf0,#fff1d4)!important;
+    cursor:pointer!important;
+  }
+  .flow > .nus-mobile-meta-portal .donate-social svg{
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+  }
+  @media(max-width:480px){
+    .flow > .nus-mobile-meta-portal .nus-social-link{
+      height:24px!important;
+      min-height:24px!important;
+      max-height:24px!important;
+      padding:3px 6px!important;
+      font-size:7px!important;
+    }
+    .flow > .nus-mobile-meta-portal .nus-social-link svg{
+      flex-basis:10px!important;width:10px!important;height:10px!important;
+    }
+  }
+}
+</style>
 </head>
   <body>
     <main class="app">
@@ -2433,7 +2506,7 @@ html.nus-desktop-zoom-layout .hero .logo{
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=topic-title-large-pdf-bg-2560-20261221"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=donate-button-uniform-3-20261221"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
