@@ -773,6 +773,12 @@
 }
 .nus-donate-bank-button:hover{transform:translateY(-2px);border-color:#0a9b90;background:#f4fbfa;box-shadow:0 5px 13px rgba(18,72,86,.09)}
 .nus-donate-bank-button:active{transform:translateY(0) scale(.98)}
+.nus-donate-bank-button.is-selected{
+  border-color:#078b83;background:#eaf8f5;
+  box-shadow:0 0 0 2px rgba(7,139,131,.16),0 5px 13px rgba(18,72,86,.08);
+}
+.nus-donate-bank-button.is-selected .nus-donate-bank-mark{background:#078b83;color:#fff}
+.nus-donate-bank-button:focus-visible{outline:3px solid #078b83;outline-offset:2px}
 .nus-donate-bank-mark{
   display:grid;place-items:center;flex:0 0 34px;width:34px;height:30px;padding:2px;
   border-radius:8px;background:#edf4f6;color:#1b5368;font-size:8px;font-weight:950;line-height:1.05;text-align:center;
@@ -1700,7 +1706,8 @@
           <button class="nus-donate-bank-button" type="button" data-bank-app="cimb" data-autofill="0" aria-label="Mở ứng dụng CIMB"><span class="nus-donate-bank-mark">CIMB</span><span class="nus-donate-bank-name">CIMB</span></button>
         </div>
       </div>
-      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Nhập số tiền, sau đó nhấn trực tiếp vào ngân hàng của bạn. Ứng dụng được chọn sẽ mở để bạn kiểm tra và xác nhận giao dịch.</p>
+      <button class="nus-donate-open-app" type="button" id="nus-donate-open-app">CHUYỂN KHOẢN / ỦNG HỘ</button>
+      <p class="nus-donate-payment-hint" id="nus-donate-payment-hint" aria-live="polite">Chọn ngân hàng bạn đang sử dụng, nhập số tiền, sau đó nhấn “CHUYỂN KHOẢN / ỦNG HỘ” để mở ứng dụng ngân hàng đã chọn.</p>
     </div>
     </div>
     <p class="nus-donate-foot">Mở ứng dụng ngân hàng và quét mã QR để chuyển khoản. Vui lòng kiểm tra thông tin người nhận trước khi xác nhận.</p>
@@ -1754,36 +1761,55 @@
     window.setTimeout(() => { copyButton.textContent = 'SAO CHÉP'; }, 1800);
   });
 
-  if (bankButtons.length && amountInput && paymentHint) {
+  const confirmButton = document.getElementById('nus-donate-open-app');
+  let selectedBankButton = null;
+
+  if (bankButtons.length && amountInput && paymentHint && confirmButton) {
     bankButtons.forEach(bankButton => {
+      bankButton.setAttribute('aria-pressed', 'false');
       bankButton.addEventListener('click', () => {
-        const app = bankButton.dataset.bankApp;
-        const amount = Number(amountInput.value);
-        if (!Number.isSafeInteger(amount) || amount < 1000) {
-          paymentHint.dataset.state = 'error';
-          paymentHint.textContent = 'Vui lòng nhập số tiền ủng hộ từ 1.000 VNĐ trở lên trước khi chọn ngân hàng.';
-          amountInput.focus();
-          return;
+        if (selectedBankButton) {
+          selectedBankButton.classList.remove('is-selected');
+          selectedBankButton.setAttribute('aria-pressed', 'false');
         }
-
-        const paymentUrl = new URL('https://dl.vietqr.io/pay');
-        paymentUrl.searchParams.set('app', app);
-        paymentUrl.searchParams.set('ba', account + '@mb');
-        paymentUrl.searchParams.set('am', String(amount));
-        paymentUrl.searchParams.set('tn', transferNote);
-        paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
-        paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
-
-        paymentHint.dataset.state = 'ready';
-        paymentHint.textContent = bankButton.dataset.autofill === '1'
-          ? 'Đang mở ứng dụng ngân hàng bạn vừa chọn với thông tin chuyển khoản được điền sẵn (nếu ứng dụng hỗ trợ). Vui lòng kiểm tra trước khi xác nhận.'
-          : 'Đang mở ứng dụng ngân hàng bạn vừa chọn. Nếu chưa tự điền, vui lòng kiểm tra và nhập thông tin người nhận MB Bank · STK 0845507399 · PHAM QUOC TUAN.';
-        let targetWindow = window;
-        try {
-          if (window.top && window.top.location.origin === window.location.origin) targetWindow = window.top;
-        } catch (_) {}
-        targetWindow.location.assign(paymentUrl.toString());
+        selectedBankButton = bankButton;
+        bankButton.classList.add('is-selected');
+        bankButton.setAttribute('aria-pressed', 'true');
+        paymentHint.dataset.state = 'selected';
+        paymentHint.textContent = 'Đã chọn ' + bankButton.querySelector('.nus-donate-bank-name').textContent.trim() +
+          '. Nhập số tiền rồi nhấn “CHUYỂN KHOẢN / ỦNG HỘ” để mở ứng dụng ngân hàng này.';
       });
+    });
+
+    confirmButton.addEventListener('click', () => {
+      if (!selectedBankButton) {
+        paymentHint.dataset.state = 'error';
+        paymentHint.textContent = 'Vui lòng chọn ngân hàng bạn đang sử dụng trước khi chuyển khoản.';
+        return;
+      }
+      const amount = Number(amountInput.value);
+      if (!Number.isSafeInteger(amount) || amount < 1000) {
+        paymentHint.dataset.state = 'error';
+        paymentHint.textContent = 'Vui lòng nhập số tiền ủng hộ từ 1.000 VNĐ trở lên.';
+        amountInput.focus();
+        return;
+      }
+
+      const paymentUrl = new URL('https://dl.vietqr.io/pay');
+      paymentUrl.searchParams.set('app', selectedBankButton.dataset.bankApp);
+      paymentUrl.searchParams.set('ba', account + '@mb');
+      paymentUrl.searchParams.set('am', String(amount));
+      paymentUrl.searchParams.set('tn', transferNote);
+      paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
+      paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
+
+      paymentHint.dataset.state = 'ready';
+      paymentHint.textContent = 'Đang mở ứng dụng ngân hàng bạn đã chọn. Vui lòng kiểm tra đúng người nhận, số tiền và nội dung trước khi xác nhận giao dịch.';
+      let targetWindow = window;
+      try {
+        if (window.top && window.top.location.origin === window.location.origin) targetWindow = window.top;
+      } catch (_) {}
+      targetWindow.location.assign(paymentUrl.toString());
     });
   }
 })();
