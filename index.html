@@ -1859,6 +1859,381 @@ html,body{width:100%;min-width:320px;max-width:100%}
   .nus-architecture-light-details{animation:none!important;opacity:.42!important;transform:none!important}
 }
 </style>
+<style id="nus-desktop-zoom-stable-v1">
+/* DESKTOP ZOOM CANVAS
+   Browser zoom changes the CSS viewport, not the virtual design canvas.
+   This keeps the PC grid geometry constant while card text scales inside each card. */
+html.nus-desktop-zoom-layout,
+html.nus-desktop-zoom-layout body{
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  overflow:hidden!important;
+}
+html.nus-desktop-zoom-layout body{
+  position:fixed!important;
+  inset:0!important;
+  background-color:#eaf4f6!important;
+  background-image:url("background-assets/NUS-background-original.png?v=20261221")!important;
+  background-position:center bottom!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html.nus-desktop-zoom-layout body::before{display:none!important;animation:none!important}
+html.nus-desktop-zoom-layout .app{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:var(--nus-desktop-canvas-width)!important;
+  height:var(--nus-desktop-canvas-height)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  transform:scale(var(--nus-desktop-scale))!important;
+  transform-origin:top left!important;
+}
+html.nus-desktop-zoom-layout .panel{
+  position:relative!important;
+  isolation:isolate!important;
+  display:grid!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  overflow:hidden!important;
+  grid-template-columns:minmax(0,.84fr) minmax(0,1.72fr)!important;
+  grid-template-rows:clamp(78px,7.6%,104px) minmax(0,1fr) 24px!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html.nus-desktop-zoom-layout .panel::before,
+html.nus-desktop-zoom-layout .panel::after{display:none!important}
+html.nus-desktop-zoom-layout .nus-architecture-aura{display:block!important}
+
+/* Stable masthead: never collapse into the mobile header when the browser is zoomed in. */
+html.nus-desktop-zoom-layout .panel>.hero{
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  grid-column:1/-1!important;
+  grid-row:1!important;
+  display:grid!important;
+  grid-template-columns:clamp(54px,4cqi,76px) minmax(0,1fr) minmax(150px,.27fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  align-self:stretch!important;
+  column-gap:clamp(8px,.8cqi,16px)!important;
+  width:auto!important;
+  height:100%!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:5px clamp(12px,1.2cqi,26px)!important;
+  overflow:hidden!important;
+  z-index:1000!important;
+  container-type:inline-size;
+}
+html.nus-desktop-zoom-layout .hero .logo{
+  grid-column:1!important;
+  grid-row:1/3!important;
+  width:clamp(48px,3.8cqi,70px)!important;
+  height:clamp(54px,4.2cqi,78px)!important;
+}
+html.nus-desktop-zoom-layout .hero h1{
+  grid-column:2!important;
+  grid-row:1!important;
+  min-width:0!important;
+  font-size:clamp(19px,1.75cqi,34px)!important;
+  line-height:1.08!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+html.nus-desktop-zoom-layout .hero .subtitle{
+  grid-column:2!important;
+  grid-row:2!important;
+  min-width:0!important;
+  font-size:clamp(7px,.55cqi,10px)!important;
+  line-height:1.25!important;
+  letter-spacing:.12em!important;
+  white-space:nowrap!important;
+}
+html.nus-desktop-zoom-layout .hero .verse{
+  grid-column:3!important;
+  grid-row:1/3!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:clamp(9px,.78cqi,15px)!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+}
+
+/* Keep the two main desktop panes side-by-side at every browser zoom level. */
+html.nus-desktop-zoom-layout .event-section{
+  grid-column:1!important;
+  grid-row:2!important;
+  order:initial!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:auto!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:clamp(9px,.7cqi,16px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  border-right:1px solid rgba(30,54,70,.10)!important;
+  border-bottom:0!important;
+  background:transparent!important;
+}
+html.nus-desktop-zoom-layout .event-section iframe{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:520px!important;
+  min-height:360px!important;
+  max-height:none!important;
+  margin:0!important;
+  border-radius:16px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html.nus-desktop-zoom-layout .flow{
+  grid-column:2!important;
+  grid-row:2!important;
+  order:initial!important;
+  display:block!important;
+  width:auto!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:12px clamp(12px,1cqi,20px) 16px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  background:transparent!important;
+  container-type:inline-size;
+  scrollbar-width:thin;
+}
+
+/* Preserve 3 meal cards and 4 resource cards per row on PC.
+   The card boxes keep a compact, constant height; only their text/icon sizes flex. */
+html.nus-desktop-zoom-layout .flow>.section-label.nus-cute-heading{
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  min-height:43px!important;
+  height:43px!important;
+  margin:0 2px 8px!important;
+  padding:3px 10px!important;
+  overflow:hidden!important;
+  font-size:clamp(10px,.9cqi,14px)!important;
+  line-height:1.15!important;
+  letter-spacing:.08em!important;
+  white-space:nowrap!important;
+}
+html.nus-desktop-zoom-layout .flow>.section-label.nus-info-heading{
+  margin-top:10px!important;
+}
+html.nus-desktop-zoom-layout .nus-heading-mascot{
+  flex:0 0 38px!important;
+  width:38px!important;
+  height:36px!important;
+}
+html.nus-desktop-zoom-layout .nus-mascot-art{
+  width:38px!important;
+  height:34px!important;
+}
+html.nus-desktop-zoom-layout .nus-heading-rope{
+  flex:0 0 15px!important;
+  min-width:10px!important;
+}
+html.nus-desktop-zoom-layout .nus-heading-text{
+  min-width:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:clip!important;
+}
+html.nus-desktop-zoom-layout .meal-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:94px!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  align-content:start!important;
+}
+html.nus-desktop-zoom-layout .resource-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:94px!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  align-content:start!important;
+}
+html.nus-desktop-zoom-layout .meal-grid>.option,
+html.nus-desktop-zoom-layout .resource-grid>.option{
+  display:grid!important;
+  grid-template-columns:clamp(34px,16cqi,52px) minmax(0,1fr) clamp(15px,5.5cqi,21px)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  flex-direction:initial!important;
+  align-items:center!important;
+  align-content:center!important;
+  width:100%!important;
+  height:94px!important;
+  min-width:0!important;
+  min-height:94px!important;
+  max-width:100%!important;
+  max-height:94px!important;
+  padding:7px 8px!important;
+  gap:clamp(5px,.45cqi,9px)!important;
+  overflow:hidden!important;
+  border-radius:14px!important;
+}
+html.nus-desktop-zoom-layout .meal-grid>.option .icon-wrap,
+html.nus-desktop-zoom-layout .resource-grid>.option .icon-wrap{
+  position:relative!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  display:grid!important;
+  place-items:center!important;
+  justify-self:center!important;
+  align-self:center!important;
+  width:clamp(34px,16cqi,52px)!important;
+  height:clamp(34px,16cqi,52px)!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html.nus-desktop-zoom-layout .meal-grid>.option .app-icon,
+html.nus-desktop-zoom-layout .resource-grid>.option .app-icon{
+  width:clamp(30px,13.5cqi,44px)!important;
+  height:clamp(30px,13.5cqi,44px)!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+}
+html.nus-desktop-zoom-layout .meal-grid>.option .halo,
+html.nus-desktop-zoom-layout .resource-grid>.option .halo{
+  width:clamp(38px,19cqi,60px)!important;
+  height:clamp(38px,19cqi,60px)!important;
+}
+html.nus-desktop-zoom-layout .meal-grid>.option .copy,
+html.nus-desktop-zoom-layout .resource-grid>.option .copy{
+  grid-column:2!important;
+  grid-row:1!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+  container-type:inline-size;
+}
+html.nus-desktop-zoom-layout .option .kicker{
+  margin:0 0 3px!important;
+  font-size:clamp(6.5px,4.4cqi,9px)!important;
+  line-height:1.15!important;
+  letter-spacing:.045em!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+html.nus-desktop-zoom-layout .option .title{
+  display:-webkit-box!important;
+  max-width:100%!important;
+  max-height:2.3em!important;
+  margin:0!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  font-size:clamp(9px,7.5cqi,17px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.02em!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-wrap:balance!important;
+}
+html.nus-desktop-zoom-layout .option .description{
+  display:-webkit-box!important;
+  max-width:100%!important;
+  max-height:2.5em!important;
+  margin:3px 0 0!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  font-size:clamp(6.5px,4.2cqi,9px)!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+}
+html.nus-desktop-zoom-layout .meal-grid .option .badge{
+  display:inline-flex!important;
+  max-width:100%!important;
+  margin-top:4px!important;
+  padding:4px 6px!important;
+  overflow:hidden!important;
+  font-size:clamp(6.5px,4.3cqi,8.5px)!important;
+  line-height:1.05!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+}
+html.nus-desktop-zoom-layout .resource-grid>.option .arrow{
+  position:static!important;
+  grid-column:3!important;
+  grid-row:1!important;
+  justify-self:end!important;
+  align-self:center!important;
+  width:18px!important;
+  height:18px!important;
+  font-size:16px!important;
+  transform:none!important;
+}
+html.nus-desktop-zoom-layout .footer{
+  grid-column:1/-1!important;
+  grid-row:3!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:24px!important;
+  margin:0!important;
+}
+
+/* A zoomed desktop can fall below the old 850px breakpoint.
+   Reassert desktop-only visibility and layout rather than switching to mobile. */
+html.nus-desktop-zoom-layout .panel>.hero,
+html.nus-desktop-zoom-layout .event-section,
+html.nus-desktop-zoom-layout .flow,
+html.nus-desktop-zoom-layout .footer{
+  box-sizing:border-box!important;
+}
+html.nus-desktop-zoom-layout img,
+html.nus-desktop-zoom-layout svg,
+html.nus-desktop-zoom-layout video,
+html.nus-desktop-zoom-layout canvas{max-width:100%}
+</style>
 </head>
   <body>
     <main class="app">
@@ -2302,6 +2677,42 @@ html,body{width:100%;min-width:320px;max-width:100%}
 
 
 
+<script id="nus-desktop-zoom-stable-v1">
+(() => {
+  const root = document.documentElement;
+  const finePointer = window.matchMedia('(pointer:fine)');
+  const update = () => {
+    const isDesktopPointer = finePointer.matches;
+    if (!isDesktopPointer) {
+      root.classList.remove('nus-desktop-zoom-layout');
+      root.style.removeProperty('--nus-desktop-scale');
+      root.style.removeProperty('--nus-desktop-canvas-width');
+      root.style.removeProperty('--nus-desktop-canvas-height');
+      return;
+    }
+
+    const viewportWidth = Math.max(1, window.innerWidth || root.clientWidth);
+    const viewportHeight = Math.max(1, window.innerHeight || root.clientHeight);
+
+    // Fit one fixed 1920×1080 design canvas to the available PC viewport.
+    // Browser zoom changes the scale, not the canvas' grid or card arrangement.
+    const scale = Math.min(viewportWidth / 1920, viewportHeight / 1080);
+    const safeScale = Math.max(0.1, scale);
+
+    root.style.setProperty('--nus-desktop-scale', String(safeScale));
+    root.style.setProperty('--nus-desktop-canvas-width', (viewportWidth / safeScale) + 'px');
+    root.style.setProperty('--nus-desktop-canvas-height', (viewportHeight / safeScale) + 'px');
+    root.classList.add('nus-desktop-zoom-layout');
+  };
+
+  update();
+  window.addEventListener('resize', update, { passive:true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', update, { passive:true });
+  }
+  if (finePointer.addEventListener) finePointer.addEventListener('change', update);
+})();
+</script>
 </body>
 </html>
 
