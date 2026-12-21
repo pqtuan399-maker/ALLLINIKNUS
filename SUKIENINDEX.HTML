@@ -625,6 +625,43 @@
   .embedded .events>.event>.event-image-frame{width:100%!important;max-width:none!important}
 }
 </style>
+
+<style id="nus-monthly-topic-typography-hq-v1">
+/* Readable monthly theme heading on PC and mobile: month label + large wrapping title. */
+.embedded .event-content{
+  width:100%!important;max-width:none!important;
+  padding:clamp(16px,2vw,26px) clamp(18px,2.2vw,30px) clamp(20px,2.4vw,30px)!important;
+}
+.embedded .event-label{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0 0 8px!important;
+  color:#b43f75!important;
+  font-size:clamp(14px,1.15vw,17px)!important;
+  font-weight:900!important;letter-spacing:.08em!important;
+  line-height:1.4!important;
+}
+.embedded .event-label svg{width:21px!important;height:21px!important;flex:0 0 21px!important}
+.embedded .event-title{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:8px 0 0!important;
+  color:#173d5c!important;
+  font-size:clamp(24px,2.2vw,32px)!important;
+  font-weight:900!important;line-height:1.25!important;
+  letter-spacing:-.025em!important;
+  white-space:normal!important;overflow:visible!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+  text-wrap:pretty!important;transform:none!important;
+}
+@media(max-width:850px){
+  .embedded .event-label{font-size:15px!important}
+  .embedded .event-title{font-size:clamp(23px,5.2vw,29px)!important;line-height:1.28!important}
+}
+@media(max-width:480px){
+  .embedded .event-content{padding:17px 16px 22px!important}
+  .embedded .event-label{font-size:14px!important}
+  .embedded .event-title{font-size:23px!important;line-height:1.3!important}
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -720,36 +757,13 @@
       if (content) el.textContent = content;
       return el;
     }
-    // Tự giảm cỡ chữ để tiêu đề sự kiện luôn nằm gọn trên một dòng.
-    const fitCanvas = document.createElement('canvas');
-    const fitContext = fitCanvas.getContext('2d');
+    // Giữ tiêu đề tháng ở cỡ chữ lớn; cho phép xuống dòng thay vì tự thu nhỏ.
     function fitEventTitle(title) {
-      if (!title || !fitContext || !title.parentElement) return;
+      if (!title || !title.parentElement) return;
       title.style.width = '100%';
       title.style.transform = 'none';
-      const available = title.parentElement.clientWidth;
-      if (!available) return;
-
-      const computed = window.getComputedStyle(title);
-      const family = computed.fontFamily || 'Arial, sans-serif';
-      const weight = computed.fontWeight || '800';
-      let size = parseFloat(computed.fontSize) || 24;
-      const minSize = window.matchMedia('(max-width:480px)').matches ? 9 : 11;
-      const value = title.textContent.trim();
-
-      fitContext.font = weight + ' ' + size + 'px ' + family;
-      while (size > minSize && fitContext.measureText(value).width > available) {
-        size = Math.max(minSize, size - 0.25);
-        fitContext.font = weight + ' ' + size + 'px ' + family;
-      }
-      title.style.fontSize = size + 'px';
-
-      const measured = fitContext.measureText(value).width;
-      if (measured > available) {
-        const scale = Math.max(0.72, available / measured);
-        title.style.width = (available / scale) + 'px';
-        title.style.transform = 'scaleX(' + scale + ')';
-      }
+      title.style.whiteSpace = 'normal';
+      title.style.fontSize = 'clamp(24px, 2.2vw, 32px)';
     }
 
     for (const event of EVENTS) {
