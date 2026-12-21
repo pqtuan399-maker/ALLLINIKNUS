@@ -765,74 +765,80 @@
   .donate-social{transition:none!important}
 }
 </style>
-<style id="nus-social-uniform-size-v3">
-/* Keep the three social actions at the same compact button height and type scale.
-   Width follows each label naturally, as in the original Zalo and YouTube buttons. */
-.nus-developer-social{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  flex-wrap:nowrap!important;
-  gap:5px!important;
-  width:auto!important;
+<style id="nus-social-name-width-v4">
+/* The text label defines the full width; split that exact width into thirds. */
+.nus-developer-identity{
+  display:block!important;
+  width:fit-content!important;
   max-width:100%!important;
-  margin-top:6px!important;
+  min-width:0!important;
 }
-.nus-developer-social > .nus-social-link{
+.nus-developer-identity > .nus-developer-name{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 0 6px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.nus-developer-identity > .nus-developer-social{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:5px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+.nus-developer-identity > .nus-developer-social > .nus-social-link{
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
   box-sizing:border-box!important;
-  flex:0 0 76px!important;
-  width:76px!important;
-  min-width:76px!important;
-  max-width:76px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
   height:24px!important;
   min-height:24px!important;
   max-height:24px!important;
   margin:0!important;
-  padding:3px 7px!important;
-  gap:4px!important;
+  padding:3px 4px!important;
+  gap:3px!important;
   border-radius:999px!important;
-  font-size:8px!important;
+  font-size:clamp(6px,.55vw,8px)!important;
   font-weight:850!important;
   line-height:1!important;
   white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
 }
-.nus-developer-social > .nus-social-link svg{
+.nus-developer-identity > .nus-developer-social > .nus-social-link svg{
   display:block!important;
-  flex:0 0 11px!important;
-  width:11px!important;
-  height:11px!important;
-  max-width:11px!important;
-  max-height:11px!important;
+  flex:0 0 10px!important;
+  width:10px!important;
+  height:10px!important;
+  max-width:10px!important;
+  max-height:10px!important;
   margin:0!important;
 }
-.nus-developer-social > button.nus-social-link{
+.nus-developer-identity > .nus-developer-social > button.nus-social-link{
   appearance:none!important;
   -webkit-appearance:none!important;
   font-family:inherit!important;
-  font-size:8px!important;
-  font-weight:850!important;
-  line-height:1!important;
   cursor:pointer!important;
 }
 @media(max-width:480px){
-  .nus-developer-social{gap:5px!important}
-  .nus-developer-social > .nus-social-link{
-    flex:0 0 76px!important;
-    width:76px!important;
-    min-width:76px!important;
-    max-width:76px!important;
+  .nus-developer-identity > .nus-developer-social{gap:5px!important}
+  .nus-developer-identity > .nus-developer-social > .nus-social-link{
     height:24px!important;
     min-height:24px!important;
     max-height:24px!important;
-    padding:3px 6px!important;
+    padding:3px 3px!important;
     font-size:7px!important;
   }
-  .nus-developer-social > .nus-social-link svg{
+  .nus-developer-identity > .nus-developer-social > .nus-social-link svg{
     flex-basis:10px!important;width:10px!important;height:10px!important;
-    max-width:10px!important;max-height:10px!important;
   }
 }
 </style>
@@ -879,8 +885,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           NHÀ PHÁT TRIỂN
         </div>
-        <p class="nus-developer-name">Francisco Javier Phạm Quốc Tuấn</p>
-        <div class="nus-developer-social">
+        <div class="nus-developer-identity">
+          <p class="nus-developer-name">Francisco Javier Phạm Quốc Tuấn</p>
+          <div class="nus-developer-social">
           <a class="nus-social-link zalo-social" href="https://zalo.me/0845507399" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Nhà phát triển qua Zalo">
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0877e8" stroke="none"/><text x="16" y="20" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff" stroke="none">Zalo</text></svg>
             <span title="Zalo 0845507399">Zalo</span>
@@ -893,6 +900,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.1 5.1 0 0 0-7.2 0L12 6.4l-1.6-1.6a5.1 5.1 0 0 0-7.2 7.2l1.6 1.6L12 20.8l7.2-7.2 1.6-1.6a5.1 5.1 0 0 0 0-7.2Z"/></svg>
             <span>DONATE</span>
           </button>
+          </div>
         </div>
       </div>
     </section>
