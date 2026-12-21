@@ -765,6 +765,64 @@
   .donate-social{transition:none!important}
 }
 </style>
+<style id="nus-social-uniform-size-v2">
+/* Zalo, YouTube and DONATE: one identical, compact button size. */
+.nus-developer-social{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-content:start!important;
+  gap:4px!important;
+  width:min(150px,100%)!important;
+  max-width:150px!important;
+  margin-top:6px!important;
+}
+.nus-developer-social > .nus-social-link{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:27px!important;
+  min-height:27px!important;
+  max-height:27px!important;
+  margin:0!important;
+  padding:3px 2px!important;
+  gap:2px!important;
+  border-radius:999px!important;
+  font-size:clamp(6px,.55vw,7px)!important;
+  font-weight:850!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+}
+.nus-developer-social > .nus-social-link svg{
+  display:block!important;
+  flex:0 0 9px!important;
+  width:9px!important;
+  height:9px!important;
+  max-width:9px!important;
+  max-height:9px!important;
+  margin:0!important;
+}
+@media(max-width:480px){
+  .nus-developer-social{
+    width:min(150px,100%)!important;
+    max-width:150px!important;
+    gap:4px!important;
+  }
+  .nus-developer-social > .nus-social-link{
+    height:27px!important;
+    min-height:27px!important;
+    max-height:27px!important;
+    padding:3px 2px!important;
+    font-size:6.5px!important;
+  }
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -812,7 +870,7 @@
         <div class="nus-developer-social">
           <a class="nus-social-link zalo-social" href="https://zalo.me/0845507399" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Nhà phát triển qua Zalo">
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0877e8" stroke="none"/><text x="16" y="20" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff" stroke="none">Zalo</text></svg>
-            <span>Zalo 0845507399</span>
+            <span title="Zalo 0845507399">Zalo</span>
           </a>
           <a class="nus-social-link youtube-social" href="https://www.youtube.com/watch?v=f8ooearzKuA" target="_blank" rel="noopener noreferrer" aria-label="Mở YouTube Nhà Ứng Sinh">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
