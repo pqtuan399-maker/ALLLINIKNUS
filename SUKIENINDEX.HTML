@@ -1788,6 +1788,13 @@
   let selectedButton = null;
   let selectedType = '';
 
+  // URI mở ứng dụng trực tiếp đã được đối chiếu với tài liệu tích hợp đối tác.
+  // Không dùng dl.vietqr.io hay trang điều phối trung gian.
+  const verifiedDirectBankLinks = {
+    bidv: 'bidv.smartbanking.partner://payment',
+    'vib-2': 'myvib2://'
+  };
+
   function updateBankAppLink() {
     if (!selectedButton || selectedType !== 'bank') return;
     const amount = Number(amountInput.value);
@@ -1796,15 +1803,9 @@
       actionLink.removeAttribute('target');
       return;
     }
-    const paymentUrl = new URL('https://dl.vietqr.io/pay');
-    paymentUrl.searchParams.set('app', selectedButton.dataset.bankApp);
-    paymentUrl.searchParams.set('ba', account + '@mb');
-    paymentUrl.searchParams.set('am', String(amount));
-    paymentUrl.searchParams.set('tn', transferNote);
-    paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
-    paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
-    actionLink.href = paymentUrl.toString();
-    actionLink.target = '_top';
+    const directUri = verifiedDirectBankLinks[selectedButton.dataset.bankApp];
+    actionLink.href = directUri || '#';
+    actionLink.removeAttribute('target');
   }
 
   amountInput.addEventListener('input', updateBankAppLink);
@@ -1926,12 +1927,21 @@
       return;
     }
 
-    // Liên kết đã được chuẩn bị trước khi người dùng chạm nút để Safari xử lý app-link ổn định.
-    updateBankAppLink();
+    // Chỉ mở URI trực tiếp đã xác minh; không có fallback qua website trung gian.
+    const directUri = verifiedDirectBankLinks[selectedButton.dataset.bankApp];
+    if (!directUri) {
+      event.preventDefault();
+      paymentHint.dataset.state = 'error';
+      paymentHint.textContent = 'Ngân hàng này chưa có URI mở ứng dụng trực tiếp được xác minh. Hiện chỉ BIDV và VIB có liên kết trực tiếp đã đối chiếu; vui lòng chọn một trong hai ứng dụng này.';
+      return;
+    }
+    actionLink.href = directUri;
+    actionLink.removeAttribute('target');
     paymentHint.dataset.state = 'ready';
     paymentHint.textContent =
-      'Đang gọi ứng dụng ' + selectedButton.querySelector('.nus-donate-bank-name').textContent.trim() +
-      '. Nếu iPhone hiển thị yêu cầu xác nhận mở ứng dụng, hãy chọn Mở. Kiểm tra PHAM QUOC TUAN, số tiền và nội dung trước khi xác nhận chuyển khoản.';
+      'Đang mở trực tiếp ứng dụng ' + selectedButton.querySelector('.nus-donate-bank-name').textContent.trim() +
+      '. Trong ứng dụng, kiểm tra người nhận MB Bank 0845507399, số tiền ' + amount.toLocaleString('vi-VN') +
+      ' VNĐ và nội dung ủng hộ trước khi xác nhận chuyển khoản.';
   });
 })();
 </script>
