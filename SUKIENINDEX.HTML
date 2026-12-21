@@ -777,43 +777,60 @@
     const fitContext = fitCanvas.getContext('2d');
     function fitEventTitle(title) {
       if (!title || !title.parentElement || !fitContext) return;
-      const available = title.parentElement.clientWidth;
+      const available = title.parentElement.getBoundingClientRect().width;
       if (!available) return;
 
-      title.style.width = '100%';
-      title.style.transform = 'none';
-      title.style.whiteSpace = 'nowrap';
-
       const isMobile = window.matchMedia('(max-width:480px)').matches;
-      const maxSize = Math.min(isMobile ? 30 : 36,
-        Math.max(isMobile ? 22 : 24, available * (isMobile ? 0.085 : 0.045)));
-      const minSize = isMobile ? 12 : 15;
+      const maxSize = isMobile ? 34 : 42;
+      const minSize = isMobile ? 8 : 10;
       const computed = window.getComputedStyle(title);
       const family = computed.fontFamily || 'Arial, sans-serif';
       const weight = computed.fontWeight || '900';
+      const letterSpacing = computed.letterSpacing === 'normal'
+        ? 0 : (parseFloat(computed.letterSpacing) || 0);
       const value = title.textContent.trim();
+
+      title.style.setProperty('display', 'block', 'important');
+      title.style.setProperty('width', '100%', 'important');
+      title.style.setProperty('max-width', '100%', 'important');
+      title.style.setProperty('white-space', 'nowrap', 'important');
+      title.style.setProperty('overflow', 'visible', 'important');
+      title.style.setProperty('text-overflow', 'clip', 'important');
+      title.style.setProperty('transform', 'none', 'important');
 
       const measureAt = size => {
         fitContext.font = weight + ' ' + size + 'px ' + family;
-        return fitContext.measureText(value).width;
+        const base = fitContext.measureText(value).width;
+        const spacing = letterSpacing * Math.max(0, value.length - 1);
+        return base + spacing;
       };
 
-      // Binary search for the largest font size that fits the full text on one line.
+      // Tìm cỡ chữ lớn nhất vừa chính xác trong chiều rộng thật của khung.
       let low = minSize;
       let high = maxSize;
-      for (let n = 0; n < 12; n++) {
+      for (let n = 0; n < 22; n++) {
         const mid = (low + high) / 2;
         if (measureAt(mid) <= available) low = mid;
         else high = mid;
       }
       let size = low;
 
-      // Very long titles on narrow phones: preserve one line as a last resort.
-      const measured = measureAt(size);
-      const scale = measured > available ? available / measured : 1;
-      title.style.setProperty('font-size', size + 'px', 'important');
-      title.style.setProperty('transform', scale < 1 ? 'scaleX(' + scale + ')' : 'none', 'important');
-      title.style.setProperty('transform-origin', 'left center', 'important');
+      // Chờ font web hoàn tất rồi đo lại để tránh sai lệch khi font thay thế.
+      title.style.setProperty('font-size', size.toFixed(2) + 'px', 'important');
+      requestAnimationFrame(() => {
+        if (!title.isConnected) return;
+        const currentWidth = title.parentElement
+          ? title.parentElement.getBoundingClientRect().width : available;
+        if (!currentWidth) return;
+        let lo = minSize;
+        let hi = maxSize;
+        for (let n = 0; n < 22; n++) {
+          const mid = (lo + hi) / 2;
+          if (measureAt(mid) <= currentWidth) lo = mid;
+          else hi = mid;
+        }
+        title.style.setProperty('font-size', lo.toFixed(2) + 'px', 'important');
+      });
     }
 
     for (const event of EVENTS) {
