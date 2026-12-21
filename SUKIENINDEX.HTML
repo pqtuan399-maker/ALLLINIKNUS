@@ -1786,6 +1786,28 @@
   let selectedButton = null;
   let selectedType = '';
 
+  function updateBankAppLink() {
+    if (!selectedButton || selectedType !== 'bank') return;
+    const amount = Number(amountInput.value);
+    if (!Number.isSafeInteger(amount) || amount < 1000) {
+      actionLink.href = '#';
+      actionLink.removeAttribute('target');
+      return;
+    }
+    const paymentUrl = new URL('https://dl.vietqr.io/pay');
+    paymentUrl.searchParams.set('app', selectedButton.dataset.bankApp);
+    paymentUrl.searchParams.set('ba', account + '@mb');
+    paymentUrl.searchParams.set('am', String(amount));
+    paymentUrl.searchParams.set('tn', transferNote);
+    paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
+    paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
+    actionLink.href = paymentUrl.toString();
+    actionLink.target = '_top';
+  }
+
+  amountInput.addEventListener('input', updateBankAppLink);
+  amountInput.addEventListener('change', updateBankAppLink);
+
   function selectPaymentOption(button, type) {
     if (selectedButton) {
       selectedButton.classList.remove('is-selected');
@@ -1801,6 +1823,7 @@
     const name = button.querySelector('.nus-donate-bank-name').textContent.trim();
     if (type === 'bank') {
       actionLink.textContent = 'CHUYỂN KHOẢN / ỦNG HỘ';
+      updateBankAppLink();
       paymentHint.dataset.state = 'selected';
       paymentHint.textContent = 'Đã chọn ' + name + '. Nhập số tiền rồi nhấn nút bên dưới để mở ứng dụng ngân hàng này.';
     } else {
@@ -1856,18 +1879,8 @@
       return;
     }
 
-    // Đây là deeplink công khai hiện có cho web-to-bank-app. Dùng anchor thật để thao tác mở app
-    // xuất phát trực tiếp từ lần chạm của người dùng để trình duyệt nhận diện liên kết mở ứng dụng.
-    const paymentUrl = new URL('https://dl.vietqr.io/pay');
-    paymentUrl.searchParams.set('app', selectedButton.dataset.bankApp);
-    paymentUrl.searchParams.set('ba', account + '@mb');
-    paymentUrl.searchParams.set('am', String(amount));
-    paymentUrl.searchParams.set('tn', transferNote);
-    paymentUrl.searchParams.set('bn', 'PHAM QUOC TUAN');
-    paymentUrl.searchParams.set('url', 'https://pqtuan399-maker.github.io/ALLLINIKNUS/');
-
-    actionLink.href = paymentUrl.toString();
-    actionLink.target = '_top';
+    // Liên kết đã được chuẩn bị trước khi người dùng chạm nút để Safari xử lý app-link ổn định.
+    updateBankAppLink();
     paymentHint.dataset.state = 'ready';
     paymentHint.textContent =
       'Đang gọi ứng dụng ' + selectedButton.querySelector('.nus-donate-bank-name').textContent.trim() +
