@@ -1807,101 +1807,122 @@ html,body{width:100%;min-width:320px;max-width:100%}
 }
 </style>
 
-<style id="nus-building-outline-light-css-v5">
-/* Only moving light segments are rendered; all guide/outline strokes remain invisible. */
+
+<style id="nus-architecture-ambient-glow-v1">
+/* Soft illumination drawn from the actual pencil details in the NUS background image.
+   No traced paths, fixed outlines, or visible guide strokes. */
 @media screen and (min-width:851px){
   .panel{position:relative!important;isolation:isolate!important}
-  .panel > .nus-building-outline-svg{
-    position:absolute!important;inset:0!important;
-    display:block!important;width:100%!important;height:100%!important;
-    z-index:1!important;overflow:hidden!important;
-    pointer-events:none!important;user-select:none!important;
+  .panel > .nus-architecture-aura{
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    z-index:1!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+    user-select:none!important;
+    mix-blend-mode:screen;
+    opacity:.92;
   }
   .panel > .hero,
   .panel > .event-section,
   .panel > .flow{
-    position:relative!important;z-index:2!important;
+    position:relative!important;
+    z-index:2!important;
   }
-  .nus-outline-beam{
-    fill:none;
-    stroke:url(#nus-outline-light-gradient);
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    stroke-dasharray:74 926;
-    stroke-dashoffset:0;
-    vector-effect:non-scaling-stroke;
-    animation:nus-outline-light-travel 30s linear infinite;
+  .nus-architecture-light-field{
+    transform-box:fill-box;
+    transform-origin:center;
+    opacity:.56;
+    animation:nus-architecture-light-breathe 10s ease-in-out infinite;
   }
-  .nus-outline-beam-glow{
-    stroke-width:7.5;
-    opacity:.36;
-    filter:url(#nus-outline-light-blur);
+  .nus-architecture-light-details{
+    opacity:.72;
+    animation:nus-architecture-detail-breathe 13s ease-in-out infinite;
   }
-  .nus-outline-beam-core{
-    stroke-width:2.1;
-    opacity:.94;
-    filter:url(#nus-outline-light-soft-glow);
+  @keyframes nus-architecture-light-breathe{
+    0%,100%{opacity:.38;transform:scale(.985)}
+    50%{opacity:.72;transform:scale(1.025)}
   }
-  .nus-outline-tree{
-    animation-duration:27s;
-    animation-delay:-8s;
-  }
-  .nus-outline-entrance-left{
-    animation-duration:19s;
-    animation-delay:-4s;
-  }
-  .nus-outline-entrance-right{
-    animation-duration:20s;
-    animation-delay:-11s;
-  }
-  @keyframes nus-outline-light-travel{
-    from{stroke-dashoffset:0}
-    to{stroke-dashoffset:-1000}
+  @keyframes nus-architecture-detail-breathe{
+    0%,100%{opacity:.48}
+    52%{opacity:.86}
   }
 }
 @media screen and (max-width:850px){
-  .nus-building-outline-svg{display:none!important}
+  .nus-architecture-aura{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .nus-outline-beam{animation:none!important;opacity:0!important}
+  .nus-architecture-light-field,
+  .nus-architecture-light-details{animation:none!important;opacity:.42!important;transform:none!important}
 }
 </style>
 </head>
   <body>
     <main class="app">
       <section class="panel">
-        <svg class="nus-building-outline-svg" viewBox="0 20 1908 1051" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <svg class="nus-architecture-aura" viewBox="0 20 1908 1051" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="nus-outline-light-gradient" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#d8f8fb" stop-opacity=".18"/>
-      <stop offset=".34" stop-color="#b4edf2" stop-opacity=".78"/>
-      <stop offset=".56" stop-color="#fff7df" stop-opacity="1"/>
-      <stop offset=".78" stop-color="#c4f2ef" stop-opacity=".72"/>
-      <stop offset="1" stop-color="#e3fbff" stop-opacity=".12"/>
-    </linearGradient>
-    <filter id="nus-outline-light-blur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.6"/>
+    <!-- Diffuse pearl-blue and warm ivory illumination over the building mass. -->
+    <radialGradient id="nus-architecture-cool-aura">
+      <stop offset="0" stop-color="#dffcff" stop-opacity=".42"/>
+      <stop offset=".42" stop-color="#bceef4" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#bceef4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nus-architecture-warm-aura">
+      <stop offset="0" stop-color="#fff4d9" stop-opacity=".36"/>
+      <stop offset=".48" stop-color="#f9e9c6" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#f9e9c6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pick up the genuine pencil details in the original NUS artwork and turn them into soft light. -->
+    <filter id="nus-architecture-pencil-glow" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" result="pencil-light" values="
+        0 0 0 0 .73
+        0 0 0 0 .91
+        0 0 0 0 .95
+        -.78 -.78 -.78 0 2.08"/>
+      <feGaussianBlur in="pencil-light" stdDeviation="7.5" result="soft-halo"/>
+      <feComponentTransfer in="soft-halo" result="soft-halo-opacity">
+        <feFuncA type="linear" slope=".58"/>
+      </feComponentTransfer>
+      <feComponentTransfer in="pencil-light" result="detail-opacity">
+        <feFuncA type="linear" slope=".22"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="soft-halo-opacity"/>
+        <feMergeNode in="detail-opacity"/>
+      </feMerge>
     </filter>
-    <filter id="nus-outline-light-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="soft"/>
-      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+
+    <!-- Keep the effect within the architectural illustration area, not the page header or cards. -->
+    <clipPath id="nus-architecture-detail-clip">
+      <rect x="-8" y="500" width="1535" height="535" rx="22"/>
+    </clipPath>
   </defs>
 
-  <!-- Building roofline and outer façade -->
-  <path class="nus-outline-beam nus-outline-beam-glow" pathLength="1000" d="M -10,700 C 85,705 235,728 360,757 C 400,767 420,778 437,780 C 444,780 447,773 447,760 L 447,694 Q 447,678 462,671 L 521,649 Q 538,643 550,657 L 573,681 L 639,657 Q 656,652 668,668 L 685,688 L 756,664 Q 773,659 784,674 L 805,698 L 819,694 L 820,635 Q 820,617 840,612 C 925,598 1038,598 1120,613 Q 1139,616 1146,634 L 1160,662 L 1185,660 L 1218,614 Q 1229,599 1246,605 L 1281,618 Q 1299,624 1308,644 L 1321,670 C 1365,681 1417,702 1458,721 Q 1475,730 1475,748 L 1475,1005"/>
-  <path class="nus-outline-beam nus-outline-beam-core" pathLength="1000" d="M -10,700 C 85,705 235,728 360,757 C 400,767 420,778 437,780 C 444,780 447,773 447,760 L 447,694 Q 447,678 462,671 L 521,649 Q 538,643 550,657 L 573,681 L 639,657 Q 656,652 668,668 L 685,688 L 756,664 Q 773,659 784,674 L 805,698 L 819,694 L 820,635 Q 820,617 840,612 C 925,598 1038,598 1120,613 Q 1139,616 1146,634 L 1160,662 L 1185,660 L 1218,614 Q 1229,599 1246,605 L 1281,618 Q 1299,624 1308,644 L 1321,670 C 1365,681 1417,702 1458,721 Q 1475,730 1475,748 L 1475,1005"/>
+  <!-- Broad, blurred light over the left wing, central facade and right wing. -->
+  <g class="nus-architecture-light-field">
+    <ellipse cx="255" cy="810" rx="370" ry="205" fill="url(#nus-architecture-cool-aura)"/>
+    <ellipse cx="620" cy="735" rx="260" ry="245" fill="url(#nus-architecture-warm-aura)"/>
+    <ellipse cx="1000" cy="735" rx="455" ry="315" fill="url(#nus-architecture-cool-aura)"/>
+    <ellipse cx="1370" cy="800" rx="285" ry="235" fill="url(#nus-architecture-warm-aura)"/>
+  </g>
 
-  <!-- Organic silhouette of the tree row along the left wing -->
-  <path class="nus-outline-beam nus-outline-beam-glow nus-outline-tree" pathLength="1000" d="M -12,835 C 8,827 18,803 37,801 C 53,799 60,818 70,831 C 83,846 96,837 106,819 C 116,801 132,791 145,802 C 158,814 154,835 167,847 C 181,860 192,845 201,825 C 211,802 221,782 238,783 C 254,784 260,804 267,824 C 274,845 286,855 301,845 C 314,835 318,813 331,799 C 345,785 361,793 370,811 C 379,831 376,849 392,858 C 408,866 422,849 430,830 C 439,809 454,797 468,806 C 482,815 480,839 495,852 C 508,864 525,853 536,835 C 548,816 563,809 577,821 C 591,834 590,854 606,868 C 619,879 636,868 650,855"/>
-  <path class="nus-outline-beam nus-outline-beam-core nus-outline-tree" pathLength="1000" d="M -12,835 C 8,827 18,803 37,801 C 53,799 60,818 70,831 C 83,846 96,837 106,819 C 116,801 132,791 145,802 C 158,814 154,835 167,847 C 181,860 192,845 201,825 C 211,802 221,782 238,783 C 254,784 260,804 267,824 C 274,845 286,855 301,845 C 314,835 318,813 331,799 C 345,785 361,793 370,811 C 379,831 376,849 392,858 C 408,866 422,849 430,830 C 439,809 454,797 468,806 C 482,815 480,839 495,852 C 508,864 525,853 536,835 C 548,816 563,809 577,821 C 591,834 590,854 606,868 C 619,879 636,868 650,855"/>
-
-  <!-- Front courtyard trees framing the entrance -->
-  <path class="nus-outline-beam nus-outline-beam-glow nus-outline-entrance-left" pathLength="1000" d="M 738,898 C 750,881 755,852 770,831 C 785,810 807,803 826,816 C 843,830 849,852 861,876 C 869,892 881,902 896,908"/>
-  <path class="nus-outline-beam nus-outline-beam-core nus-outline-entrance-left" pathLength="1000" d="M 738,898 C 750,881 755,852 770,831 C 785,810 807,803 826,816 C 843,830 849,852 861,876 C 869,892 881,902 896,908"/>
-  <path class="nus-outline-beam nus-outline-beam-glow nus-outline-entrance-right" pathLength="1000" d="M 1248,903 C 1262,881 1271,851 1288,831 C 1305,809 1328,802 1347,817 C 1365,832 1370,855 1383,879 C 1392,895 1407,906 1421,911"/>
-  <path class="nus-outline-beam nus-outline-beam-core nus-outline-entrance-right" pathLength="1000" d="M 1248,903 C 1262,881 1271,851 1288,831 C 1305,809 1328,802 1347,817 C 1365,832 1370,855 1383,879 C 1392,895 1407,906 1421,911"/>
+  <!-- Luminous treatment follows the artwork's own windows, roofs, columns and pencil shading. -->
+  <g class="nus-architecture-light-details" clip-path="url(#nus-architecture-detail-clip)">
+    <image
+      href="background-assets/NUS-background-original.png?v=20261221"
+      x="0" y="20" width="1908" height="1051"
+      preserveAspectRatio="xMidYMax slice"
+      filter="url(#nus-architecture-pencil-glow)"
+    />
+  </g>
 </svg>
+
+        
 
         <div class="hero">
           <img class="logo" src="logo-nha-ung-sinh.png" alt="Nhà Ứng Sinh Thánh Gioan Hà Nội">
