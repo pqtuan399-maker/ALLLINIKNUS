@@ -1648,6 +1648,138 @@ html,body{width:100%;min-width:320px;max-width:100%}
   }
 }
 </style>
+
+<style id="nus-meal-resource-emphasis-v1">
+/* Make the two primary content groups easy to recognize, with restrained motion. */
+.flow > .section-label{
+  --nus-section-accent:#078b83;
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+  min-height:45px!important;
+  margin:2px 2px 14px!important;
+  padding:10px 16px 12px!important;
+  overflow:hidden!important;
+  color:#164858!important;
+  font-size:clamp(12px,.88vw,15px)!important;
+  font-weight:950!important;
+  letter-spacing:.12em!important;
+  line-height:1.25!important;
+  text-transform:uppercase!important;
+  border:1px solid color-mix(in srgb,var(--nus-section-accent) 22%,white)!important;
+  border-left:4px solid var(--nus-section-accent)!important;
+  border-radius:13px!important;
+  background:
+    linear-gradient(110deg,color-mix(in srgb,var(--nus-section-accent) 11%,white),rgba(255,255,255,.96) 72%)!important;
+  box-shadow:0 5px 16px rgba(19,58,76,.075),inset 0 1px 0 rgba(255,255,255,.96)!important;
+  animation:nus-section-gentle-float 6.2s ease-in-out infinite!important;
+}
+.flow > .section-label:not(.resource-label){
+  --nus-section-accent:#078b83;
+}
+.flow > .section-label.resource-label{
+  --nus-section-accent:#2874c7;
+  margin-top:22px!important;
+}
+.flow > .section-label::before{
+  content:"";
+  flex:0 0 9px;
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--nus-section-accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--nus-section-accent) 13%,transparent);
+  animation:nus-section-dot-pulse 3.8s ease-in-out infinite;
+}
+.flow > .section-label::after{
+  content:"";
+  position:absolute;
+  left:36px;bottom:5px;
+  width:clamp(42px,5vw,72px);height:2px;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--nus-section-accent),transparent);
+  background-size:200% 100%;
+  animation:nus-section-line-flow 4.6s ease-in-out infinite;
+  pointer-events:none;
+}
+.flow .meal-grid .option::after,
+.flow .resource-grid .option::after{
+  animation:nus-card-accent-breathe 5s ease-in-out infinite;
+}
+.flow .meal-grid .option .halo,
+.flow .resource-grid .option .halo{
+  animation:nus-card-halo-breathe 5.4s ease-in-out infinite;
+  transform-origin:center;
+}
+.flow .meal-grid .option .copy .title,
+.flow .resource-grid .option .copy .title{
+  animation:nus-card-title-soft-glow 5.8s ease-in-out infinite;
+}
+.flow .meal-grid .option .copy .kicker,
+.flow .resource-grid .option .copy .kicker{
+  animation:nus-card-kicker-soft-glow 6.4s ease-in-out infinite;
+}
+@keyframes nus-section-gentle-float{
+  0%,100%{transform:translateY(0);box-shadow:0 5px 16px rgba(19,58,76,.075),inset 0 1px 0 rgba(255,255,255,.96)}
+  50%{transform:translateY(-1.5px);box-shadow:0 7px 19px rgba(19,58,76,.095),inset 0 1px 0 rgba(255,255,255,.98)}
+}
+@keyframes nus-section-dot-pulse{
+  0%,100%{opacity:.82;box-shadow:0 0 0 4px color-mix(in srgb,var(--nus-section-accent) 12%,transparent)}
+  50%{opacity:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--nus-section-accent) 9%,transparent)}
+}
+@keyframes nus-section-line-flow{
+  0%,100%{opacity:.56;background-position:100% 0}
+  50%{opacity:1;background-position:0 0}
+}
+@keyframes nus-card-accent-breathe{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+  50%{filter:drop-shadow(0 0 3px var(--card-accent,#078b83))}
+}
+@keyframes nus-card-halo-breathe{
+  0%,100%{opacity:.38;transform:scale(.97)}
+  50%{opacity:.62;transform:scale(1.045)}
+}
+@keyframes nus-card-title-soft-glow{
+  0%,100%{text-shadow:0 0 0 rgba(23,61,92,0)}
+  50%{text-shadow:0 1px 7px rgba(23,100,119,.13)}
+}
+@keyframes nus-card-kicker-soft-glow{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.12)}
+}
+@media(max-width:850px){
+  .flow > .section-label{
+    min-height:43px!important;
+    margin-bottom:12px!important;
+    padding:10px 13px 12px!important;
+    font-size:12px!important;
+    letter-spacing:.105em!important;
+    animation-duration:7s!important;
+  }
+  .flow > .section-label.resource-label{margin-top:20px!important}
+  .flow .meal-grid .option .copy .title,
+  .flow .resource-grid .option .copy .title{
+    animation-duration:7s!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .flow > .section-label,
+  .flow > .section-label::before,
+  .flow > .section-label::after,
+  .flow .meal-grid .option::after,
+  .flow .resource-grid .option::after,
+  .flow .meal-grid .option .halo,
+  .flow .resource-grid .option .halo,
+  .flow .meal-grid .option .copy .title,
+  .flow .resource-grid .option .copy .title,
+  .flow .meal-grid .option .copy .kicker,
+  .flow .resource-grid .option .copy .kicker{
+    animation:none!important;
+  }
+}
+</style>
+
 </head>
   <body>
     <main class="app">
