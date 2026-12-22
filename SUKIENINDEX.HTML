@@ -1190,6 +1190,8 @@
   background:linear-gradient(90deg,#4b91e9,#70b8ff)!important;
   box-shadow:0 0 10px rgba(83,158,255,.42)!important;
 }
+.nus-suggested-news-dot[hidden]{display:none!important}
+.nus-suggested-news-dots{min-width:0!important;max-width:min(58vw,280px)!important;flex:0 1 auto!important;overflow:hidden!important}
 .nus-suggested-news-arrow:focus-visible,
 .nus-suggested-news-dot:focus-visible,
 .nus-suggested-news-item:focus-visible{
@@ -1511,7 +1513,50 @@
         image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/03/ung-sinh-tinh-tam-1.jpg",
         url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-ha-noi-tinh-tam-mua-chay/"
       }
-    ];
+
+      ,
+      {
+        title: "Đức cha Phụ tá Giu-se huấn đức tại Nhà Ứng sinh Thánh Gio-an Hà Nội: Ý hướng ngay lành trong ơn gọi thánh hiến",
+        date: "10/11/2025",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2025/11/huan-duc-ung-sinh-2.jpg",
+        url: "https://www.tonggiaophanhanoi.org/duc-cha-phu-ta-giu-se-huan-duc-tai-nha-ung-sinh-thanh-gio-an-ha-noi-y-huong-ngay-lanh-trong-on-goi-thanh-hien/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an-TGP Hà Nội: Khai giảng năm học 2025-2026",
+        date: "28/09/2025",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2025/09/nha-gioan-28-9-2025-3.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-tgp-ha-noi-khai-giang-nam-hoc-2025-2026/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Khóa II – Tìm hiểu ơn gọi hè 2025",
+        date: "18/07/2025",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2025/07/khoa-ii-tim-on-goi.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-khoa-ii-tim-hieu-on-goi-he-2025/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Khóa I – Tìm Hiểu Ơn Gọi Hè 2025",
+        date: "11/07/2025",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2025/07/khoa-i-on-goi-2025-3.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-khoa-i-tim-hieu-on-goi-he-2025/"
+      },
+      {
+        title: "Đức TGM Giu-se huấn đức và chủ sự Thánh lễ tạ ơn cuối năm học tại Nhà Ứng sinh thánh Gio-an",
+        date: "25/05/2025",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2025/05/ung-sinh-25-5-2025-1.jpg",
+        url: "https://www.tonggiaophanhanoi.org/duc-tgm-giu-se-huan-duc-va-chu-su-thanh-le-ta-on-cuoi-nam-hoc-tai-nha-ung-sinh-thanh-gio-an/"
+      },
+      {
+        title: "Đức cha Phụ tá Giu-se huấn đức tại nhà Ứng sinh Thánh Gio-an Hà Nội",
+        date: "11/05/2025",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2025/05/ung-sinh-5-scaled.jpg",
+        url: "https://www.tonggiaophanhanoi.org/duc-cha-phu-ta-giu-se-huan-duc-tai-nha-ung-sinh-thanh-gio-an-ha-noi/"
+      },
+      {
+        title: "Khai giảng năm học 2024 – 2025 tại nhà Ứng sinh thánh Gio-an",
+        date: "21/09/2024",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2024/09/ung-sinh-21-9-2024-1.jpg",
+        url: "https://www.tonggiaophanhanoi.org/khai-giang-nam-hoc-2024-2025-tai-nha-ung-sinh-thanh-gio-an/"
+      }    ];
 
     function renderSuggestedNews() {
       const host = document.getElementById('events');
@@ -1616,6 +1661,10 @@
         });
 
         dots.forEach((dot, dotIndex) => {
+          let dotOffset = dotIndex - activeIndex;
+          if (dotOffset > total / 2) dotOffset -= total;
+          if (dotOffset < -total / 2) dotOffset += total;
+          dot.hidden = Math.abs(dotOffset) > 3;
           dot.setAttribute('aria-current', dotIndex === activeIndex ? 'true' : 'false');
         });
         stage.setAttribute('aria-label', 'Bài viết ' + (activeIndex + 1) + ' trên ' + total + ': ' + SUGGESTED_NEWS[activeIndex].title);
