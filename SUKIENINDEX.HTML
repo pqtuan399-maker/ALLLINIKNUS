@@ -928,14 +928,44 @@
   padding:10px 10px 9px!important;
   overflow:hidden!important;
   box-sizing:border-box!important;
-  border:1px solid rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.46)!important;
   border-radius:17px!important;
   color:#fff!important;
   background:
-    radial-gradient(ellipse at 50% 8%,rgba(40,74,116,.36),transparent 55%),
-    radial-gradient(ellipse at 80% 80%,rgba(25,88,89,.18),transparent 48%),
-    linear-gradient(145deg,#111820 0%,#090c12 62%,#10151d 100%)!important;
-  box-shadow:0 10px 26px rgba(5,15,26,.2),inset 0 1px 0 rgba(255,255,255,.04)!important;
+    linear-gradient(135deg,rgba(255,255,255,.34),rgba(215,231,246,.16) 52%,rgba(255,255,255,.24))!important;
+  -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+  backdrop-filter:blur(24px) saturate(165%)!important;
+  box-shadow:
+    0 12px 34px rgba(23,55,84,.13),
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(255,255,255,.12)!important;
+}
+.nus-suggested-news::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-32%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(115,166,214,.34),transparent 42%),
+    radial-gradient(ellipse at 82% 72%,rgba(83,165,157,.26),transparent 40%),
+    radial-gradient(ellipse at 52% 5%,rgba(255,255,255,.52),transparent 38%);
+  filter:blur(26px);
+}
+.nus-suggested-news::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.2),transparent 42%,rgba(255,255,255,.045));
+}
+.nus-suggested-news-head,
+.nus-suggested-news-stage,
+.nus-suggested-news-controls{
+  position:relative!important;
+  z-index:1!important;
 }
 .nus-suggested-news-head{
   display:flex!important;
@@ -1420,6 +1450,66 @@
         date: "16/11/2026",
         image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/11/nha-ung-sinh-1.jpg",
         url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-cau-nguyen-cho-cac-tin-huu-da-qua-doi/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Rước kiệu kính Đức Mẹ trong Tháng Mân Côi",
+        date: "26/10/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/10/ung-sinh-ruoc-kieu-4.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-ruoc-kieu-kinh-duc-me-trong-thang-man-coi/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an khai giảng năm học 2026-2027",
+        date: "19/09/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/09/TL_02420.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-khai-giang-nam-hoc-2026-2027/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Đăng ký tuyển sinh năm học 2026-2027",
+        date: "19/07/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/07/thong-bao-dang-ky-ung-sinh-2026.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-dang-ky-tuyen-sinh-nam-hoc-2026-2027/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Bế mạc khóa II tìm hiểu Ơn gọi hè 2026",
+        date: "09/07/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/07/MG_1053.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-be-mac-khoa-ii-tim-hieu-on-goi-he-2026/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Khai mạc khóa II – Tìm hiểu Ơn gọi hè 2026",
+        date: "06/07/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/07/trai-he-on-goi-lan-2-4.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-khai-mac-khoa-ii-tim-hieu-on-goi-he-2026/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Bế mạc khóa I – Tìm hiểu ơn gọi hè 2026",
+        date: "04/07/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/07/be-mac-tim-hieu-on-goi-lan-1-4.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-be-mac-khoa-i-tim-hieu-on-goi-he-2026/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an: Khai mạc khóa I – Tìm hiểu Ơn gọi hè 2026",
+        date: "01/07/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/07/MG_0223.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-khai-mac-khoa-i-tim-hieu-on-goi-he-2026/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an Hà Nội tổ chức hội thi giáo lý",
+        date: "28/04/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/04/ung-sinh-thi-giao-ly-4-scaled.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-ha-noi-to-chuc-hoi-thi-giao-ly/"
+      },
+      {
+        title: "Nhà Ứng sinh Hà Nội giới thiệu ơn gọi tại Giáo hạt Phú Xuyên",
+        date: "27/04/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/04/ung-sinh-27-4-2026-3.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-ha-noi-gioi-thieu-on-goi-tai-giao-hat-phu-xuyen/"
+      },
+      {
+        title: "Nhà Ứng sinh Thánh Gio-an Hà Nội tĩnh tâm Mùa Chay",
+        date: "02/03/2026",
+        image: "https://www.tonggiaophanhanoi.org/wp-content/uploads/2026/03/ung-sinh-tinh-tam-1.jpg",
+        url: "https://www.tonggiaophanhanoi.org/nha-ung-sinh-thanh-gio-an-ha-noi-tinh-tam-mua-chay/"
       }
     ];
 
