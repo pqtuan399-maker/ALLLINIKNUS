@@ -2611,6 +2611,90 @@ html.nus-desktop-zoom-layout .hero .logo{
   animation:none!important;
 }
 </style>
+
+<style id="nus-complete-header-restoration-v1">
+/* Restore all agreed masthead content on desktop and mobile. */
+.hero .subtitle{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:3px!important;
+  min-width:0!important;
+  margin-top:3px!important;
+}
+.hero .subtitle-name{
+  display:block!important;
+  max-width:100%;
+  color:rgba(255,255,255,.82);
+  font-size:inherit;
+  line-height:1.2;
+  letter-spacing:inherit;
+  white-space:normal;
+}
+.hero .academic-theme{
+  display:block!important;
+  color:#f4d88c;
+  font-size:clamp(7px,.52vw,9px);
+  line-height:1.15;
+  font-weight:850;
+  letter-spacing:.11em;
+}
+@media(min-width:851px){
+  .panel{grid-template-rows:clamp(76px,8vh,92px) minmax(0,1fr) 24px!important}
+  html.nus-desktop-zoom-layout .panel{
+    grid-template-rows:88px minmax(0,1fr) var(--nus-zoom-footer-height,22px)!important;
+  }
+  .hero{min-height:76px!important}
+}
+@media(max-width:850px){
+  .hero{
+    display:grid!important;
+    grid-template-columns:42px minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    align-content:center!important;
+    align-items:center!important;
+    row-gap:3px!important;
+    min-height:96px!important;
+    padding:8px 12px!important;
+  }
+  .hero .logo{
+    grid-column:1!important;
+    grid-row:1/4!important;
+    align-self:center!important;
+  }
+  .hero h1{grid-column:2!important;grid-row:1!important}
+  .hero .subtitle{
+    grid-column:2!important;
+    grid-row:2!important;
+    margin:0!important;
+    gap:2px!important;
+  }
+  .hero .subtitle-name{font-size:clamp(6px,1.55vw,8px)!important;letter-spacing:.025em!important}
+  .hero .academic-theme{font-size:clamp(7px,1.7vw,9px)!important;letter-spacing:.08em!important}
+  .hero .verse{
+    grid-column:2!important;
+    grid-row:3!important;
+    display:block!important;
+    max-width:none!important;
+    margin:0!important;
+    text-align:left!important;
+    font-size:clamp(9px,2.2vw,11px)!important;
+    line-height:1.15!important;
+    white-space:normal!important;
+  }
+}
+@media(max-width:520px){
+  .hero{
+    grid-template-columns:38px minmax(0,1fr)!important;
+    min-height:98px!important;
+    padding:8px 10px!important;
+  }
+  .hero .logo{width:34px!important;height:42px!important}
+  .hero h1{font-size:clamp(14px,4vw,18px)!important}
+}
+</style>
+
 </head>
   <body>
     <main class="app">
@@ -2622,7 +2706,10 @@ html.nus-desktop-zoom-layout .hero .logo{
         <div class="hero">
           <img class="logo" src="logo-nha-ung-sinh.png" alt="Nhà Ứng Sinh Thánh Gioan Hà Nội">
           <h1>TẤT CẢ LINK &amp; SỰ KIỆN</h1>
-          <p class="subtitle">NHÀ ỨNG SINH THÁNH GIOAN HÀ NỘI</p>
+          <p class="subtitle">
+            <span class="subtitle-name">NHÀ ỨNG SINH THÁNH GIOAN · TỔNG GIÁO PHẬN HÀ NỘI</span>
+            <span class="academic-theme">CHỦ ĐỀ NĂM HỌC · 2026–2027</span>
+          </p>
           <div class="verse">
             “Ở lại với Người.”
             <b>(x.Ga 1, 39)</b>
