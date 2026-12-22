@@ -1676,6 +1676,105 @@
 }
 </style>
 
+
+<style id="nus-counter-compact-height-v1">
+/* Reduce only the visitor statistics card height; keep live values untouched. */
+.nus-utility-row .nus-counter-card,
+#nus-bottom-meta .nus-counter-card,
+.events > #nus-bottom-meta .nus-counter-card{
+  align-self:start!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:8px 10px!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-title,
+#nus-bottom-meta .nus-counter-card .nus-counter-title{
+  margin:0 0 5px!important;
+  font-size:clamp(7px,.62vw,9px)!important;
+  line-height:1.15!important;
+  gap:6px!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-title svg,
+#nus-bottom-meta .nus-counter-card .nus-counter-title svg{
+  width:15px!important;
+  height:15px!important;
+  flex-basis:15px!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-metrics,
+#nus-bottom-meta .nus-counter-card .nus-counter-metrics{
+  gap:5px!important;
+  flex:0 0 auto!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-metric,
+#nus-bottom-meta .nus-counter-card .nus-counter-metric{
+  gap:4px!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-metric-label,
+#nus-bottom-meta .nus-counter-card .nus-counter-metric-label{
+  min-height:23px!important;
+  padding:4px 7px!important;
+  margin:0!important;
+  font-size:clamp(5.8px,.52vw,7px)!important;
+  line-height:1.1!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-metric-label svg,
+#nus-bottom-meta .nus-counter-card .nus-counter-metric-label svg{
+  width:10px!important;
+  height:10px!important;
+  flex-basis:10px!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-value,
+#nus-bottom-meta .nus-counter-card .nus-counter-value,
+.events > #nus-bottom-meta .nus-counter-card .nus-counter-value{
+  min-height:36px!important;
+  padding:5px 8px!important;
+  font-size:clamp(17px,1.8vw,22px)!important;
+  line-height:1!important;
+}
+.nus-utility-row .nus-counter-card #nus-active-counter::after,
+#nus-bottom-meta .nus-counter-card #nus-active-counter::after{
+  padding:3px 5px!important;
+  font-size:6px!important;
+}
+.nus-utility-row .nus-counter-card .nus-counter-loading,
+#nus-bottom-meta .nus-counter-card .nus-counter-loading{
+  height:3px!important;
+  min-height:3px!important;
+  margin-top:6px!important;
+}
+@media(max-width:760px){
+  .nus-utility-row .nus-counter-card,
+  #nus-bottom-meta .nus-counter-card{
+    padding:7px 8px!important;
+  }
+  .nus-utility-row .nus-counter-card .nus-counter-title,
+  #nus-bottom-meta .nus-counter-card .nus-counter-title{
+    margin-bottom:4px!important;
+    font-size:clamp(6.5px,1vw,8px)!important;
+  }
+  .nus-utility-row .nus-counter-card .nus-counter-metric-label,
+  #nus-bottom-meta .nus-counter-card .nus-counter-metric-label{
+    min-height:21px!important;
+    padding:4px 6px!important;
+    font-size:6px!important;
+  }
+  .nus-utility-row .nus-counter-card .nus-counter-value,
+  #nus-bottom-meta .nus-counter-card .nus-counter-value,
+  .events > #nus-bottom-meta .nus-counter-card .nus-counter-value{
+    min-height:33px!important;
+    padding:4px 7px!important;
+    font-size:clamp(16px,2.6vw,19px)!important;
+  }
+}
+@media(max-width:430px){
+  .nus-utility-row .nus-counter-card,
+  #nus-bottom-meta .nus-counter-card{
+    align-self:stretch!important;
+    padding:9px 10px!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
