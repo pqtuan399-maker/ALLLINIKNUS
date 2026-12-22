@@ -1619,6 +1619,63 @@
 }
 </style>
 
+
+<style id="nus-developer-glass-professional-v1">
+/* Match the visitor-statistics glass surface on the developer card. */
+.nus-developer-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.68)!important;
+  border-radius:17px!important;
+  background:linear-gradient(138deg,rgba(255,255,255,.48),rgba(229,242,247,.22) 56%,rgba(255,255,255,.32))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+  box-shadow:
+    0 12px 30px rgba(20,53,76,.13),
+    0 3px 9px rgba(20,53,76,.07),
+    inset 0 1px 0 rgba(255,255,255,.76),
+    inset 0 -1px 0 rgba(255,255,255,.18)!important;
+}
+.nus-developer-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(178,123,41,.13),transparent 46%),
+    linear-gradient(125deg,rgba(255,255,255,.24),transparent 44%);
+}
+.nus-developer-card > *{
+  position:relative!important;
+  z-index:1!important;
+}
+.nus-developer-card .nus-developer-title{color:#24485d!important}
+.nus-developer-card .nus-developer-name{color:#173d5c!important}
+.nus-developer-card .nus-developer-social{gap:6px!important}
+.nus-developer-card .nus-social-link{
+  border-color:rgba(255,255,255,.76)!important;
+  background:rgba(255,255,255,.54)!important;
+  box-shadow:0 3px 10px rgba(23,61,92,.055),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+.nus-developer-card .nus-social-link:hover{
+  background:rgba(255,255,255,.82)!important;
+  border-color:rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 14px rgba(23,61,92,.11)!important;
+}
+@media(max-width:760px){
+  .nus-developer-card{
+    border-radius:14px!important;
+    -webkit-backdrop-filter:blur(16px) saturate(150%)!important;
+    backdrop-filter:blur(16px) saturate(150%)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-developer-card .nus-social-link{transition:none!important}
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
