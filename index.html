@@ -2612,40 +2612,40 @@ html.nus-desktop-zoom-layout .hero .logo{
 }
 </style>
 
-<style id="nus-complete-header-restoration-v1">
-/* Restore all agreed masthead content on desktop and mobile. */
+<style id="nus-complete-header-restoration-v2">
+/* Compact masthead typography and spacing; retain all approved identity text. */
+.hero h1{
+  font-size:clamp(17px,1.45vw,23px)!important;
+  line-height:1.06!important;
+  letter-spacing:-.025em!important;
+}
 .hero .subtitle{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  justify-content:center!important;
-  gap:3px!important;
+  display:block!important;
   min-width:0!important;
-  margin-top:3px!important;
+  margin:3px 0 0!important;
+  font-size:clamp(7px,.52vw,8.5px)!important;
+  line-height:1.15!important;
+  letter-spacing:.045em!important;
 }
 .hero .subtitle-name{
   display:block!important;
   max-width:100%;
   color:rgba(255,255,255,.82);
-  font-size:inherit;
-  line-height:1.2;
-  letter-spacing:inherit;
+  font-size:inherit!important;
+  line-height:1.15!important;
+  letter-spacing:inherit!important;
   white-space:normal;
 }
-.hero .academic-theme{
-  display:block!important;
-  color:#f4d88c;
-  font-size:clamp(7px,.52vw,9px);
-  line-height:1.15;
-  font-weight:850;
-  letter-spacing:.11em;
+.hero .verse{
+  font-size:clamp(9px,.72vw,12px)!important;
+  line-height:1.18!important;
 }
 @media(min-width:851px){
-  .panel{grid-template-rows:clamp(76px,8vh,92px) minmax(0,1fr) 24px!important}
+  .panel{grid-template-rows:clamp(70px,7.2vh,84px) minmax(0,1fr) 24px!important}
   html.nus-desktop-zoom-layout .panel{
-    grid-template-rows:88px minmax(0,1fr) var(--nus-zoom-footer-height,22px)!important;
+    grid-template-rows:82px minmax(0,1fr) var(--nus-zoom-footer-height,22px)!important;
   }
-  .hero{min-height:76px!important}
+  .hero{min-height:70px!important;row-gap:1px!important}
 }
 @media(max-width:850px){
   .hero{
@@ -2654,24 +2654,30 @@ html.nus-desktop-zoom-layout .hero .logo{
     grid-template-rows:auto auto auto!important;
     align-content:center!important;
     align-items:center!important;
-    row-gap:3px!important;
-    min-height:96px!important;
-    padding:8px 12px!important;
+    row-gap:2px!important;
+    min-height:78px!important;
+    padding:6px 12px!important;
   }
   .hero .logo{
     grid-column:1!important;
     grid-row:1/4!important;
     align-self:center!important;
   }
-  .hero h1{grid-column:2!important;grid-row:1!important}
+  .hero h1{
+    grid-column:2!important;
+    grid-row:1!important;
+    font-size:clamp(14px,3.8vw,18px)!important;
+    line-height:1.04!important;
+  }
   .hero .subtitle{
     grid-column:2!important;
     grid-row:2!important;
     margin:0!important;
-    gap:2px!important;
+    font-size:clamp(6.2px,1.8vw,7.8px)!important;
+    line-height:1.12!important;
+    letter-spacing:.025em!important;
   }
-  .hero .subtitle-name{font-size:clamp(6px,1.55vw,8px)!important;letter-spacing:.025em!important}
-  .hero .academic-theme{font-size:clamp(7px,1.7vw,9px)!important;letter-spacing:.08em!important}
+  .hero .subtitle-name{line-height:1.12!important}
   .hero .verse{
     grid-column:2!important;
     grid-row:3!important;
@@ -2679,19 +2685,20 @@ html.nus-desktop-zoom-layout .hero .logo{
     max-width:none!important;
     margin:0!important;
     text-align:left!important;
-    font-size:clamp(9px,2.2vw,11px)!important;
-    line-height:1.15!important;
+    font-size:clamp(8.5px,2.1vw,10px)!important;
+    line-height:1.12!important;
     white-space:normal!important;
   }
 }
 @media(max-width:520px){
   .hero{
     grid-template-columns:38px minmax(0,1fr)!important;
-    min-height:98px!important;
-    padding:8px 10px!important;
+    min-height:76px!important;
+    padding:6px 10px!important;
   }
-  .hero .logo{width:34px!important;height:42px!important}
-  .hero h1{font-size:clamp(14px,4vw,18px)!important}
+  .hero .logo{width:33px!important;height:39px!important}
+  .hero h1{font-size:clamp(14px,4vw,17px)!important}
+  .hero .subtitle{font-size:clamp(6px,1.7vw,7px)!important}
 }
 </style>
 
@@ -2708,7 +2715,6 @@ html.nus-desktop-zoom-layout .hero .logo{
           <h1>TẤT CẢ LINK &amp; SỰ KIỆN</h1>
           <p class="subtitle">
             <span class="subtitle-name">NHÀ ỨNG SINH THÁNH GIOAN · TỔNG GIÁO PHẬN HÀ NỘI</span>
-            <span class="academic-theme">CHỦ ĐỀ NĂM HỌC · 2026–2027</span>
           </p>
           <div class="verse">
             “Ở lại với Người.”
