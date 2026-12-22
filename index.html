@@ -2702,6 +2702,52 @@ html.nus-desktop-zoom-layout .hero .logo{
 }
 </style>
 
+
+<style id="nus-header-title-diatrics-fit-v1">
+/* Keep the masthead title compact without clipping Vietnamese accents. */
+.panel>.hero h1,
+html.nus-desktop-zoom-layout .panel>.hero h1{
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:100%!important;
+  margin:0!important;
+  padding:2px 0 3px!important;
+  box-sizing:border-box!important;
+  color:#fff!important;
+  font-family:Arial,"Segoe UI",Tahoma,sans-serif!important;
+  font-size:clamp(16px,1.25vw,21px)!important;
+  font-weight:900!important;
+  line-height:1.24!important;
+  letter-spacing:-.012em!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-overflow:clip!important;
+  text-transform:uppercase!important;
+  font-variant-ligatures:none!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:optimizeLegibility!important;
+}
+@media(max-width:850px){
+  .panel>.hero h1,
+  html.nus-desktop-zoom-layout .panel>.hero h1{
+    font-size:clamp(13.5px,3.75vw,16.5px)!important;
+    line-height:1.25!important;
+    letter-spacing:-.01em!important;
+    padding:2px 0 3px!important;
+  }
+}
+@media(max-width:360px){
+  .panel>.hero h1,
+  html.nus-desktop-zoom-layout .panel>.hero h1{
+    font-size:13px!important;
+    letter-spacing:-.025em!important;
+  }
+}
+</style>
+
 </head>
   <body>
     <main class="app">
