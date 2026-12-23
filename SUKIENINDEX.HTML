@@ -2169,6 +2169,28 @@
       let activeIndex = 0;
       let pointerStartX = null;
       let blockNextClick = false;
+      const autoplayDelay = 10000;
+      let autoplayTimer = null;
+      let autoplayPaused = false;
+      const reducedMotionQuery = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function stopAutoplay() {
+        if (autoplayTimer !== null) {
+          window.clearTimeout(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function scheduleAutoplay() {
+        stopAutoplay();
+        if (autoplayPaused || document.hidden ||
+            (reducedMotionQuery && reducedMotionQuery.matches) || total < 2) return;
+        autoplayTimer = window.setTimeout(() => {
+          autoplayTimer = null;
+          showSlide(activeIndex + 1, true);
+        }, autoplayDelay);
+      }
 
       SUGGESTED_NEWS.forEach((item, index) => {
         const link = element('a', 'nus-suggested-news-item');
@@ -2222,7 +2244,7 @@
       next.setAttribute('aria-label', 'Bài viết tiếp theo');
       next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
 
-      function showSlide(index) {
+      function showSlide(index, automatic = false) {
         activeIndex = (index + total) % total;
         cards.forEach((card, cardIndex) => {
           let offset = (cardIndex - activeIndex + total) % total;
@@ -2249,10 +2271,46 @@
           dot.setAttribute('aria-current', dotIndex === activeIndex ? 'true' : 'false');
         });
         stage.setAttribute('aria-label', 'Bài viết ' + (activeIndex + 1) + ' trên ' + total + ': ' + SUGGESTED_NEWS[activeIndex].title);
+        panel.dataset.activeSlide = String(activeIndex + 1);
+        scheduleAutoplay();
       }
 
       previous.addEventListener('click', () => showSlide(activeIndex - 1));
       next.addEventListener('click', () => showSlide(activeIndex + 1));
+
+      // Pause while the visitor is interacting with or reading a card.
+      panel.addEventListener('mouseenter', () => {
+        autoplayPaused = true;
+        stopAutoplay();
+      });
+      panel.addEventListener('mouseleave', () => {
+        autoplayPaused = false;
+        scheduleAutoplay();
+      });
+      panel.addEventListener('focusin', () => {
+        autoplayPaused = true;
+        stopAutoplay();
+      });
+      panel.addEventListener('focusout', event => {
+        if (event.relatedTarget && panel.contains(event.relatedTarget)) return;
+        autoplayPaused = false;
+        scheduleAutoplay();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoplay();
+        else scheduleAutoplay();
+      });
+      if (reducedMotionQuery) {
+        const onMotionPreferenceChange = () => {
+          if (reducedMotionQuery.matches) stopAutoplay();
+          else scheduleAutoplay();
+        };
+        if (reducedMotionQuery.addEventListener) {
+          reducedMotionQuery.addEventListener('change', onMotionPreferenceChange);
+        } else if (reducedMotionQuery.addListener) {
+          reducedMotionQuery.addListener(onMotionPreferenceChange);
+        }
+      }
 
       stage.addEventListener('keydown', event => {
         if (event.key === 'ArrowLeft') {
