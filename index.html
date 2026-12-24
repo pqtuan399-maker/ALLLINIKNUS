@@ -2748,6 +2748,161 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
 }
 </style>
 
+
+<style id="nus-desktop-liturgical-ticker-v1">
+/* PC-only, single-line moving liturgical information strip. */
+.nus-liturgy-ticker{display:none}
+@media screen and (min-width:851px){
+  .panel{
+    grid-template-rows:clamp(70px,7.2vh,84px) 36px minmax(0,1fr) 24px!important;
+  }
+  html.nus-desktop-zoom-layout .panel{
+    grid-template-rows:var(--nus-zoom-header-height,82px) 36px minmax(0,1fr) var(--nus-zoom-footer-height,22px)!important;
+  }
+  .nus-liturgy-ticker{
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    position:relative!important;
+    z-index:5!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:0!important;
+    min-width:0!important;
+    height:36px!important;
+    margin:0!important;
+    padding:4px 12px!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+    border-bottom:1px solid rgba(31,83,104,.12)!important;
+    background:linear-gradient(90deg,rgba(232,244,247,.88),rgba(255,255,255,.78) 48%,rgba(233,246,245,.88))!important;
+    box-shadow:0 3px 10px rgba(19,57,78,.055),inset 0 1px 0 rgba(255,255,255,.9)!important;
+    backdrop-filter:blur(14px) saturate(145%)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(145%)!important;
+  }
+  .nus-liturgy-ticker-label{
+    position:relative!important;
+    z-index:2!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    gap:6px!important;
+    height:25px!important;
+    margin-right:12px!important;
+    padding:0 10px!important;
+    border:1px solid rgba(24,107,111,.18)!important;
+    border-radius:7px!important;
+    color:#15566a!important;
+    background:rgba(255,255,255,.76)!important;
+    box-shadow:0 2px 7px rgba(17,61,81,.06),inset 0 1px 0 #fff!important;
+    font-size:9px!important;
+    font-weight:950!important;
+    letter-spacing:.075em!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+  }
+  .nus-liturgy-ticker-label svg{
+    display:block!important;
+    flex:0 0 13px!important;
+    width:13px!important;
+    height:13px!important;
+    fill:none!important;
+    stroke:#168b83!important;
+    stroke-width:1.8!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+  .nus-liturgy-ticker-link{
+    position:relative!important;
+    display:flex!important;
+    flex:1 1 auto!important;
+    align-items:center!important;
+    min-width:0!important;
+    height:100%!important;
+    overflow:hidden!important;
+    color:#29495a!important;
+    text-decoration:none!important;
+  }
+  .nus-liturgy-ticker-viewport{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)!important;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)!important;
+  }
+  .nus-liturgy-ticker-track{
+    display:inline-flex!important;
+    align-items:center!important;
+    width:max-content!important;
+    min-width:max-content!important;
+    animation:nus-liturgy-ticker-scroll 62s linear infinite!important;
+    will-change:transform;
+  }
+  .nus-liturgy-ticker-copy{
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    gap:12px!important;
+    padding-right:42px!important;
+    color:#29495a!important;
+    font-size:10px!important;
+    font-weight:780!important;
+    line-height:1!important;
+    letter-spacing:.012em!important;
+    white-space:nowrap!important;
+  }
+  .nus-liturgy-ticker-copy i{
+    color:#bd8a37!important;
+    font-size:8px!important;
+    font-style:normal!important;
+  }
+  .nus-liturgy-ticker-open{
+    position:relative!important;
+    z-index:2!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    gap:5px!important;
+    height:24px!important;
+    margin-left:10px!important;
+    padding:0 8px!important;
+    border:1px solid rgba(24,107,111,.16)!important;
+    border-radius:6px!important;
+    color:#176d79!important;
+    background:rgba(255,255,255,.76)!important;
+    font-size:8px!important;
+    font-weight:950!important;
+    letter-spacing:.06em!important;
+    white-space:nowrap!important;
+  }
+  .nus-liturgy-ticker-open b{font-size:12px!important;line-height:1!important}
+  .nus-liturgy-ticker-link:hover .nus-liturgy-ticker-open{
+    color:#fff!important;
+    border-color:#176d79!important;
+    background:#176d79!important;
+  }
+  .nus-liturgy-ticker:hover .nus-liturgy-ticker-track,
+  .nus-liturgy-ticker:focus-within .nus-liturgy-ticker-track{
+    animation-play-state:paused!important;
+  }
+  @keyframes nus-liturgy-ticker-scroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+  .event-section,.flow{
+    grid-row:3!important;
+  }
+  .footer{grid-row:4!important}
+}
+@media screen and (max-width:850px){
+  .nus-liturgy-ticker{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-liturgy-ticker-track{animation:none!important}
+}
+</style>
+
 </head>
   <body>
     <main class="app">
@@ -2766,6 +2921,21 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
             “Ở lại với Người.”
             <b>(x.Ga 1, 39)</b>
           </div>
+        </div>
+        <div class="nus-liturgy-ticker" aria-label="Lịch phụng vụ hôm nay của Tổng Giáo phận Hà Nội">
+          <span class="nus-liturgy-ticker-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M5 7h14M7 7v5a5 5 0 0 0 10 0V7M4 21h16"/></svg>
+            LỊCH PHỤNG VỤ · TGP HÀ NỘI
+          </span>
+          <a class="nus-liturgy-ticker-link" href="https://www.tonggiaophanhanoi.org/mua-vong-ngay-24-12/" target="_blank" rel="noopener noreferrer" aria-label="Mở lịch phụng vụ ngày 24 tháng 12 trên website Tổng Giáo phận Hà Nội">
+            <span class="nus-liturgy-ticker-viewport">
+              <span class="nus-liturgy-ticker-track">
+                <span class="nus-liturgy-ticker-copy">THỨ NĂM · 24/12/2026 <i>◆</i> THỨ NĂM TUẦN IV MÙA VỌNG <i>◆</i> BAN NGÀY: LỄ THƯỜNG · MÀU TÍM <i>◆</i> BÀI ĐỌC: 2 Sm 7,1-5.8b-12.14a.16; Lc 1,67-79 <i>◆</i> CHIỀU: LỄ VỌNG CHÚA GIÁNG SINH · LỄ TRỌNG · MÀU TRẮNG <i>◆</i> BÀI ĐỌC: Is 62,1-5; Cv 13,16-17.22-25; Mt 1,1-25</span>
+                <span class="nus-liturgy-ticker-copy" aria-hidden="true">THỨ NĂM · 24/12/2026 <i>◆</i> THỨ NĂM TUẦN IV MÙA VỌNG <i>◆</i> BAN NGÀY: LỄ THƯỜNG · MÀU TÍM <i>◆</i> BÀI ĐỌC: 2 Sm 7,1-5.8b-12.14a.16; Lc 1,67-79 <i>◆</i> CHIỀU: LỄ VỌNG CHÚA GIÁNG SINH · LỄ TRỌNG · MÀU TRẮNG <i>◆</i> BÀI ĐỌC: Is 62,1-5; Cv 13,16-17.22-25; Mt 1,1-25</span>
+              </span>
+            </span>
+            <span class="nus-liturgy-ticker-open">XEM LỊCH <b>↗</b></span>
+          </a>
         </div>
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
