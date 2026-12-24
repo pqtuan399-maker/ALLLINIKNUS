@@ -2278,6 +2278,28 @@ body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-title svg{
 }
 </style>
 
+
+<style id="nus-equal-meta-width-v1">
+/* Equal horizontal split: visitor statistics and developer cards each take half. */
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+  align-items:stretch!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card,
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+@media(max-width:850px){
+  body.embedded #nus-bottom-meta{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
