@@ -3006,7 +3006,7 @@ html.nus-desktop-zoom-layout .event-section iframe{
             const frame = document.getElementById('nus-event-frame');
             const mobilePortrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
             const desktopEventSrc = 'SUKIENINDEX.HTML?embed=1&v=desktop-layout-v1';
-            const mobileEventSrc = 'SUKIENINDEX-MOBILE.HTML?embed=1&v=mobile-layout-v1';
+            const mobileEventSrc = 'SUKIENINDEX-MOBILE.HTML?embed=1&v=mobile-layout-v2';
             function selectEventDocument() {
               const nextSrc = mobilePortrait.matches ? mobileEventSrc : desktopEventSrc;
               if (frame.dataset.layoutSrc !== nextSrc) {
