@@ -2749,19 +2749,19 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
 </style>
 
 
-<style id="nus-desktop-liturgical-ticker-v1">
+<style id="nus-desktop-liturgical-ticker-bottom-v2">
 /* PC-only, single-line moving liturgical information strip. */
 .nus-liturgy-ticker{display:none}
 @media screen and (min-width:851px){
   .panel{
-    grid-template-rows:clamp(70px,7.2vh,84px) 36px minmax(0,1fr) 24px!important;
+    grid-template-rows:clamp(62px,6.4vh,82px) minmax(0,1fr) 36px!important;
   }
   html.nus-desktop-zoom-layout .panel{
-    grid-template-rows:var(--nus-zoom-header-height,82px) 36px minmax(0,1fr) var(--nus-zoom-footer-height,22px)!important;
+    grid-template-rows:var(--nus-zoom-header-height,82px) minmax(0,1fr) 36px!important;
   }
   .nus-liturgy-ticker{
     grid-column:1/-1!important;
-    grid-row:2!important;
+    grid-row:3!important;
     position:relative!important;
     z-index:5!important;
     display:flex!important;
@@ -2891,9 +2891,8 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
     to{transform:translateX(-50%)}
   }
   .event-section,.flow{
-    grid-row:3!important;
+    grid-row:2!important;
   }
-  .footer{grid-row:4!important}
 }
 @media screen and (max-width:850px){
   .nus-liturgy-ticker{display:none!important}
@@ -2940,7 +2939,7 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=carousel-autoplay-10s-20261223"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=bottom-liturgy-ticker-20261224"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
