@@ -2022,6 +2022,50 @@ html.nus-desktop-embed-fit, body.embedded.nus-desktop-embed-fit{
   }
 </style>
 
+
+<style id="nus-topic-image-glass-block-16x9-v1">
+/* A distinct framed 16:9 block for the monthly topic artwork. */
+body.embedded .events>.event>.event-image-frame{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:16 / 9!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(218,237,246,.14))!important;
+  box-shadow:
+    0 10px 26px rgba(19,55,78,.16),
+    0 2px 7px rgba(19,55,78,.08),
+    inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+body.embedded .events>.event>.event-image-frame>.event-image{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:transparent!important;
+}
+@media(max-width:760px){
+  body.embedded .events>.event>.event-image-frame{
+    border-radius:13px!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
