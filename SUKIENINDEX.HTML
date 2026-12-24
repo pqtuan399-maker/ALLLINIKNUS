@@ -1853,14 +1853,13 @@ body.embedded .nus-developer-card .nus-social-link:hover{
 
 <style id="nus-desktop-balanced-left-panel-v1">
 /* Desktop iframe: fit every left-column section inside the parent's available height. */
-@media screen and (min-width:851px){
-  html,body.embedded{
+html.nus-desktop-embed-fit, body.embedded.nus-desktop-embed-fit{
     width:100%!important;
     height:100%!important;
     min-height:0!important;
     overflow:hidden!important;
   }
-  body.embedded main.shell{
+  body.embedded.nus-desktop-embed-fit main.shell{
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:minmax(0,1fr) 148px!important;
@@ -1876,7 +1875,7 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     overflow:hidden!important;
     box-sizing:border-box!important;
   }
-  body.embedded #events.events{
+  body.embedded.nus-desktop-embed-fit #events.events{
     display:grid!important;
     grid-column:1!important;
     grid-row:1!important;
@@ -1894,7 +1893,7 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     padding:0!important;
     overflow:hidden!important;
   }
-  body.embedded #events>.event{
+  body.embedded.nus-desktop-embed-fit #events>.event{
     grid-column:1!important;
     grid-row:1!important;
     display:flex!important;
@@ -1910,7 +1909,7 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     margin:0!important;
     overflow:hidden!important;
   }
-  body.embedded #events>.event>.event-image-frame{
+  body.embedded.nus-desktop-embed-fit #events>.event>.event-image-frame{
     display:flex!important;
     flex:1 1 auto!important;
     align-items:center!important;
@@ -1922,7 +1921,7 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     aspect-ratio:auto!important;
     overflow:hidden!important;
   }
-  body.embedded #events>.event>.event-image-frame>.event-image{
+  body.embedded.nus-desktop-embed-fit #events>.event>.event-image-frame>.event-image{
     display:block!important;
     width:100%!important;
     height:100%!important;
@@ -1931,11 +1930,11 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     object-fit:contain!important;
     object-position:center!important;
   }
-  body.embedded #events>.event>.event-content{
+  body.embedded.nus-desktop-embed-fit #events>.event>.event-content{
     flex:0 0 auto!important;
     padding:5px 8px!important;
   }
-  body.embedded #events>.nus-suggested-news{
+  body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news{
     grid-column:1!important;
     grid-row:2!important;
     display:flex!important;
@@ -1950,23 +1949,23 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     padding:8px 9px 6px!important;
     overflow:hidden!important;
   }
-  body.embedded #events>.nus-suggested-news .nus-suggested-news-head{
+  body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-head{
     flex:0 0 auto!important;
     margin-bottom:5px!important;
     padding:6px 9px!important;
   }
-  body.embedded #events>.nus-suggested-news .nus-suggested-news-stage{
+  body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-stage{
     flex:1 1 auto!important;
     height:auto!important;
     min-height:112px!important;
     max-height:clamp(122px,18vh,180px)!important;
   }
-  body.embedded #events>.nus-suggested-news .nus-suggested-news-controls{
+  body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-controls{
     flex:0 0 31px!important;
     min-height:31px!important;
     margin-top:3px!important;
   }
-  body.embedded #nus-bottom-meta{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta{
     grid-column:1!important;
     grid-row:2!important;
     display:grid!important;
@@ -1982,7 +1981,7 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     padding:0!important;
     overflow:visible!important;
   }
-  body.embedded #nus-bottom-meta>.nus-counter-card{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card{
     align-self:stretch!important;
     width:100%!important;
     height:148px!important;
@@ -1990,7 +1989,7 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     max-height:148px!important;
     padding:11px 12px!important;
   }
-  body.embedded #nus-bottom-meta>.nus-developer-card{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
     align-self:start!important;
     width:100%!important;
     height:auto!important;
@@ -1998,32 +1997,22 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     max-height:102px!important;
     padding:8px 10px!important;
   }
-  body.embedded #nus-bottom-meta .nus-counter-title,
-  body.embedded #nus-bottom-meta .nus-developer-title{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-counter-title,
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-title{
     margin-bottom:6px!important;
   }
-  body.embedded #nus-bottom-meta .nus-counter-metrics{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-counter-metrics{
     flex:1 1 auto!important;
     min-height:0!important;
   }
-  body.embedded #nus-bottom-meta .nus-developer-social{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-social{
     gap:4px!important;
     margin-top:5px!important;
   }
-  body.embedded #nus-bottom-meta .nus-social-link{
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-social-link{
     min-height:23px!important;
     padding:3px 6px!important;
   }
-}
-@media screen and (max-width:850px){
-  body.embedded main.shell,
-  body.embedded #events.events,
-  body.embedded #nus-bottom-meta{
-    height:auto!important;
-    max-height:none!important;
-    overflow:visible!important;
-  }
-}
 </style>
 
 </head>
@@ -2864,6 +2853,14 @@ body.embedded .nus-developer-card .nus-social-link:hover{
     // Tự báo chiều cao để thẻ trong trang chính không bị cắt hoặc có thanh cuộn.
     if (embedded && window.parent !== window) {
       const parentOrigin = location.origin === 'null' ? '*' : location.origin;
+      window.addEventListener('message', event => {
+        if (event.source !== window.parent || event.origin !== location.origin) return;
+        if (event.data && event.data.type === 'nus-desktop-event-fit') {
+          const enabled = event.data.enabled === true;
+          document.documentElement.classList.toggle('nus-desktop-embed-fit', enabled);
+          document.body.classList.toggle('nus-desktop-embed-fit', enabled);
+        }
+      });
       const reportHeight = () => {
         // Đo đến mép cuối nội dung thật, không lấy min-height của viewport.
         // Nhờ vậy lịch ngắn không tạo khoảng trắng cố định bên dưới trên điện thoại.
