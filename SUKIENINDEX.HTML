@@ -2192,6 +2192,63 @@ body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card .nus-coun
 }
 </style>
 
+
+<style id="nus-carousel-five-visible-cards-v1">
+/* Keep five readable article cards visible: active + two behind on each side. */
+@media(min-width:761px){
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    width:clamp(190px,48%,260px)!important;
+    max-width:260px!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    opacity:.92!important;
+    transform:translate3d(-50%,-50%,-34px) translateX(-37%) scale(.80) rotateY(15deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    opacity:.92!important;
+    transform:translate3d(-50%,-50%,-34px) translateX(37%) scale(.80) rotateY(-15deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    z-index:2!important;
+    opacity:.78!important;
+    pointer-events:auto!important;
+    transform:translate3d(-50%,-50%,-86px) translateX(-88%) scale(.60) rotateY(24deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    z-index:2!important;
+    opacity:.78!important;
+    pointer-events:auto!important;
+    transform:translate3d(-50%,-50%,-86px) translateX(88%) scale(.60) rotateY(-24deg)!important;
+  }
+}
+@media(max-width:760px){
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    width:clamp(152px,60%,218px)!important;
+    max-width:218px!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    opacity:.94!important;
+    transform:translate3d(-50%,-50%,-30px) translateX(-48%) scale(.79) rotateY(14deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    opacity:.94!important;
+    transform:translate3d(-50%,-50%,-30px) translateX(48%) scale(.79) rotateY(-14deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    z-index:2!important;
+    opacity:.76!important;
+    pointer-events:auto!important;
+    transform:translate3d(-50%,-50%,-76px) translateX(-110%) scale(.60) rotateY(23deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    z-index:2!important;
+    opacity:.76!important;
+    pointer-events:auto!important;
+    transform:translate3d(-50%,-50%,-76px) translateX(110%) scale(.60) rotateY(-23deg)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
