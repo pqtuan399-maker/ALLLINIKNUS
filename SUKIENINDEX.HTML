@@ -2917,6 +2917,56 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-main-title-larger-v2">
+/* Make the lead article unmistakably dominant with larger, stronger headline text. */
+@media(min-width:761px){
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    width:clamp(205px,52%,290px)!important;
+    max-width:290px!important;
+  }
+}
+.nus-suggested-news-item[data-position="active"] .nus-suggested-news-copy{
+  min-height:50px!important;
+  padding:8px 13px!important;
+  gap:4px!important;
+  background:rgba(3,10,19,.985)!important;
+  border-top:1px solid rgba(255,255,255,.28)!important;
+  box-shadow:0 -5px 16px rgba(0,0,0,.16)!important;
+}
+.nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+  font-size:clamp(12px,1.25vw,17px)!important;
+  font-weight:950!important;
+  line-height:1.16!important;
+  letter-spacing:.012em!important;
+  color:#fff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+}
+.nus-suggested-news-item[data-position="active"] .nus-suggested-news-date{
+  font-size:clamp(7px,.58vw,8.5px)!important;
+  font-weight:800!important;
+  color:rgba(232,241,250,.86)!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news-item[data-position="active"] .nus-suggested-news-copy{
+    min-height:45px!important;
+    padding:7px 10px!important;
+    gap:3px!important;
+  }
+  .nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+    font-size:clamp(10px,2.8vw,14px)!important;
+    font-weight:950!important;
+    line-height:1.16!important;
+    letter-spacing:.005em!important;
+  }
+  .nus-suggested-news-item[data-position="active"] .nus-suggested-news-date{
+    font-size:6.5px!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
@@ -3278,6 +3328,8 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       function fitSuggestedTitle(title) {
         const copy = title && title.parentElement;
         if (!copy || !titleFitContext) return;
+        // Re-read the active/side-card CSS every time the carousel changes.
+        title.style.removeProperty('font-size');
         const copyStyle = window.getComputedStyle(copy);
         const available = Math.max(24, copy.clientWidth -
           (parseFloat(copyStyle.paddingLeft) || 0) -
@@ -3399,6 +3451,8 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
           card.setAttribute('aria-hidden', position === 'hidden' ? 'true' : 'false');
           if (position === 'active') card.setAttribute('aria-current', 'true');
           else card.removeAttribute('aria-current');
+          const cardTitle = card.querySelector('.nus-suggested-news-item-title');
+          if (cardTitle) fitSuggestedTitle(cardTitle);
         });
 
         dots.forEach((dot, dotIndex) => {
