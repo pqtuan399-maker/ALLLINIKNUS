@@ -4867,6 +4867,23 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-mobile-news-image-full-frame-v4">
+/* Giữ nguyên toàn bộ khung ảnh gốc, không crop nội dung ảnh trên mobile. */
+@media (max-width:600px) and (orientation:portrait) {
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    background:#eef2f4!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-image,
+  .nus-suggested-news-stage .nus-suggested-news-item > img{
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#eef2f4!important;
+    width:100%!important;height:100%!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
