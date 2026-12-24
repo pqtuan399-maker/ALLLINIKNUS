@@ -3974,6 +3974,133 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-five-cards-stable-v5">
+/* Final stable 5-card layout. Keep both outer cards inside the stage and
+   expose a substantial, consistent slice of each card at every viewport. */
+.nus-suggested-news-stage{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  perspective:980px!important;
+  perspective-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+  isolation:isolate!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item{
+  position:absolute!important;
+  top:50%!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  max-width:none!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  pointer-events:auto!important;
+  backface-visibility:visible!important;
+  -webkit-backface-visibility:visible!important;
+}
+/* Center article: 42% of the stage. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+  left:50%!important;
+  width:clamp(190px,42%,320px)!important;
+  max-width:320px!important;
+  z-index:10!important;
+  transform:translate3d(-50%,-50%,34px)!important;
+  transform-origin:50% 50%!important;
+}
+/* Near left and right: 28% width, with roughly half of each card visible. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+  left:31%!important;
+  width:clamp(118px,28%,240px)!important;
+  max-width:240px!important;
+  z-index:8!important;
+  transform:translate3d(-50%,-50%,0) rotateY(12deg)!important;
+  transform-origin:100% 50%!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+  left:69%!important;
+  width:clamp(118px,28%,240px)!important;
+  max-width:240px!important;
+  z-index:8!important;
+  transform:translate3d(-50%,-50%,0) rotateY(-12deg)!important;
+  transform-origin:0 50%!important;
+}
+/* Outer left and right: safely inside the stage, not clipped at its edges. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+  left:11%!important;
+  width:clamp(88px,18%,160px)!important;
+  max-width:160px!important;
+  z-index:6!important;
+  transform:translate3d(-50%,-50%,-25px) rotateY(22deg)!important;
+  transform-origin:100% 50%!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  left:89%!important;
+  width:clamp(88px,18%,160px)!important;
+  max-width:160px!important;
+  z-index:6!important;
+  transform:translate3d(-50%,-50%,-25px) rotateY(-22deg)!important;
+  transform-origin:0 50%!important;
+}
+/* All five slots are visible and clickable; only unused cards are hidden. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  visibility:visible!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="hidden"]{
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  z-index:0!important;
+}
+/* Prevent hover/zoom from enlarging a side card and covering its neighbor. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]:hover,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]:hover,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]:hover,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]:hover{
+  transform:none!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news-stage{perspective:760px!important}
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+    left:50%!important;
+    width:clamp(142px,44%,220px)!important;
+    max-width:220px!important;
+    transform:translate3d(-50%,-50%,28px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    left:30%!important;
+    width:clamp(88px,25%,132px)!important;
+    max-width:132px!important;
+    transform:translate3d(-50%,-50%,0) rotateY(10deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    left:70%!important;
+    width:clamp(88px,25%,132px)!important;
+    max-width:132px!important;
+    transform:translate3d(-50%,-50%,0) rotateY(-10deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    left:10%!important;
+    width:clamp(68px,18%,94px)!important;
+    max-width:94px!important;
+    transform:translate3d(-50%,-50%,-18px) rotateY(18deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    left:90%!important;
+    width:clamp(68px,18%,94px)!important;
+    max-width:94px!important;
+    transform:translate3d(-50%,-50%,-18px) rotateY(-18deg)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
