@@ -1775,6 +1775,81 @@
 }
 </style>
 
+
+<style id="nus-three-zones-pdf-glass-v2">
+/* Three transparent glass surfaces: keep the NUS PDF artwork visible beneath. */
+body.embedded,
+body.embedded main.shell,
+body.embedded #events,
+body.embedded .events,
+body.embedded #nus-bottom-meta{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Shared lightly frosted glass for the suggested-news, statistics and developer cards. */
+body.embedded .nus-suggested-news,
+body.embedded .nus-counter-card,
+body.embedded .nus-developer-card{
+  position:relative!important;
+  isolation:isolate!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  background:linear-gradient(
+    138deg,
+    rgba(255,255,255,.22),
+    rgba(214,234,244,.11) 54%,
+    rgba(255,255,255,.17)
+  )!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  box-shadow:
+    0 10px 26px rgba(20,53,76,.13),
+    0 2px 8px rgba(20,53,76,.06),
+    inset 0 1px 0 rgba(255,255,255,.66),
+    inset 0 -1px 0 rgba(255,255,255,.14)!important;
+}
+
+/* Keep the carousel header transparent too, not a solid patch over the PDF. */
+body.embedded .nus-suggested-news-head{
+  border-color:rgba(255,255,255,.48)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(221,238,248,.12))!important;
+  box-shadow:0 4px 12px rgba(23,55,84,.075),inset 0 1px 0 rgba(255,255,255,.58)!important;
+}
+
+/* Let the two statistic cells and social buttons share the same glass material. */
+body.embedded .nus-counter-metric{
+  border-color:rgba(255,255,255,.42)!important;
+  background:rgba(255,255,255,.27)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(135%)!important;
+  backdrop-filter:blur(10px) saturate(135%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48)!important;
+}
+body.embedded .nus-developer-card .nus-social-link{
+  border-color:rgba(255,255,255,.58)!important;
+  background:rgba(255,255,255,.28)!important;
+  box-shadow:0 3px 9px rgba(23,61,92,.07),inset 0 1px 0 rgba(255,255,255,.54)!important;
+}
+body.embedded .nus-developer-card .nus-social-link:hover{
+  background:rgba(255,255,255,.48)!important;
+  border-color:rgba(255,255,255,.78)!important;
+}
+@media(max-width:760px){
+  body.embedded .nus-suggested-news,
+  body.embedded .nus-counter-card,
+  body.embedded .nus-developer-card{
+    -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+    backdrop-filter:blur(14px) saturate(140%)!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  body.embedded .nus-suggested-news,
+  body.embedded .nus-counter-card,
+  body.embedded .nus-developer-card{
+    background:rgba(255,255,255,.72)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
