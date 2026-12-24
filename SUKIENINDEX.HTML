@@ -4107,6 +4107,130 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-five-card-curved-compact-v6">
+/* Compact fan layout: keep all five cards inside the stage with clear side exposure. */
+.nus-suggested-news-stage{
+  perspective:700px!important;
+  perspective-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+  overflow:hidden!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item{
+  box-sizing:border-box!important;
+  max-width:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  backface-visibility:visible!important;
+  -webkit-backface-visibility:visible!important;
+}
+/* Main card stays dominant but leaves room for the four side cards. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]:hover{
+  left:50%!important;
+  width:clamp(190px,40%,320px)!important;
+  max-width:320px!important;
+  z-index:10!important;
+  transform:translate3d(-50%,-50%,42px) scale(1.015)!important;
+  transform-origin:50% 50%!important;
+}
+/* Near cards are smaller and bend toward the center, like open book pages. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]:hover{
+  left:25%!important;
+  width:clamp(72px,23%,190px)!important;
+  max-width:190px!important;
+  z-index:8!important;
+  transform:translate3d(-50%,-50%,-2px) rotateY(29deg)!important;
+  transform-origin:100% 50%!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]:hover{
+  left:75%!important;
+  width:clamp(72px,23%,190px)!important;
+  max-width:190px!important;
+  z-index:8!important;
+  transform:translate3d(-50%,-50%,-2px) rotateY(-29deg)!important;
+  transform-origin:0 50%!important;
+}
+/* Outer cards shrink further and curve more strongly, but remain in-frame. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]:hover{
+  left:8%!important;
+  width:clamp(54px,15%,120px)!important;
+  max-width:120px!important;
+  z-index:5!important;
+  transform:translate3d(-50%,-50%,-30px) rotateY(43deg)!important;
+  transform-origin:100% 50%!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]:hover{
+  left:92%!important;
+  width:clamp(54px,15%,120px)!important;
+  max-width:120px!important;
+  z-index:5!important;
+  transform:translate3d(-50%,-50%,-30px) rotateY(-43deg)!important;
+  transform-origin:0 50%!important;
+}
+/* Only non-visible positions are hidden; each of the five active slots stays clickable. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="hidden"]{
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  z-index:0!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-image,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"] .nus-suggested-news-image,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"] .nus-suggested-news-image,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"] .nus-suggested-news-image,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"] .nus-suggested-news-image{
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+/* Phone layout: tighter widths but preserve all five visible positions. */
+@media(max-width:760px){
+  .nus-suggested-news-stage{perspective:620px!important}
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]:hover{
+    left:50%!important;
+    width:clamp(140px,40%,190px)!important;
+    max-width:190px!important;
+    transform:translate3d(-50%,-50%,30px) scale(1.01)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]:hover{
+    left:25%!important;
+    width:clamp(72px,23%,118px)!important;
+    max-width:118px!important;
+    transform:translate3d(-50%,-50%,-1px) rotateY(25deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]:hover{
+    left:75%!important;
+    width:clamp(72px,23%,118px)!important;
+    max-width:118px!important;
+    transform:translate3d(-50%,-50%,-1px) rotateY(-25deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]:hover{
+    left:8%!important;
+    width:clamp(54px,15%,78px)!important;
+    max-width:78px!important;
+    transform:translate3d(-50%,-50%,-20px) rotateY(38deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]:hover{
+    left:92%!important;
+    width:clamp(54px,15%,78px)!important;
+    max-width:78px!important;
+    transform:translate3d(-50%,-50%,-20px) rotateY(-38deg)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
