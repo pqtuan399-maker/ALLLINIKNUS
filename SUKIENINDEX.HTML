@@ -1850,6 +1850,182 @@ body.embedded .nus-developer-card .nus-social-link:hover{
 }
 </style>
 
+
+<style id="nus-desktop-balanced-left-panel-v1">
+/* Desktop iframe: fit every left-column section inside the parent's available height. */
+@media screen and (min-width:851px){
+  html,body.embedded{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  body.embedded main.shell{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) 148px!important;
+    align-content:stretch!important;
+    gap:8px!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:7px 10px 8px!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  body.embedded #events.events{
+    display:grid!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(118px,.82fr) minmax(205px,1.18fr)!important;
+    align-content:stretch!important;
+    align-items:stretch!important;
+    gap:8px!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  body.embedded #events>.event{
+    grid-column:1!important;
+    grid-row:1!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-self:stretch!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+  body.embedded #events>.event>.event-image-frame{
+    display:flex!important;
+    flex:1 1 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+  }
+  body.embedded #events>.event>.event-image-frame>.event-image{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+  body.embedded #events>.event>.event-content{
+    flex:0 0 auto!important;
+    padding:5px 8px!important;
+  }
+  body.embedded #events>.nus-suggested-news{
+    grid-column:1!important;
+    grid-row:2!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-self:stretch!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:8px 9px 6px!important;
+    overflow:hidden!important;
+  }
+  body.embedded #events>.nus-suggested-news .nus-suggested-news-head{
+    flex:0 0 auto!important;
+    margin-bottom:5px!important;
+    padding:6px 9px!important;
+  }
+  body.embedded #events>.nus-suggested-news .nus-suggested-news-stage{
+    flex:1 1 auto!important;
+    height:auto!important;
+    min-height:112px!important;
+    max-height:clamp(122px,18vh,180px)!important;
+  }
+  body.embedded #events>.nus-suggested-news .nus-suggested-news-controls{
+    flex:0 0 31px!important;
+    min-height:31px!important;
+    margin-top:3px!important;
+  }
+  body.embedded #nus-bottom-meta{
+    grid-column:1!important;
+    grid-row:2!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.82fr)!important;
+    align-items:start!important;
+    gap:9px!important;
+    width:100%!important;
+    height:148px!important;
+    min-width:0!important;
+    min-height:148px!important;
+    max-height:148px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card{
+    align-self:stretch!important;
+    width:100%!important;
+    height:148px!important;
+    min-height:148px!important;
+    max-height:148px!important;
+    padding:11px 12px!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-developer-card{
+    align-self:start!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:82px!important;
+    max-height:102px!important;
+    padding:8px 10px!important;
+  }
+  body.embedded #nus-bottom-meta .nus-counter-title,
+  body.embedded #nus-bottom-meta .nus-developer-title{
+    margin-bottom:6px!important;
+  }
+  body.embedded #nus-bottom-meta .nus-counter-metrics{
+    flex:1 1 auto!important;
+    min-height:0!important;
+  }
+  body.embedded #nus-bottom-meta .nus-developer-social{
+    gap:4px!important;
+    margin-top:5px!important;
+  }
+  body.embedded #nus-bottom-meta .nus-social-link{
+    min-height:23px!important;
+    padding:3px 6px!important;
+  }
+}
+@media screen and (max-width:850px){
+  body.embedded main.shell,
+  body.embedded #events.events,
+  body.embedded #nus-bottom-meta{
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
