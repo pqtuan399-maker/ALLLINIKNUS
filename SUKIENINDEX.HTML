@@ -3373,6 +3373,202 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-crisp-adaptive-titles-v2">
+/* Keep article photos and all headlines crisp. Depth comes from spacing and Z-order,
+   not aggressive Y-rotation, opacity, filters or blur on the text-bearing cards. */
+.nus-suggested-news-stage{
+  perspective:1500px!important;
+  perspective-origin:50% 48%!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item{
+  transform-style:flat!important;
+  backface-visibility:visible!important;
+  -webkit-backface-visibility:visible!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+  will-change:left,width,transform!important;
+  transition:
+    left .82s cubic-bezier(.34,.05,.24,1),
+    width .82s cubic-bezier(.34,.05,.24,1),
+    max-width .82s cubic-bezier(.34,.05,.24,1),
+    transform .9s cubic-bezier(.34,.05,.24,1),
+    box-shadow .72s ease!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+  left:50%!important;
+  width:clamp(220px,52%,320px)!important;
+  max-width:320px!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:translate3d(-50%,-50%,34px)!important;
+  box-shadow:0 25px 44px rgba(3,13,27,.34),0 8px 18px rgba(3,13,27,.16),0 0 0 1px rgba(255,255,255,.28)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+  left:30%!important;
+  width:clamp(150px,34%,210px)!important;
+  max-width:210px!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:translate3d(-50%,-50%,0)!important;
+  box-shadow:0 16px 28px rgba(3,13,27,.22)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+  left:70%!important;
+  width:clamp(150px,34%,210px)!important;
+  max-width:210px!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:translate3d(-50%,-50%,0)!important;
+  box-shadow:0 16px 28px rgba(3,13,27,.22)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+  left:13%!important;
+  width:clamp(112px,24%,150px)!important;
+  max-width:150px!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:translate3d(-50%,-50%,-24px)!important;
+  box-shadow:0 11px 20px rgba(3,13,27,.17)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  left:87%!important;
+  width:clamp(112px,24%,150px)!important;
+  max-width:150px!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:translate3d(-50%,-50%,-24px)!important;
+  box-shadow:0 11px 20px rgba(3,13,27,.17)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  font-size:clamp(13px,1.4vw,19px)!important;
+  font-weight:950!important;
+  line-height:1.16!important;
+  letter-spacing:0!important;
+  text-shadow:none!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transition:none!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"] .nus-suggested-news-item-title,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"] .nus-suggested-news-item-title{
+  display:block!important;
+  width:100%!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  font-size:clamp(9px,.86vw,12px)!important;
+  font-weight:900!important;
+  line-height:1.16!important;
+  letter-spacing:0!important;
+  text-shadow:none!important;
+  transition:none!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"] .nus-suggested-news-item-title,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"] .nus-suggested-news-item-title{
+  display:block!important;
+  width:100%!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  font-size:clamp(7px,.7vw,10px)!important;
+  font-weight:850!important;
+  line-height:1.14!important;
+  letter-spacing:0!important;
+  text-shadow:none!important;
+  transition:none!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-copy{
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-image{
+  display:block!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+  transform:none!important;
+  image-rendering:auto!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news-stage{
+    perspective:1200px!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    transition:
+      left .76s cubic-bezier(.34,.05,.24,1),
+      width .76s cubic-bezier(.34,.05,.24,1),
+      max-width .76s cubic-bezier(.34,.05,.24,1),
+      transform .82s cubic-bezier(.34,.05,.24,1),
+      box-shadow .68s ease!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+    left:50%!important;
+    width:clamp(150px,56%,225px)!important;
+    max-width:225px!important;
+    transform:translate3d(-50%,-50%,26px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    left:29%!important;
+    width:clamp(120px,35%,150px)!important;
+    max-width:150px!important;
+    transform:translate3d(-50%,-50%,0)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    left:71%!important;
+    width:clamp(120px,35%,150px)!important;
+    max-width:150px!important;
+    transform:translate3d(-50%,-50%,0)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    left:13%!important;
+    width:clamp(88px,25%,112px)!important;
+    max-width:112px!important;
+    transform:translate3d(-50%,-50%,-18px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    left:87%!important;
+    width:clamp(88px,25%,112px)!important;
+    max-width:112px!important;
+    transform:translate3d(-50%,-50%,-18px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+    font-size:clamp(10px,2.7vw,14px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"] .nus-suggested-news-item-title,
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"] .nus-suggested-news-item-title{
+    font-size:clamp(8px,2vw,10px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"] .nus-suggested-news-item-title,
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"] .nus-suggested-news-item-title{
+    font-size:clamp(6.5px,1.65vw,8px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-suggested-news-stage .nus-suggested-news-item,
+  .nus-suggested-news-stage .nus-suggested-news-copy,
+  .nus-suggested-news-stage .nus-suggested-news-item-title{
+    transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
@@ -3734,7 +3930,8 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       function fitSuggestedTitle(title) {
         const copy = title && title.parentElement;
         if (!copy || !titleFitContext) return;
-        // Re-read the active/side-card CSS every time the carousel changes.
+
+        // Always measure from the current card state, never reuse a previous slide's inline size.
         title.style.removeProperty('font-size');
         const copyStyle = window.getComputedStyle(copy);
         const available = Math.max(24, copy.clientWidth -
@@ -3742,9 +3939,9 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
           (parseFloat(copyStyle.paddingRight) || 0));
         const style = window.getComputedStyle(title);
         const family = style.fontFamily || 'Arial, sans-serif';
-        const weight = style.fontWeight || '850';
-        const maxSize = parseFloat(style.fontSize) || 9;
-        const minSize = 5.8;
+        const weight = style.fontWeight || '900';
+        const maxSize = Math.max(7, parseFloat(style.fontSize) || 9);
+        const minSize = 6.4;
         const spacing = style.letterSpacing === 'normal' ? 0 : (parseFloat(style.letterSpacing) || 0);
         const value = title.textContent.trim();
         const measure = size => {
@@ -3753,12 +3950,32 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
         };
         let low = minSize;
         let high = maxSize;
-        for (let n = 0; n < 18; n++) {
+        for (let n = 0; n < 22; n++) {
           const mid = (low + high) / 2;
           if (measure(mid) <= available) low = mid;
           else high = mid;
         }
-        title.style.setProperty('font-size', Math.min(maxSize, low).toFixed(2) + 'px', 'important');
+        const fitted = measure(maxSize) <= available ? maxSize : low;
+        title.style.setProperty('font-size', fitted.toFixed(2) + 'px', 'important');
+        title.dataset.fittedSize = fitted.toFixed(2);
+      }
+
+      function fitAllTitles() {
+        cards.forEach(card => {
+          const title = card.querySelector('.nus-suggested-news-item-title');
+          if (title) fitSuggestedTitle(title);
+        });
+      }
+
+      let titleFitFrame = 0;
+      function scheduleFitAllTitles() {
+        if (titleFitFrame) window.cancelAnimationFrame(titleFitFrame);
+        titleFitFrame = window.requestAnimationFrame(() => {
+          titleFitFrame = window.requestAnimationFrame(() => {
+            titleFitFrame = 0;
+            fitAllTitles();
+          });
+        });
       }
 
       const total = SUGGESTED_NEWS.length;
@@ -3857,9 +4074,9 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
           card.setAttribute('aria-hidden', position === 'hidden' ? 'true' : 'false');
           if (position === 'active') card.setAttribute('aria-current', 'true');
           else card.removeAttribute('aria-current');
-          const cardTitle = card.querySelector('.nus-suggested-news-item-title');
-          if (cardTitle) fitSuggestedTitle(cardTitle);
         });
+
+        scheduleFitAllTitles();
 
         dots.forEach((dot, dotIndex) => {
           let dotOffset = dotIndex - activeIndex;
@@ -3952,17 +4169,31 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       }
       showSlide(0);
 
-      const fitAllTitles = () => cards.forEach(card => {
-        const title = card.querySelector('.nus-suggested-news-item-title');
-        if (title) fitSuggestedTitle(title);
-      });
-      requestAnimationFrame(fitAllTitles);
-      window.addEventListener('resize', fitAllTitles, { passive:true });
+      scheduleFitAllTitles();
+      window.addEventListener('resize', scheduleFitAllTitles, { passive:true });
+
+      // Refit each title whenever its own card width settles or its position transition ends.
       if ('ResizeObserver' in window) {
-        const titleObserver = new ResizeObserver(fitAllTitles);
-        titleObserver.observe(stage);
+        const titleObserver = new ResizeObserver(entries => {
+          entries.forEach(entry => {
+            const title = entry.target.querySelector('.nus-suggested-news-item-title');
+            if (title) fitSuggestedTitle(title);
+          });
+        });
+        cards.forEach(card => titleObserver.observe(card));
         titleResizeObservers.push(titleObserver);
       }
+      cards.forEach(card => {
+        card.addEventListener('transitionend', event => {
+          if (event.target !== card) return;
+          if (event.propertyName === 'width' ||
+              event.propertyName === 'left' ||
+              event.propertyName === 'transform') {
+            const title = card.querySelector('.nus-suggested-news-item-title');
+            if (title) fitSuggestedTitle(title);
+          }
+        });
+      });
     }    renderSuggestedNews();
 
     // Hai thẻ cuối trang: Thống kê truy cập và Nhà phát triển.
