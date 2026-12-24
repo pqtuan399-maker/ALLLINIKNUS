@@ -3700,6 +3700,18 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-no-scatter-on-open-v1">
+/* On initial web-app load, render every article in its final slot immediately.
+   This does not affect subsequent user/autoplay slide transitions. */
+.nus-suggested-news-stage.nus-carousel-initializing .nus-suggested-news-item,
+.nus-suggested-news-stage.nus-carousel-initializing .nus-suggested-news-copy,
+.nus-suggested-news-stage.nus-carousel-initializing .nus-suggested-news-item-title{
+  transition:none!important;
+  animation:none!important;
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
@@ -4048,6 +4060,8 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       header.append(heading, more);
 
       const stage = element('div', 'nus-suggested-news-stage');
+      // Suppress only the first layout transition so cards appear already arranged.
+      stage.classList.add('nus-carousel-initializing');
       stage.setAttribute('role', 'group');
       stage.setAttribute('aria-label', 'Các bài viết được đề xuất. Vuốt ngang hoặc dùng phím mũi tên để chuyển bài.');
       stage.tabIndex = 0;
@@ -4274,6 +4288,13 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
         host.append(panel);
       }
       showSlide(0);
+
+      // Let the first arranged frame paint without motion, then restore normal slide transitions.
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          stage.classList.remove('nus-carousel-initializing');
+        });
+      });
 
       scheduleFitAllTitles();
       window.addEventListener('resize', scheduleFitAllTitles, { passive:true });
