@@ -3274,6 +3274,105 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-smooth-glide-v1">
+/* Gentle, synchronized carousel glide: position, width and 3D depth move together. */
+.nus-suggested-news-stage .nus-suggested-news-item{
+  transition:
+    left .92s cubic-bezier(.45,0,.25,1),
+    width .92s cubic-bezier(.45,0,.25,1),
+    max-width .92s cubic-bezier(.45,0,.25,1),
+    transform .98s cubic-bezier(.45,0,.25,1),
+    box-shadow .88s ease!important;
+  will-change:left,width,transform!important;
+}
+/* Center card remains the focus without an abrupt forward jump. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+  left:50%!important;
+  transform:translate3d(-50%,-50%,36px) scale(1.045)!important;
+}
+/* First side cards glide out gently rather than snapping to the edges. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+  left:30%!important;
+  transform:translate3d(-50%,-50%,-16px) scale(.90) rotateY(17deg)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+  left:70%!important;
+  transform:translate3d(-50%,-50%,-16px) scale(.90) rotateY(-17deg)!important;
+}
+/* Outer cards sit farther back, with smaller rotation and no abrupt fade. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+  left:15%!important;
+  transform:translate3d(-50%,-50%,-58px) scale(.79) rotateY(22deg)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  left:85%!important;
+  transform:translate3d(-50%,-50%,-58px) scale(.79) rotateY(-22deg)!important;
+}
+/* Headline size and caption band also ease into the active-card size. */
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-copy{
+  transition:
+    min-height .72s cubic-bezier(.45,0,.25,1),
+    padding .72s cubic-bezier(.45,0,.25,1),
+    background-color .45s ease!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-item-title{
+  transition:font-size .72s cubic-bezier(.45,0,.25,1)!important;
+}
+/* Softer center emphasis, keeping a clear focal point. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+  box-shadow:
+    0 25px 45px rgba(3,13,27,.36),
+    0 8px 18px rgba(3,13,27,.18),
+    0 0 0 1px rgba(255,255,255,.25)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+  box-shadow:0 16px 30px rgba(3,13,27,.25),0 3px 10px rgba(3,13,27,.13)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  box-shadow:0 11px 22px rgba(3,13,27,.19)!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    transition:
+      left .82s cubic-bezier(.45,0,.25,1),
+      width .82s cubic-bezier(.45,0,.25,1),
+      max-width .82s cubic-bezier(.45,0,.25,1),
+      transform .88s cubic-bezier(.45,0,.25,1),
+      box-shadow .78s ease!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+    left:50%!important;
+    transform:translate3d(-50%,-50%,28px) scale(1.035)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    left:29%!important;
+    transform:translate3d(-50%,-50%,-14px) scale(.86) rotateY(16deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    left:71%!important;
+    transform:translate3d(-50%,-50%,-14px) scale(.86) rotateY(-16deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    left:14%!important;
+    transform:translate3d(-50%,-50%,-48px) scale(.74) rotateY(20deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    left:86%!important;
+    transform:translate3d(-50%,-50%,-48px) scale(.74) rotateY(-20deg)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-suggested-news-stage .nus-suggested-news-item,
+  .nus-suggested-news-stage .nus-suggested-news-copy,
+  .nus-suggested-news-stage .nus-suggested-news-item-title{
+    transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
