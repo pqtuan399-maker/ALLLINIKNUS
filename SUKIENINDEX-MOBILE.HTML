@@ -4885,7 +4885,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 </style>
 
 
-<style id="nus-mobile-news-all-images-no-crop-v5">
+<style id="nus-mobile-news-original-image-layout-v6">
 /* Final mobile override: show every article cover in full, never crop its source image. */
 @media (max-width:600px) and (orientation:portrait) {
   .nus-suggested-news-stage .nus-suggested-news-item {
@@ -4901,20 +4901,25 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
     bottom:0!important;
     left:0!important;
     width:100%!important;
-    height:100%!important;
-    max-width:100%!important;
-    max-height:100%!important;
+    height:auto!important;
+    max-width:none!important;
+    max-height:none!important;
+    min-width:0!important;
+    min-height:0!important;
     object-fit:contain!important;
     object-position:center center!important;
     background:#eef2f4!important;
     border-radius:inherit!important;
     transform:none!important;
   }
-  /* The lead card reserves a short, separate caption strip; it does not cover the image. */
+  /* Image area and article information are separate vertical regions. */
   .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-image {
+    top:0!important;
+    right:0!important;
     bottom:40px!important;
-    height:calc(100% - 40px)!important;
-    max-height:calc(100% - 40px)!important;
+    left:0!important;
+    width:100%!important;
+    height:auto!important;
     border-radius:10px 10px 0 0!important;
   }
   .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-copy {
