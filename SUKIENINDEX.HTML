@@ -2249,6 +2249,35 @@ body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card .nus-coun
 }
 </style>
 
+
+<style id="nus-meta-heading-equal-size-v1">
+/* Make the two companion card headings use identical typography. */
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-counter-title,
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-title{
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  font-size:10px!important;
+  font-weight:950!important;
+  line-height:1.25!important;
+  letter-spacing:.055em!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-counter-title svg,
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-title svg{
+  width:16px!important;
+  height:16px!important;
+  flex:0 0 16px!important;
+}
+@media(max-width:850px){
+  body.embedded #nus-bottom-meta .nus-counter-title,
+  body.embedded #nus-bottom-meta .nus-developer-title{
+    font-size:9px!important;
+    line-height:1.3!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
