@@ -4060,11 +4060,17 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
   z-index:0!important;
 }
 /* Prevent hover/zoom from enlarging a side card and covering its neighbor. */
-.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]:hover,
-.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]:hover,
-.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]:hover,
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]:hover{
+  transform:translate3d(-50%,-50%,0) rotateY(12deg)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]:hover{
+  transform:translate3d(-50%,-50%,0) rotateY(-12deg)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]:hover{
+  transform:translate3d(-50%,-50%,-25px) rotateY(22deg)!important;
+}
 .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]:hover{
-  transform:none!important;
+  transform:translate3d(-50%,-50%,-25px) rotateY(-22deg)!important;
 }
 @media(max-width:760px){
   .nus-suggested-news-stage{perspective:760px!important}
