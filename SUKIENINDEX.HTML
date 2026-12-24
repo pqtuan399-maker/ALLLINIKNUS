@@ -2772,6 +2772,151 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-depth-title-premium-v1">
+/* Stronger layered 3D: center card comes forward, side cards recede in depth. */
+.nus-suggested-news-stage{
+  perspective:780px!important;
+  perspective-origin:50% 48%!important;
+  transform-style:preserve-3d!important;
+  overflow:hidden!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item{
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  transition:
+    transform .68s cubic-bezier(.18,.72,.18,1),
+    opacity .52s ease,
+    box-shadow .58s ease!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+  z-index:7!important;
+  opacity:1!important;
+  transform:translate3d(-50%,-50%,38px) scale(1.045)!important;
+  box-shadow:
+    0 28px 54px rgba(4,15,29,.48),
+    0 9px 20px rgba(4,15,29,.23),
+    0 0 0 1px rgba(255,255,255,.24)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+  z-index:5!important;
+  opacity:.92!important;
+  pointer-events:auto!important;
+  transform:translate3d(-50%,-50%,-72px) translateX(-72%) scale(.78) rotateY(25deg)!important;
+  box-shadow:
+    0 20px 38px rgba(4,15,29,.34),
+    0 5px 14px rgba(4,15,29,.18)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+  z-index:5!important;
+  opacity:.92!important;
+  pointer-events:auto!important;
+  transform:translate3d(-50%,-50%,-72px) translateX(72%) scale(.78) rotateY(-25deg)!important;
+  box-shadow:
+    0 20px 38px rgba(4,15,29,.34),
+    0 5px 14px rgba(4,15,29,.18)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+  z-index:3!important;
+  opacity:.76!important;
+  pointer-events:auto!important;
+  transform:translate3d(-50%,-50%,-162px) translateX(-103%) scale(.58) rotateY(32deg)!important;
+  box-shadow:0 14px 28px rgba(4,15,29,.26)!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  z-index:3!important;
+  opacity:.76!important;
+  pointer-events:auto!important;
+  transform:translate3d(-50%,-50%,-162px) translateX(103%) scale(.58) rotateY(-32deg)!important;
+  box-shadow:0 14px 28px rgba(4,15,29,.26)!important;
+}
+/* Larger one-line headline on the active article, scaled with the card. */
+.nus-suggested-news-item[data-position="active"] .nus-suggested-news-copy{
+  min-height:43px!important;
+  padding:7px 12px!important;
+  gap:4px!important;
+  background:rgba(5,12,21,.97)!important;
+  border-top:1px solid rgba(255,255,255,.22)!important;
+}
+.nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+  font-size:clamp(9px,1vw,13px)!important;
+  font-weight:900!important;
+  line-height:1.18!important;
+  letter-spacing:.005em!important;
+  color:#fff!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+}
+.nus-suggested-news-item[data-position="active"] .nus-suggested-news-date{
+  font-size:clamp(6.5px,.55vw,8px)!important;
+  line-height:1.1!important;
+}
+.nus-suggested-news-item[data-position="prev"] .nus-suggested-news-copy,
+.nus-suggested-news-item[data-position="next"] .nus-suggested-news-copy,
+.nus-suggested-news-item[data-position="far-prev"] .nus-suggested-news-copy,
+.nus-suggested-news-item[data-position="far-next"] .nus-suggested-news-copy{
+  min-height:26px!important;
+  padding:4px 7px!important;
+  gap:2px!important;
+}
+.nus-suggested-news-item[data-position="prev"] .nus-suggested-news-item-title,
+.nus-suggested-news-item[data-position="next"] .nus-suggested-news-item-title,
+.nus-suggested-news-item[data-position="far-prev"] .nus-suggested-news-item-title,
+.nus-suggested-news-item[data-position="far-next"] .nus-suggested-news-item-title{
+  font-size:clamp(6px,.58vw,8px)!important;
+  font-weight:820!important;
+}
+.nus-suggested-news-item[data-position="hidden"]{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news-stage{
+    perspective:650px!important;
+    perspective-origin:50% 48%!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+    transform:translate3d(-50%,-50%,28px) scale(1.035)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    transform:translate3d(-50%,-50%,-58px) translateX(-72%) scale(.78) rotateY(24deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    transform:translate3d(-50%,-50%,-58px) translateX(72%) scale(.78) rotateY(-24deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    opacity:.74!important;
+    transform:translate3d(-50%,-50%,-130px) translateX(-103%) scale(.58) rotateY(31deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    opacity:.74!important;
+    transform:translate3d(-50%,-50%,-130px) translateX(103%) scale(.58) rotateY(-31deg)!important;
+  }
+  .nus-suggested-news-item[data-position="active"] .nus-suggested-news-copy{
+    min-height:39px!important;
+    padding:6px 9px!important;
+    gap:3px!important;
+  }
+  .nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+    font-size:clamp(8px,2.15vw,11px)!important;
+  }
+  .nus-suggested-news-item[data-position="active"] .nus-suggested-news-date{
+    font-size:6.3px!important;
+  }
+  .nus-suggested-news-item[data-position="prev"] .nus-suggested-news-item-title,
+  .nus-suggested-news-item[data-position="next"] .nus-suggested-news-item-title,
+  .nus-suggested-news-item[data-position="far-prev"] .nus-suggested-news-item-title,
+  .nus-suggested-news-item[data-position="far-next"] .nus-suggested-news-item-title{
+    font-size:clamp(5.7px,1.35vw,7px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
