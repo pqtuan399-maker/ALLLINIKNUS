@@ -4795,6 +4795,78 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-mobile-news-card-proportion-and-counter-rail-v3">
+/* Chỉ dành cho trang sự kiện trên điện thoại: trả lại diện tích ảnh/tin bài. */
+@media (max-width:600px) and (orientation:portrait) {
+  #nus-mobile-counter-loading{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;width:100%!important;height:4px!important;
+    min-height:4px!important;margin:8px 0 1px!important;padding:0!important;
+    overflow:hidden!important;border:0!important;border-radius:99px!important;
+    background:#e5edef!important;
+  }
+  #nus-mobile-counter-loading span{
+    display:block!important;width:34%!important;height:100%!important;
+    border-radius:99px!important;background:#078b83!important;
+    animation:nus-counter-sweep 1.2s ease-in-out infinite alternate!important;
+  }
+  .nus-suggested-news-stage{
+    height:218px!important;min-height:218px!important;max-height:218px!important;
+    overflow:hidden!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item{
+    aspect-ratio:16/10!important;
+    height:auto!important;
+    overflow:hidden!important;
+  }
+  /* Thẻ trung tâm rộng hơn, không để tiêu đề chiếm nửa diện tích thẻ. */
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+    left:50%!important;width:62%!important;z-index:12!important;
+    transform:translate3d(-50%,-50%,34px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    left:23%!important;width:21%!important;
+    transform:translate3d(-50%,-50%,2px) rotateY(25deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    left:77%!important;width:21%!important;
+    transform:translate3d(-50%,-50%,2px) rotateY(-25deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    left:7%!important;width:13%!important;
+    transform:translate3d(-50%,-50%,-22px) rotateY(42deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    left:93%!important;width:13%!important;
+    transform:translate3d(-50%,-50%,-22px) rotateY(-42deg)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-copy{
+    left:0!important;right:0!important;bottom:0!important;
+    min-height:36px!important;max-height:40px!important;
+    padding:4px 7px!important;gap:2px!important;
+    justify-content:center!important;overflow:hidden!important;
+    background:rgba(5,14,24,.91)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title{
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;
+    -webkit-line-clamp:2!important;width:100%!important;
+    max-height:26px!important;overflow:hidden!important;
+    font-size:clamp(9px,2.7vw,12px)!important;
+    line-height:1.15!important;letter-spacing:0!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-date{
+    font-size:7px!important;line-height:1!important;
+  }
+}
+@media (max-width:360px) and (orientation:portrait) {
+  .nus-suggested-news-stage{height:204px!important;min-height:204px!important;max-height:204px!important}
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{width:60%!important}
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{left:22%!important;width:20%!important}
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{left:78%!important;width:20%!important}
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
