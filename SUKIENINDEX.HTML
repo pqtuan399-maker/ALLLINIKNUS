@@ -2567,6 +2567,211 @@ body.embedded #nus-bottom-meta>.nus-developer-card .nus-social-link svg{
 }
 </style>
 
+
+<style id="nus-counter-translucent-glass-layout-v1">
+/* Recompose access statistics as one frosted outer pane with two clear glass metric tiles. */
+body.embedded #nus-bottom-meta>.nus-counter-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  box-sizing:border-box!important;
+  padding:12px 13px!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  border-radius:18px!important;
+  background:linear-gradient(
+    138deg,
+    rgba(255,255,255,.16),
+    rgba(205,229,238,.105) 52%,
+    rgba(255,255,255,.13)
+  )!important;
+  -webkit-backdrop-filter:blur(30px) saturate(175%)!important;
+  backdrop-filter:blur(30px) saturate(175%)!important;
+  box-shadow:
+    0 12px 28px rgba(20,53,76,.105),
+    0 2px 8px rgba(20,53,76,.045),
+    inset 0 1px 0 rgba(255,255,255,.56),
+    inset 0 -1px 0 rgba(255,255,255,.08)!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card::before{
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(74,165,173,.075),transparent 48%),
+    linear-gradient(125deg,rgba(255,255,255,.09),transparent 48%)!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card>.nus-counter-title{
+  flex:0 0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  margin:0!important;
+  color:#24485d!important;
+  font-size:10px!important;
+  font-weight:950!important;
+  letter-spacing:.055em!important;
+  line-height:1.25!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.26)!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card>.nus-counter-title svg{
+  width:16px!important;
+  height:16px!important;
+  flex:0 0 16px!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card>.nus-counter-metrics{
+  display:grid!important;
+  flex:1 1 0!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  align-items:stretch!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  gap:8px!important;
+  padding:10px 11px!important;
+  border:1px solid rgba(255,255,255,.43)!important;
+  border-radius:13px!important;
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.17),
+    rgba(221,239,245,.095) 58%,
+    rgba(255,255,255,.13)
+  )!important;
+  -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+  backdrop-filter:blur(18px) saturate(155%)!important;
+  box-shadow:
+    0 4px 12px rgba(20,53,76,.045),
+    inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric-label{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 1px!important;
+  border:0!important;
+  border-radius:0!important;
+  color:#526d7b!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:clamp(6px,.56vw,8px)!important;
+  font-weight:900!important;
+  letter-spacing:.025em!important;
+  line-height:1.2!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric-label svg{
+  flex:0 0 11px!important;
+  width:11px!important;
+  height:11px!important;
+  margin-right:4px!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-value{
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-width:0!important;
+  min-height:0!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0 1px!important;
+  border:0!important;
+  border-radius:0!important;
+  color:#173d5c!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:clamp(21px,2.05vw,27px)!important;
+  font-weight:950!important;
+  line-height:1!important;
+  letter-spacing:-.025em!important;
+  font-variant-numeric:tabular-nums!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-number{
+  color:#173d5c!important;
+  font-size:1em!important;
+  font-weight:950!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-plus{
+  color:#078b83!important;
+  font-size:.72em!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::before{
+  flex:0 0 7px!important;
+  width:7px!important;
+  height:7px!important;
+  background:#14a984!important;
+  box-shadow:0 0 0 3px rgba(20,169,132,.11)!important;
+}
+body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
+  padding:4px 7px!important;
+  border:1px solid rgba(18,168,135,.16)!important;
+  background:rgba(18,168,135,.09)!important;
+  color:#087d72!important;
+  font-size:clamp(6px,.52vw,8px)!important;
+}
+@media(max-width:850px){
+  body.embedded #nus-bottom-meta>.nus-counter-card{
+    gap:7px!important;
+    padding:9px 9px!important;
+    border-radius:14px!important;
+    -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+    backdrop-filter:blur(24px) saturate(165%)!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card>.nus-counter-title{
+    font-size:9px!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card>.nus-counter-metrics{
+    gap:6px!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric{
+    gap:6px!important;
+    padding:8px 8px!important;
+    border-radius:11px!important;
+    -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
+    backdrop-filter:blur(14px) saturate(150%)!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-value{
+    font-size:clamp(16px,2.5vw,21px)!important;
+  }
+}
+@media(max-width:480px){
+  body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric{
+    padding:7px 6px!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric-label{
+    font-size:clamp(5.5px,1.55vw,7px)!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-value{
+    font-size:clamp(15px,4vw,19px)!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  body.embedded #nus-bottom-meta>.nus-counter-card{
+    background:rgba(235,244,247,.78)!important;
+  }
+  body.embedded #nus-bottom-meta>.nus-counter-card .nus-counter-metric{
+    background:rgba(255,255,255,.58)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
