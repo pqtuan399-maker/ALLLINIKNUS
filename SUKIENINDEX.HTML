@@ -2429,7 +2429,7 @@ body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-title .nus-dev
 </style>
 
 
-<style id="nus-developer-card-professional-layout-v1">
+<style id="nus-developer-card-professional-layout-v2">
 /* Professional developer card: matched heading size, compact identity, aligned actions. */
 body.embedded #nus-bottom-meta>.nus-developer-card{
   display:flex!important;
@@ -2472,18 +2472,10 @@ body.embedded #nus-bottom-meta>.nus-developer-card>.nus-developer-identity{
   margin:0!important;
   gap:8px!important;
 }
-body.embedded #nus-bottom-meta>.nus-developer-card .nus-developer-name{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  margin:0!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-  white-space:nowrap!important;
-  font-size:clamp(9px,.72vw,12px)!important;
-  font-weight:900!important;
-  line-height:1.35!important;
+/* Name line intentionally removed; center the remaining action row. */
+body.embedded #nus-bottom-meta>.nus-developer-card>.nus-developer-identity{
+  justify-content:center!important;
+  gap:0!important;
 }
 body.embedded #nus-bottom-meta>.nus-developer-card .nus-developer-social{
   display:grid!important;
@@ -2619,7 +2611,6 @@ body.embedded #nus-bottom-meta>.nus-developer-card .nus-social-link svg{
           DESIGNED &amp; DEVELOPED BY
         </div>
         <div class="nus-developer-identity">
-          <p class="nus-developer-name">Francisco Javier Phạm Quốc Tuấn</p>
           <div class="nus-developer-social">
           <a class="nus-social-link zalo-social" href="https://zalo.me/0845507399" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Nhà phát triển qua Zalo">
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0877e8" stroke="none"/><text x="16" y="20" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff" stroke="none">Zalo</text></svg>
