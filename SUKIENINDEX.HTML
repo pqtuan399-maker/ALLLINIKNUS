@@ -1880,7 +1880,7 @@ html.nus-desktop-embed-fit, body.embedded.nus-desktop-embed-fit{
     grid-column:1!important;
     grid-row:1!important;
     grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:minmax(118px,.82fr) minmax(205px,1.18fr)!important;
+    grid-template-rows:auto minmax(120px,1fr)!important;
     align-content:stretch!important;
     align-items:stretch!important;
     gap:8px!important;
@@ -1898,37 +1898,39 @@ html.nus-desktop-embed-fit, body.embedded.nus-desktop-embed-fit{
     grid-row:1!important;
     display:flex!important;
     flex-direction:column!important;
-    align-self:stretch!important;
+    align-self:start!important;
     justify-self:stretch!important;
     width:100%!important;
-    height:100%!important;
+    height:auto!important;
     min-width:0!important;
     min-height:0!important;
     max-width:100%!important;
-    max-height:100%!important;
+    max-height:none!important;
     margin:0!important;
-    overflow:hidden!important;
+    overflow:visible!important;
   }
   body.embedded.nus-desktop-embed-fit #events>.event>.event-image-frame{
-    display:flex!important;
-    flex:1 1 auto!important;
-    align-items:center!important;
-    justify-content:center!important;
+    position:relative!important;
+    display:block!important;
+    flex:0 0 auto!important;
     width:100%!important;
-    height:100%!important;
+    max-width:100%!important;
+    height:auto!important;
     min-height:0!important;
     max-height:none!important;
-    aspect-ratio:auto!important;
+    aspect-ratio:16 / 9!important;
     overflow:hidden!important;
   }
   body.embedded.nus-desktop-embed-fit #events>.event>.event-image-frame>.event-image{
+    position:absolute!important;
+    inset:0!important;
     display:block!important;
     width:100%!important;
     height:100%!important;
-    max-width:100%!important;
-    max-height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
     object-fit:contain!important;
-    object-position:center!important;
+    object-position:center center!important;
   }
   body.embedded.nus-desktop-embed-fit #events>.event>.event-content{
     flex:0 0 auto!important;
