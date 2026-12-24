@@ -2749,15 +2749,15 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
 </style>
 
 
-<style id="nus-desktop-liturgical-ticker-bottom-v2">
+<style id="nus-desktop-liturgical-ticker-bottom-v3">
 /* PC-only, single-line moving liturgical information strip. */
 .nus-liturgy-ticker{display:none}
 @media screen and (min-width:851px){
   .panel{
-    grid-template-rows:clamp(62px,6.4vh,82px) minmax(0,1fr) 36px!important;
+    grid-template-rows:clamp(62px,6.4vh,82px) minmax(0,1fr) 54px!important;
   }
   html.nus-desktop-zoom-layout .panel{
-    grid-template-rows:var(--nus-zoom-header-height,82px) minmax(0,1fr) 36px!important;
+    grid-template-rows:var(--nus-zoom-header-height,82px) minmax(0,1fr) 54px!important;
   }
   .nus-liturgy-ticker{
     grid-column:1/-1!important;
@@ -2768,9 +2768,9 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
     align-items:center!important;
     gap:0!important;
     min-width:0!important;
-    height:36px!important;
+    height:54px!important;
     margin:0!important;
-    padding:4px 12px!important;
+    padding:6px 14px!important;
     overflow:hidden!important;
     box-sizing:border-box!important;
     border-bottom:1px solid rgba(31,83,104,.12)!important;
@@ -2786,7 +2786,7 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
     flex:0 0 auto!important;
     align-items:center!important;
     gap:6px!important;
-    height:25px!important;
+    height:36px!important;
     margin-right:12px!important;
     padding:0 10px!important;
     border:1px solid rgba(24,107,111,.18)!important;
@@ -2794,7 +2794,7 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
     color:#15566a!important;
     background:rgba(255,255,255,.76)!important;
     box-shadow:0 2px 7px rgba(17,61,81,.06),inset 0 1px 0 #fff!important;
-    font-size:9px!important;
+    font-size:10px!important;
     font-weight:950!important;
     letter-spacing:.075em!important;
     line-height:1!important;
@@ -2846,7 +2846,7 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
     gap:12px!important;
     padding-right:42px!important;
     color:#29495a!important;
-    font-size:10px!important;
+    font-size:11px!important;
     font-weight:780!important;
     line-height:1!important;
     letter-spacing:.012em!important;
@@ -2864,7 +2864,7 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
     flex:0 0 auto!important;
     align-items:center!important;
     gap:5px!important;
-    height:24px!important;
+    height:30px!important;
     margin-left:10px!important;
     padding:0 8px!important;
     border:1px solid rgba(24,107,111,.16)!important;
@@ -2899,6 +2899,63 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
 }
 @media(prefers-reduced-motion:reduce){
   .nus-liturgy-ticker-track{animation:none!important}
+}
+</style>
+
+
+<style id="nus-desktop-left-pane-no-scroll-v1">
+/* The left PC pane must fit the iframe; never create an inner vertical scrollbar. */
+@media screen and (min-width:851px){
+  .panel{
+    grid-template-rows:clamp(62px,6.4vh,82px) minmax(0,1fr) 54px!important;
+  }
+  .event-section{
+    min-width:0!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    overflow-x:hidden!important;
+    overflow-y:hidden!important;
+    scrollbar-width:none!important;
+  }
+  .event-section::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+  .event-section iframe{
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+  }
+}
+html.nus-desktop-zoom-layout .panel{
+  grid-template-rows:var(--nus-zoom-header-height,82px) minmax(0,1fr) 54px!important;
+}
+html.nus-desktop-zoom-layout .nus-liturgy-ticker{
+  display:flex!important;
+  grid-column:1/-1!important;
+  grid-row:3!important;
+  height:54px!important;
+}
+html.nus-desktop-zoom-layout .event-section{
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  overflow-x:hidden!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+}
+html.nus-desktop-zoom-layout .event-section iframe{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+@media(max-width:850px){
+  .nus-liturgy-ticker{display:none!important}
 }
 </style>
 
@@ -2939,7 +2996,7 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX.HTML?embed=1&amp;v=three-glass-pdf-reveal-20261224"
+            src="SUKIENINDEX.HTML?embed=1&amp;v=balanced-left-stats-ticker-20261224"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
@@ -2947,16 +3004,31 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
         <script>
           (() => {
             const frame = document.getElementById('nus-event-frame');
+            const mobilePortrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
+            const desktopEventLayout = () => !mobilePortrait.matches && (
+              window.matchMedia('(min-width:851px)').matches ||
+              document.documentElement.classList.contains('nus-desktop-zoom-layout')
+            );
+            function fitDesktopEventFrame() {
+              if (!desktopEventLayout()) return;
+              const host = frame.parentElement;
+              if (!host) return;
+              const availableHeight = host.clientHeight;
+              if (availableHeight > 0) {
+                frame.style.height = Math.floor(availableHeight) + 'px';
+              }
+            }
             window.addEventListener('message', event => {
               if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
               const data = event.data;
               if (data && data.type === 'nus-event-height' &&
                   Number.isFinite(data.height) && data.height > 0 && data.height < 20000) {
-                frame.style.height = Math.ceil(data.height) + 'px';
+                if (desktopEventLayout()) fitDesktopEventFrame();
+                else frame.style.height = Math.ceil(data.height) + 'px';
               }
             });
-            const mobilePortrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
             if (mobilePortrait.matches) frame.style.height = '1px';
+            else fitDesktopEventFrame();
             let portaledMeta = null;
             let flowOrderObserver = null;
 
@@ -3028,15 +3100,20 @@ html.nus-desktop-zoom-layout .panel>.hero h1{
             }
 
             frame.addEventListener('load', () => {
+              fitDesktopEventFrame();
               frame.contentWindow.postMessage(
                 { type: 'nus-event-size-request' },
                 location.origin === 'null' ? '*' : location.origin
               );
               placeMetaForViewport();
             });
-            if (mobilePortrait.addEventListener) mobilePortrait.addEventListener('change', placeMetaForViewport);
-            else mobilePortrait.addListener(placeMetaForViewport);
-            window.addEventListener('resize', placeMetaForViewport, { passive:true });
+            const onViewportLayoutChange = () => {
+              fitDesktopEventFrame();
+              placeMetaForViewport();
+            };
+            if (mobilePortrait.addEventListener) mobilePortrait.addEventListener('change', onViewportLayoutChange);
+            else mobilePortrait.addListener(onViewportLayoutChange);
+            window.addEventListener('resize', onViewportLayoutChange, { passive:true });
           })();
         </script>
         <div class="flow">
