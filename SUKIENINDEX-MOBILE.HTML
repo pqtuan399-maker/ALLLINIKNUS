@@ -4885,67 +4885,62 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 </style>
 
 
-<style id="nus-mobile-news-original-image-layout-v6">
-/* Final mobile override: show every article cover in full, never crop its source image. */
+<style id="nus-mobile-news-image-caption-flow-v7">
+/* Mobile: image and metadata are true sibling rows, never overlay each other. */
 @media (max-width:600px) and (orientation:portrait) {
-  .nus-suggested-news-stage .nus-suggested-news-item {
-    background:#eef2f4!important;
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
     overflow:hidden!important;
     box-sizing:border-box!important;
+    background:#eef2f4!important;
   }
-  .nus-suggested-news-stage .nus-suggested-news-item > .nus-suggested-news-image {
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-image {
     display:block!important;
-    position:absolute!important;
-    top:0!important;
-    right:0!important;
-    bottom:0!important;
-    left:0!important;
+    position:relative!important;
+    inset:auto!important;
+    flex:1 1 0!important;
     width:100%!important;
-    height:auto!important;
-    max-width:none!important;
-    max-height:none!important;
+    height:0!important;
     min-width:0!important;
     min-height:0!important;
+    max-width:100%!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
     object-fit:contain!important;
     object-position:center center!important;
     background:#eef2f4!important;
-    border-radius:inherit!important;
+    border-radius:10px 10px 0 0!important;
     transform:none!important;
   }
-  /* Image area and article information are separate vertical regions. */
-  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-image {
-    top:0!important;
-    right:0!important;
-    bottom:40px!important;
-    left:0!important;
-    width:100%!important;
-    height:auto!important;
-    border-radius:10px 10px 0 0!important;
-  }
   .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-copy {
-    top:auto!important;
-    right:0!important;
-    bottom:0!important;
-    left:0!important;
+    display:flex!important;
+    position:relative!important;
+    inset:auto!important;
+    flex:0 0 44px!important;
     width:100%!important;
-    height:40px!important;
-    min-height:40px!important;
-    max-height:40px!important;
+    height:44px!important;
+    min-height:44px!important;
+    max-height:44px!important;
     margin:0!important;
     padding:4px 7px!important;
     box-sizing:border-box!important;
-    display:flex!important;
     flex-direction:column!important;
     justify-content:center!important;
     gap:2px!important;
     overflow:hidden!important;
     background:#071321!important;
     border-radius:0 0 10px 10px!important;
+    z-index:2!important;
   }
   .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-item-title {
     display:-webkit-box!important;
+    position:static!important;
     width:100%!important;
-    max-height:25px!important;
+    max-height:26px!important;
     margin:0!important;
     overflow:hidden!important;
     -webkit-box-orient:vertical!important;
@@ -4957,6 +4952,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
   }
   .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] .nus-suggested-news-date {
     display:block!important;
+    position:static!important;
     width:100%!important;
     max-height:9px!important;
     margin:0!important;
@@ -4964,19 +4960,6 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
     font-size:7px!important;
     line-height:1!important;
     white-space:nowrap!important;
-  }
-  /* Keep all four supporting covers inside the stage instead of clipping them at its edges. */
-  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"] {
-    left:27%!important;width:20%!important;
-  }
-  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"] {
-    left:73%!important;width:20%!important;
-  }
-  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"] {
-    left:9%!important;width:14%!important;
-  }
-  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"] {
-    left:91%!important;width:14%!important;
   }
 }
 </style>
