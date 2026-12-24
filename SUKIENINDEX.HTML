@@ -2402,6 +2402,32 @@ body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nu
 }
 </style>
 
+
+<style id="nus-developer-heading-english-v1">
+/* Fit the longer English developer heading on a single line. */
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-title{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  font-size:clamp(7px,.64vw,9px)!important;
+  letter-spacing:.025em!important;
+  line-height:1.15!important;
+}
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-title .nus-developer-avatar-frame{
+  flex:0 0 28px!important;
+}
+@media(max-width:850px){
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-title{
+    font-size:clamp(6.5px,1.8vw,8px)!important;
+    letter-spacing:0!important;
+    gap:5px!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
@@ -2443,7 +2469,7 @@ body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nu
       <div class="nus-developer-card">
         <div class="nus-developer-title">
           <span class="nus-developer-avatar-frame" role="img" aria-label="Ảnh khuôn mặt nhà phát triển"><img class="nus-developer-profile-icon" src="https://pqtuan399-maker.github.io/ALLLINIKNUS/background-assets/developer-profile-square.webp?v=e26e6a2" alt="Ảnh khuôn mặt nhà phát triển" width="24" height="24"></span>
-          NHÀ PHÁT TRIỂN
+          DESIGNED &amp; DEVELOPED BY
         </div>
         <div class="nus-developer-identity">
           <p class="nus-developer-name">Francisco Javier Phạm Quốc Tuấn</p>
