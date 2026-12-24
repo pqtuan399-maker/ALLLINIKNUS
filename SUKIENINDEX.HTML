@@ -3778,6 +3778,88 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 </style>
 
+
+<style id="nus-carousel-visible-book-fan-v2">
+/* Clearly visible open-book fan: hinge each side card toward the center card. */
+.nus-suggested-news-stage{
+  perspective:720px!important;
+  perspective-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item{
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  -webkit-backface-visibility:visible!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+  transform:translate3d(-50%,-50%,38px)!important;
+  transform-origin:50% 50%!important;
+  z-index:10!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+  transform:translate3d(-50%,-50%,4px) rotateY(23deg)!important;
+  transform-origin:100% 50%!important;
+  z-index:7!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+  transform:translate3d(-50%,-50%,4px) rotateY(-23deg)!important;
+  transform-origin:0 50%!important;
+  z-index:7!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+  transform:translate3d(-50%,-50%,-32px) rotateY(36deg)!important;
+  transform-origin:100% 50%!important;
+  z-index:5!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  transform:translate3d(-50%,-50%,-32px) rotateY(-36deg)!important;
+  transform-origin:0 50%!important;
+  z-index:5!important;
+}
+/* Keep the faces fully opaque and text/image rendering crisp. */
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="active"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="next"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"],
+.nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-image,
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-copy,
+.nus-suggested-news-stage .nus-suggested-news-item .nus-suggested-news-item-title{
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+}
+@media(max-width:760px){
+  .nus-suggested-news-stage{perspective:620px!important}
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"]{
+    transform:translate3d(-50%,-50%,28px)!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"]{
+    transform:translate3d(-50%,-50%,2px) rotateY(19deg)!important;
+    transform-origin:100% 50%!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"]{
+    transform:translate3d(-50%,-50%,2px) rotateY(-19deg)!important;
+    transform-origin:0 50%!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"]{
+    transform:translate3d(-50%,-50%,-22px) rotateY(29deg)!important;
+    transform-origin:100% 50%!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"]{
+    transform:translate3d(-50%,-50%,-22px) rotateY(-29deg)!important;
+    transform-origin:0 50%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nus-suggested-news-stage .nus-suggested-news-item{transition:none!important}
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
