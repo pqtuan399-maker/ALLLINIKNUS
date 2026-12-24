@@ -1956,9 +1956,14 @@ html.nus-desktop-embed-fit, body.embedded.nus-desktop-embed-fit{
   }
   body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-stage{
     flex:1 1 auto!important;
+    width:100%!important;
     height:auto!important;
-    min-height:112px!important;
-    max-height:clamp(122px,18vh,180px)!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-item{
+    width:clamp(190px,58%,300px)!important;
+    max-width:300px!important;
   }
   body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-controls{
     flex:0 0 31px!important;
@@ -1990,7 +1995,7 @@ html.nus-desktop-embed-fit, body.embedded.nus-desktop-embed-fit{
     padding:11px 12px!important;
   }
   body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
-    align-self:start!important;
+    align-self:center!important;
     width:100%!important;
     height:auto!important;
     min-height:82px!important;
