@@ -2300,6 +2300,108 @@ body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
 }
 </style>
 
+
+<style id="nus-developer-card-horizontal-actions-v1">
+/* Reflow the developer profile into one identity column and one horizontal action row. */
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  gap:7px!important;
+}
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-name{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:clamp(8px,.72vw,11px)!important;
+  line-height:1.25!important;
+}
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-social{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:column!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  gap:5px!important;
+  margin:0!important;
+}
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-social > .nus-social-link{
+  display:inline-flex!important;
+  flex:initial!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:25px!important;
+  min-height:25px!important;
+  max-height:25px!important;
+  margin:0!important;
+  padding:3px 2px!important;
+  gap:3px!important;
+  overflow:hidden!important;
+  border-radius:999px!important;
+  font-size:clamp(6px,.57vw,8px)!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+}
+body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-social > .nus-social-link svg{
+  display:block!important;
+  flex:0 0 10px!important;
+  width:10px!important;
+  height:10px!important;
+  max-width:10px!important;
+  max-height:10px!important;
+  margin:0!important;
+}
+@media(max-width:480px){
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity{
+    gap:6px!important;
+  }
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-name{
+    font-size:clamp(7px,2.1vw,9px)!important;
+  }
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-social{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:4px!important;
+  }
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-social > .nus-social-link{
+    height:24px!important;
+    min-height:24px!important;
+    max-height:24px!important;
+    padding:2px 1px!important;
+    gap:2px!important;
+    font-size:clamp(5.8px,1.65vw,7px)!important;
+  }
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-developer-identity > .nus-developer-social > .nus-social-link svg{
+    flex-basis:9px!important;
+    width:9px!important;
+    height:9px!important;
+    max-width:9px!important;
+    max-height:9px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.embedded #nus-bottom-meta .nus-developer-card .nus-social-link{
+    transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
