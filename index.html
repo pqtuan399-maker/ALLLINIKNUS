@@ -3126,6 +3126,7 @@ html.nus-desktop-zoom-layout .event-section iframe{
               placeMetaForViewport();
             });
             const onViewportLayoutChange = () => {
+              selectEventDocument();
               fitDesktopEventFrame();
               syncDesktopEmbedFit();
               placeMetaForViewport();
