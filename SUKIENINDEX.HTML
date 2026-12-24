@@ -2066,6 +2066,85 @@ body.embedded .events>.event>.event-image-frame>.event-image{
 }
 </style>
 
+
+<style id="nus-equal-glass-meta-cards-v2">
+/* Match the visitor-statistics and developer glass cards in the desktop embed. */
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta{
+  align-items:stretch!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card,
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+  width:100%!important;
+  height:148px!important;
+  min-height:148px!important;
+  max-height:148px!important;
+  border-radius:17px!important;
+  border:1px solid rgba(255,255,255,.64)!important;
+  background:linear-gradient(
+    138deg,
+    rgba(255,255,255,.25),
+    rgba(214,234,244,.15) 54%,
+    rgba(255,255,255,.20)
+  )!important;
+  -webkit-backdrop-filter:blur(28px) saturate(160%)!important;
+  backdrop-filter:blur(28px) saturate(160%)!important;
+  box-shadow:
+    0 12px 30px rgba(20,53,76,.15),
+    0 3px 9px rgba(20,53,76,.08),
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 -1px 0 rgba(255,255,255,.18)!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  align-items:stretch!important;
+  padding:11px 12px!important;
+  overflow:hidden!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card{
+  padding:11px 12px!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-counter-metric{
+  background:rgba(255,255,255,.24)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+  backdrop-filter:blur(16px) saturate(145%)!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-title{
+  margin:0 0 5px!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-name{
+  margin:0!important;
+  line-height:1.35!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-developer-social{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  margin-top:6px!important;
+}
+body.embedded.nus-desktop-embed-fit #nus-bottom-meta .nus-social-link{
+  min-height:24px!important;
+  padding:4px 7px!important;
+}
+@media(max-width:850px){
+  body.embedded #nus-bottom-meta>.nus-counter-card,
+  body.embedded #nus-bottom-meta>.nus-developer-card{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-counter-card,
+  body.embedded.nus-desktop-embed-fit #nus-bottom-meta>.nus-developer-card{
+    background:rgba(255,255,255,.78)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="masthead">
