@@ -3018,6 +3018,13 @@ html.nus-desktop-zoom-layout .event-section iframe{
                 frame.style.height = Math.floor(availableHeight) + 'px';
               }
             }
+            function syncDesktopEmbedFit() {
+              if (!frame.contentWindow) return;
+              frame.contentWindow.postMessage(
+                { type: 'nus-desktop-event-fit', enabled: desktopEventLayout() },
+                location.origin === 'null' ? '*' : location.origin
+              );
+            }
             window.addEventListener('message', event => {
               if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
               const data = event.data;
@@ -3101,6 +3108,7 @@ html.nus-desktop-zoom-layout .event-section iframe{
 
             frame.addEventListener('load', () => {
               fitDesktopEventFrame();
+              syncDesktopEmbedFit();
               frame.contentWindow.postMessage(
                 { type: 'nus-event-size-request' },
                 location.origin === 'null' ? '*' : location.origin
@@ -3109,6 +3117,7 @@ html.nus-desktop-zoom-layout .event-section iframe{
             });
             const onViewportLayoutChange = () => {
               fitDesktopEventFrame();
+              syncDesktopEmbedFit();
               placeMetaForViewport();
             };
             if (mobilePortrait.addEventListener) mobilePortrait.addEventListener('change', onViewportLayoutChange);
