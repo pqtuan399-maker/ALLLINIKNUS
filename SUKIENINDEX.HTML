@@ -4589,96 +4589,93 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 </style>
 
 
-<style <style id="nus-featured-article-single-frame-v3">
-/* Refined one-card presentation, subtle cross-fade and discreet controls. */
+<style <style <style id="nus-featured-article-single-frame-v4">
+/* Image-native sizing: keep the original image ratio and let the card fit it. */
 .nus-suggested-news{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important}
 .nus-suggested-news-stage{
-  position:relative!important;display:block!important;flex:0 0 100%!important;align-self:stretch!important;
-  width:100%!important;min-width:100%!important;height:clamp(260px,28vw,380px)!important;
-  min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;
-  perspective:none!important;transform:none!important;isolation:isolate!important;
+  position:relative!important;display:block!important;flex:0 0 auto!important;align-self:stretch!important;
+  width:100%!important;min-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;perspective:none!important;transform:none!important;isolation:isolate!important;
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item{
   position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;
-  align-items:stretch!important;justify-content:flex-start!important;flex:0 0 100%!important;align-self:stretch!important;
-  width:100%!important;max-width:100%!important;min-width:100%!important;height:100%!important;min-height:0!important;
+  align-items:stretch!important;justify-content:flex-start!important;flex:0 0 auto!important;align-self:stretch!important;
+  width:100%!important;max-width:100%!important;min-width:100%!important;height:auto!important;min-height:0!important;
   aspect-ratio:auto!important;margin:0!important;box-sizing:border-box!important;overflow:hidden!important;
   border:1px solid rgba(255,255,255,.78)!important;border-radius:14px!important;background:#eaf0f4!important;
   box-shadow:0 10px 26px rgba(13,38,58,.16)!important;transform:none!important;opacity:1!important;
   visibility:visible!important;pointer-events:auto!important;transition:box-shadow .3s ease!important;
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item > img.nus-suggested-news-image{
-  position:relative!important;inset:auto!important;display:block!important;flex:1 1 0%!important;align-self:stretch!important;
-  width:100%!important;height:0!important;min-width:100%!important;min-height:0!important;max-width:100%!important;
-  max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:13px 13px 0 0!important;
-  object-fit:contain!important;object-position:center center!important;background:#eaf0f4!important;
+  position:relative!important;inset:auto!important;display:block!important;flex:0 0 auto!important;align-self:center!important;
+  width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;
+  max-height:62vh!important;margin:0!important;padding:0!important;border:0!important;border-radius:13px 13px 0 0!important;
+  object-fit:contain!important;object-position:center center!important;background:transparent!important;
   transform:none!important;filter:none!important;transition:opacity .28s ease,filter .28s ease!important;
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item > .nus-suggested-news-copy{
   position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
-  align-items:flex-start!important;justify-content:center!important;gap:6px!important;width:100%!important;min-width:0!important;
-  min-height:72px!important;max-height:none!important;margin:0!important;padding:11px 16px!important;box-sizing:border-box!important;
+  align-items:flex-start!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;
+  min-height:62px!important;max-height:none!important;margin:0!important;padding:9px 16px!important;box-sizing:border-box!important;
   overflow:hidden!important;border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;
   border-radius:0 0 13px 13px!important;background:#0c1b2b!important;opacity:1!important;
   transition:opacity .28s ease,background-color .28s ease!important;
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item .nus-suggested-news-item-title{
-  display:block!important;width:100%!important;max-height:none!important;margin:0!important;overflow:visible!important;
-  color:#fff!important;font-size:clamp(14px,1.35vw,20px)!important;font-weight:850!important;line-height:1.24!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;text-overflow:clip!important;
+  display:block!important;width:100%!important;max-height:1.35em!important;margin:0!important;overflow:hidden!important;
+  color:#fff!important;font-size:clamp(13px,1.15vw,17px)!important;font-weight:850!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;text-overflow:ellipsis!important;
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item .nus-suggested-news-date{
   display:block!important;width:100%!important;margin:0!important;color:rgba(225,236,246,.78)!important;
-  font-size:11px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:.035em!important;
+  font-size:10px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:.035em!important;
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item.is-changing > img,
 .nus-suggested-news-stage > a.nus-suggested-news-item.is-changing > .nus-suggested-news-copy{opacity:.12!important}
 .nus-suggested-news-stage > a.nus-suggested-news-item.is-changing > img{filter:blur(1.5px)!important}
 .nus-suggested-news-controls{
-  position:absolute!important;left:50%!important;bottom:10px!important;z-index:5!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;
+  position:absolute!important;left:50%!important;bottom:76px!important;z-index:5!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
   width:auto!important;min-width:0!important;min-height:38px!important;margin:0!important;padding:5px 8px!important;
-  border:1px solid rgba(255,255,255,.55)!important;border-radius:999px!important;
-  background:rgba(9,25,42,.28)!important;box-shadow:0 3px 12px rgba(0,0,0,.12)!important;
-  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+  border:1px solid rgba(255,255,255,.65)!important;border-radius:999px!important;
+  background:rgba(9,25,42,.38)!important;box-shadow:0 4px 14px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
   opacity:0!important;visibility:hidden!important;pointer-events:none!important;
-  transform:translate(-50%,5px)!important;transition:opacity .24s ease,transform .24s ease,visibility .24s ease!important;
+  transform:translate(-50%,5px)!important;transition:opacity .16s ease,transform .16s ease,visibility .16s ease!important;
 }
-.nus-suggested-news:hover .nus-suggested-news-controls,
-.nus-suggested-news.controls-visible .nus-suggested-news-controls,
-.nus-suggested-news:focus-within .nus-suggested-news-controls{
+.nus-suggested-news.controls-visible .nus-suggested-news-controls{
   opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-50%,0)!important;
 }
 .nus-suggested-news-arrow{
   display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;
-  margin:0!important;padding:0!important;border:1px solid rgba(255,255,255,.48)!important;border-radius:50%!important;
-  background:rgba(255,255,255,.88)!important;color:#263d50!important;box-shadow:0 2px 7px rgba(0,0,0,.12)!important;
-  cursor:pointer!important;transition:transform .2s ease,background .2s ease,box-shadow .2s ease!important;
+  margin:0!important;padding:0!important;border:1px solid rgba(255,255,255,.56)!important;border-radius:50%!important;
+  background:rgba(255,255,255,.94)!important;color:#263d50!important;box-shadow:0 2px 8px rgba(0,0,0,.13)!important;
+  cursor:pointer!important;transition:transform .16s ease,background .16s ease,box-shadow .16s ease!important;
 }
 .nus-suggested-news-arrow svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.nus-suggested-news-arrow:hover{transform:scale(1.07)!important;background:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.17)!important}
+.nus-suggested-news-arrow:hover{transform:scale(1.06)!important;background:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
 .nus-suggested-news-arrow:active{transform:scale(.96)!important}
 @media(min-width:761px){
-  .nus-suggested-news-stage{height:clamp(260px,28vw,390px)!important}
-  body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-stage{flex:1 1 0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important}
+ .nus-suggested-news-stage{height:auto!important}
+ .nus-suggested-news-controls{bottom:72px!important}
+ body.embedded.nus-desktop-embed-fit #events>.nus-suggested-news .nus-suggested-news-stage{flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important}
 }
 @media(max-width:760px){
-  .nus-suggested-news{padding:10px 9px 8px!important}
-  .nus-suggested-news-stage{height:clamp(245px,66vw,330px)!important;min-height:245px!important;max-height:330px!important}
-  .nus-suggested-news-stage > a.nus-suggested-news-item{border-radius:12px!important}
-  .nus-suggested-news-stage > a.nus-suggested-news-item > img.nus-suggested-news-image{border-radius:11px 11px 0 0!important}
-  .nus-suggested-news-stage > a.nus-suggested-news-item > .nus-suggested-news-copy{min-height:70px!important;padding:10px 12px!important;gap:5px!important;border-radius:0 0 11px 11px!important}
-  .nus-suggested-news-stage > a.nus-suggested-news-item .nus-suggested-news-item-title{font-size:clamp(13px,3.8vw,17px)!important;line-height:1.22!important}
-  .nus-suggested-news-stage > a.nus-suggested-news-item .nus-suggested-news-date{font-size:9px!important}
-  .nus-suggested-news-controls{bottom:8px!important;gap:12px!important;padding:4px 7px!important}
-  .nus-suggested-news-arrow{width:32px!important;height:32px!important;min-width:32px!important}
+ .nus-suggested-news{padding:10px 9px 8px!important}
+ .nus-suggested-news-stage{height:auto!important;min-height:0!important;max-height:none!important}
+ .nus-suggested-news-stage > a.nus-suggested-news-item{border-radius:12px!important}
+ .nus-suggested-news-stage > a.nus-suggested-news-item > img.nus-suggested-news-image{max-height:56vh!important;border-radius:11px 11px 0 0!important}
+ .nus-suggested-news-stage > a.nus-suggested-news-item > .nus-suggested-news-copy{min-height:58px!important;padding:8px 12px!important;gap:4px!important;border-radius:0 0 11px 11px!important}
+ .nus-suggested-news-stage > a.nus-suggested-news-item .nus-suggested-news-item-title{font-size:clamp(13px,3.6vw,16px)!important}
+ .nus-suggested-news-stage > a.nus-suggested-news-item .nus-suggested-news-date{font-size:9px!important}
+ .nus-suggested-news-controls{bottom:66px!important;gap:10px!important;padding:4px 7px!important}
+ .nus-suggested-news-arrow{width:32px!important;height:32px!important;min-width:32px!important}
 }
-@media(max-width:380px){.nus-suggested-news-stage{height:246px!important;min-height:246px!important}}
 @media(prefers-reduced-motion:reduce){
-  .nus-suggested-news-stage > a.nus-suggested-news-item,
-  .nus-suggested-news-stage > a.nus-suggested-news-item > img,
-  .nus-suggested-news-stage > a.nus-suggested-news-item > .nus-suggested-news-copy,
-  .nus-suggested-news-controls,.nus-suggested-news-arrow{transition:none!important}
+ .nus-suggested-news-stage > a.nus-suggested-news-item,
+ .nus-suggested-news-stage > a.nus-suggested-news-item > img,
+ .nus-suggested-news-stage > a.nus-suggested-news-item > .nus-suggested-news-copy,
+ .nus-suggested-news-controls,.nus-suggested-news-arrow{transition:none!important}
 }
 </style>
 
@@ -5127,23 +5124,31 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       }
 
       let controlsHideTimer = null;
+      function hideControlsImmediately() {
+        panel.classList.remove('controls-visible');
+        if (controlsHideTimer !== null) window.clearTimeout(controlsHideTimer);
+        controlsHideTimer = null;
+      }
       function revealControlsTemporarily() {
         panel.classList.add('controls-visible');
         if (controlsHideTimer !== null) window.clearTimeout(controlsHideTimer);
-        controlsHideTimer = window.setTimeout(() => {
-          panel.classList.remove('controls-visible');
-          controlsHideTimer = null;
-        }, 2600);
+        controlsHideTimer = window.setTimeout(hideControlsImmediately, 2600);
       }
       panel.addEventListener('pointermove', event => {
-        if (event.pointerType === 'mouse') revealControlsTemporarily();
+        if (event.pointerType === 'mouse') panel.classList.add('controls-visible');
+      });
+      controls.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') hideControlsImmediately();
+      });
+      panel.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') hideControlsImmediately();
       });
       panel.addEventListener('pointerdown', event => {
         if (event.pointerType !== 'mouse') revealControlsTemporarily();
       });
       panel.addEventListener('focusin', () => panel.classList.add('controls-visible'));
       panel.addEventListener('focusout', event => {
-        if (!panel.contains(event.relatedTarget)) panel.classList.remove('controls-visible');
+        if (!panel.contains(event.relatedTarget)) hideControlsImmediately();
       });
 
       previous.addEventListener('click', () => showArticle(activeIndex - 1));
