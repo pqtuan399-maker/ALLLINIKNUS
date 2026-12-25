@@ -5736,7 +5736,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
           else if (offset === -2) position = 'far-prev';
 
           card.dataset.position = position;
-          card.setAttribute('aria-hidden', position === 'hidden' ? 'true' : 'false');
+          card.setAttribute('aria-hidden', position === 'active' ? 'false' : 'true');
           if (position === 'active') card.setAttribute('aria-current', 'true');
           else card.removeAttribute('aria-current');
         });
