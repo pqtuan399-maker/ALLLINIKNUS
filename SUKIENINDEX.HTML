@@ -4988,8 +4988,9 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       // Luôn xếp theo ngày đăng mới nhất trước; ngày trong dữ liệu dùng định dạng dd/mm/yyyy.
       const articles = SUGGESTED_NEWS.slice().sort((a, b) => {
         const toTime = item => {
-          const match = String(item.date || '').match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);
-          return match ? new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1])).getTime() : 0;
+          const parts = String(item.date || '').split('/').map(Number);
+          if (parts.length !== 3 || !parts.every(Number.isFinite)) return 0;
+          return new Date(parts[2], parts[1] - 1, parts[0]).getTime();
         };
         return toTime(b) - toTime(a);
       });
@@ -5008,6 +5009,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
       header.append(heading, more);
 
       const stage = element('div', 'nus-suggested-news-stage');
+      stage.tabIndex = 0;
       stage.setAttribute('role', 'group');
       stage.setAttribute('aria-live', 'polite');
 
