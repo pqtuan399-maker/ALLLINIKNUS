@@ -4787,6 +4787,75 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
  #events .nus-suggested-news-stage > a.nus-suggested-news-item > .nus-suggested-news-copy .nus-suggested-news-date{font-size:9px!important}
 }
 </style>
+<style id="nus-featured-title-header-compact-v3">
+/* Compact three-part header: label | discreet arrows | see all. */
+#nus-suggested-news .nus-suggested-news-head{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  grid-template-areas:"heading controls more"!important;align-items:center!important;
+  gap:6px!important;width:100%!important;height:24px!important;min-height:24px!important;
+  max-height:24px!important;margin:0 0 8px!important;padding:0 9px!important;box-sizing:border-box!important;
+  overflow:visible!important;
+}
+#nus-suggested-news .nus-suggested-news-title{grid-area:heading!important;display:block!important;min-width:0!important;margin:0!important}
+#nus-suggested-news .nus-suggested-news-more{grid-area:more!important;justify-self:end!important;white-space:nowrap!important}
+#nus-suggested-news .nus-suggested-news-controls{
+  grid-area:controls!important;position:static!important;inset:auto!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  width:auto!important;height:20px!important;min-height:20px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;
+  transition:opacity .12s ease,visibility .12s ease!important;
+}
+#nus-suggested-news.controls-visible .nus-suggested-news-controls{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#nus-suggested-news .nus-suggested-news-arrow{
+  display:grid!important;place-items:center!important;width:19px!important;height:19px!important;min-width:19px!important;
+  margin:0!important;padding:0!important;border:1px solid rgba(91,124,151,.30)!important;border-radius:50%!important;
+  background:rgba(255,255,255,.94)!important;color:#526b80!important;box-shadow:0 1px 3px rgba(24,51,73,.09)!important;
+  cursor:pointer!important;transition:background .14s ease,box-shadow .14s ease,transform .14s ease!important;
+}
+#nus-suggested-news .nus-suggested-news-arrow svg{width:11px!important;height:11px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#nus-suggested-news .nus-suggested-news-arrow:hover{background:#fff!important;box-shadow:0 2px 6px rgba(24,51,73,.15)!important;transform:scale(1.06)!important}
+#nus-suggested-news .nus-suggested-news-stage{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#nus-suggested-news .nus-suggested-news-item{
+  position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#nus-suggested-news .nus-suggested-news-item > .nus-suggested-news-image{
+  position:relative!important;inset:auto!important;display:block!important;flex:0 0 auto!important;
+  width:100%!important;height:auto!important;min-width:0!important;max-width:100%!important;
+  max-height:62vh!important;margin:0!important;padding:0!important;object-fit:contain!important;object-position:center!important;
+}
+#nus-suggested-news .nus-suggested-news-item > .nus-suggested-news-copy{
+  position:relative!important;inset:auto!important;z-index:2!important;display:flex!important;
+  visibility:visible!important;opacity:1!important;flex:0 0 auto!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;gap:4px!important;
+  width:100%!important;height:auto!important;min-height:60px!important;max-height:none!important;
+  margin:0!important;padding:9px 14px!important;box-sizing:border-box!important;overflow:hidden!important;
+  background:#0c1b2b!important;border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;
+}
+#nus-suggested-news .nus-suggested-news-item-title{
+  display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;
+  height:auto!important;max-height:1.35em!important;margin:0!important;overflow:hidden!important;
+  color:#fff!important;font-size:clamp(13px,1.15vw,17px)!important;font-weight:850!important;line-height:1.25!important;
+  white-space:nowrap!important;text-overflow:ellipsis!important;
+}
+#nus-suggested-news .nus-suggested-news-date{
+  display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;
+  margin:0!important;color:#d8e5ef!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+@media(max-width:760px){
+ #nus-suggested-news .nus-suggested-news-head{height:20px!important;min-height:20px!important;max-height:20px!important;margin-bottom:6px!important;padding:0 5px!important;gap:4px!important}
+ #nus-suggested-news .nus-suggested-news-title{font-size:8px!important}
+ #nus-suggested-news .nus-suggested-news-more{font-size:8px!important}
+ #nus-suggested-news .nus-suggested-news-controls{height:17px!important;min-height:17px!important;gap:4px!important}
+ #nus-suggested-news .nus-suggested-news-arrow{width:16px!important;height:16px!important;min-width:16px!important}
+ #nus-suggested-news .nus-suggested-news-arrow svg{width:9px!important;height:9px!important}
+ #nus-suggested-news .nus-suggested-news-item > .nus-suggested-news-copy{min-height:54px!important;padding:8px 10px!important}
+ #nus-suggested-news .nus-suggested-news-item-title{font-size:clamp(12px,3.6vw,16px)!important}
+ #nus-suggested-news .nus-suggested-news-date{font-size:9px!important}
+}
+</style>
 </head>
 <body>
   <header class="masthead">
