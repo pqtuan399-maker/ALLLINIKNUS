@@ -5051,7 +5051,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 /* One physical article card only; the script reuses this exact DOM node every 10 seconds. */
 .nus-suggested-news{display:flex!important;flex-direction:column!important;min-width:0!important}
 .nus-suggested-news-stage{
-  position:relative!important;display:block!important;width:100%!important;
+  position:relative!important;display:block!important;flex:0 0 100%!important;align-self:stretch!important;width:100%!important;min-width:100%!important;
   height:clamp(260px,28vw,380px)!important;min-width:0!important;min-height:0!important;
   max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;
   perspective:none!important;transform:none!important;isolation:isolate!important;
@@ -5059,7 +5059,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 .nus-suggested-news-stage > a.nus-suggested-news-item{
   position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
   display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
-  width:100%!important;height:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;
+  flex:0 0 100%!important;align-self:stretch!important;display:flex!important;width:100%!important;max-width:100%!important;min-width:100%!important;height:100%!important;min-height:0!important;
   aspect-ratio:auto!important;margin:0!important;box-sizing:border-box!important;overflow:hidden!important;
   border:1px solid rgba(255,255,255,.78)!important;border-radius:14px!important;background:#eaf0f4!important;
   box-shadow:0 10px 26px rgba(13,38,58,.20)!important;transform:none!important;opacity:1!important;
@@ -5067,7 +5067,7 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 .nus-suggested-news-stage > a.nus-suggested-news-item > img.nus-suggested-news-image{
   position:relative!important;inset:auto!important;display:block!important;flex:1 1 0%!important;
-  width:100%!important;height:0!important;min-width:0!important;min-height:0!important;
+  flex:1 1 0%!important;align-self:stretch!important;width:100%!important;height:0!important;min-width:100%!important;min-height:0!important;
   max-width:100%!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;
   border-radius:13px 13px 0 0!important;object-fit:contain!important;object-position:center center!important;
   background:#eaf0f4!important;transform:none!important;filter:none!important;-webkit-filter:none!important;
