@@ -2540,18 +2540,6 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
 }
 #nus-suggested-news .nus-suggested-news-item.is-changing > .nus-suggested-news-image-frame,
 #nus-suggested-news .nus-suggested-news-item.is-changing > .nus-suggested-news-copy{opacity:.12!important}
-@media(min-width:761px){
-  #nus-suggested-news .nus-suggested-news-item > .nus-suggested-news-image{
-    max-height:calc(100vh - 130px)!important;object-fit:contain!important;
-  }
-}
-/* Fixed desktop iframe: size the image window, then contain the full original photo inside it. */
-body.embedded.nus-desktop-embed-fit #nus-suggested-news .nus-suggested-news-image-frame{
-  height:clamp(110px,calc(100vh - 150px),560px)!important;
-}
-body.embedded.nus-desktop-embed-fit #nus-suggested-news .nus-suggested-news-image-frame > .nus-suggested-news-image{
-  width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;
-}
 @media(max-width:760px){
   #nus-suggested-news{padding:7px!important;border-radius:14px!important}
   #nus-suggested-news .nus-suggested-news-head{
@@ -2653,7 +2641,10 @@ body.embedded.nus-desktop-embed-fit #nus-suggested-news .nus-suggested-news-imag
     ];
 
     const embedded = new URLSearchParams(location.search).get('embed') === '1';
-    if (embedded) document.body.classList.add('embedded');
+    if (embedded) {
+      document.body.classList.add('embedded');
+      document.body.classList.add('nus-embedded-mobile');
+    }
 
     const ICONS = {
       calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/>'
