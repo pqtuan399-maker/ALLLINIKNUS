@@ -4962,6 +4962,88 @@ body.embedded #nus-bottom-meta>.nus-counter-card #nus-active-counter::after{
     white-space:nowrap!important;
   }
 }
+<style id="nus-mobile-all-five-images-fit-card-v8">
+/* All five mobile article covers must stay inside their own card bounds. */
+@media (max-width:600px) and (orientation:portrait) {
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"],
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"] {
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    min-width:0!important;
+    min-height:0!important;
+    background:#eef2f4!important;
+  }
+  /* Side cards: image exactly fills the card's image window without cropping. */
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="prev"] > .nus-suggested-news-image,
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="next"] > .nus-suggested-news-image,
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-prev"] > .nus-suggested-news-image,
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="far-next"] > .nus-suggested-news-image {
+    display:block!important;
+    position:absolute!important;
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#eef2f4!important;
+    border:0!important;
+    transform:none!important;
+  }
+  /* Lead card: its image uses the upper area; title/date occupy a separate 44px strip. */
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-image {
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    flex:1 1 0!important;
+    width:100%!important;
+    height:0!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#eef2f4!important;
+    border:0!important;
+    transform:none!important;
+  }
+  .nus-suggested-news-stage .nus-suggested-news-item[data-position="active"] > .nus-suggested-news-copy {
+    position:relative!important;
+    inset:auto!important;
+    flex:0 0 44px!important;
+    width:100%!important;
+    height:44px!important;
+    min-height:44px!important;
+    max-height:44px!important;
+    margin:0!important;
+    padding:4px 7px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    background:#071321!important;
+  }
+}
+</style>
+
 </style>
 
 </head>
