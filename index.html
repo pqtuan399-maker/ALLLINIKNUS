@@ -3039,7 +3039,7 @@ html.nus-desktop-zoom-layout .event-section iframe{
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
-            src="SUKIENINDEX-MOBILE.HTML?embed=1&amp;v=mobile-featured-v15"
+            src="SUKIENINDEX-MOBILE.HTML?embed=1&amp;v=mobile-featured-v16"
             title="Background sự kiện Nhà Ứng Sinh"
             style="display:block;width:100%;height:520px;border:0;border-radius:18px;"
           ></iframe>
@@ -3048,8 +3048,8 @@ html.nus-desktop-zoom-layout .event-section iframe{
           (() => {
             const frame = document.getElementById('nus-event-frame');
             const mobilePortrait = window.matchMedia('(max-width:600px) and (orientation:portrait)');
-            const desktopEventSrc = 'SUKIENINDEX.HTML?embed=1&v=desktop-featured-v7';
-            const mobileEventSrc = 'SUKIENINDEX-MOBILE.HTML?embed=1&v=mobile-featured-v15';
+            const desktopEventSrc = 'SUKIENINDEX.HTML?embed=1&v=desktop-featured-v8';
+            const mobileEventSrc = 'SUKIENINDEX-MOBILE.HTML?embed=1&v=mobile-featured-v16';
             function selectEventDocument() {
               const nextSrc = mobilePortrait.matches ? mobileEventSrc : desktopEventSrc;
               if (frame.dataset.layoutSrc !== nextSrc) {
