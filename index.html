@@ -2986,13 +2986,56 @@ html.nus-desktop-zoom-layout .event-section iframe{
           <a class="nus-liturgy-ticker-link" href="https://www.tonggiaophanhanoi.org/lich-cong-giao-2026-2027/" target="_blank" rel="noopener noreferrer" aria-label="Mở Lịch Công Giáo 2026–2027 của Tổng Giáo phận Hà Nội">
             <span class="nus-liturgy-ticker-viewport">
               <span class="nus-liturgy-ticker-track">
-                <span class="nus-liturgy-ticker-copy">THỨ NĂM · 24/12/2026 <i>◆</i> THỨ NĂM TUẦN IV MÙA VỌNG <i>◆</i> BAN NGÀY: LỄ THƯỜNG · MÀU TÍM <i>◆</i> BÀI ĐỌC: 2 Sm 7,1-5.8b-12.14a.16; Lc 1,67-79 <i>◆</i> CHIỀU: LỄ VỌNG CHÚA GIÁNG SINH · LỄ TRỌNG · MÀU TRẮNG <i>◆</i> BÀI ĐỌC: Is 62,1-5; Cv 13,16-17.22-25; Mt 1,1-25</span>
-                <span class="nus-liturgy-ticker-copy" aria-hidden="true">THỨ NĂM · 24/12/2026 <i>◆</i> THỨ NĂM TUẦN IV MÙA VỌNG <i>◆</i> BAN NGÀY: LỄ THƯỜNG · MÀU TÍM <i>◆</i> BÀI ĐỌC: 2 Sm 7,1-5.8b-12.14a.16; Lc 1,67-79 <i>◆</i> CHIỀU: LỄ VỌNG CHÚA GIÁNG SINH · LỄ TRỌNG · MÀU TRẮNG <i>◆</i> BÀI ĐỌC: Is 62,1-5; Cv 13,16-17.22-25; Mt 1,1-25</span>
+                <span class="nus-liturgy-ticker-copy" data-nus-liturgical-copy>ĐANG CẬP NHẬT NGÀY PHỤNG VỤ THEO GIỜ VIỆT NAM</span>
+                <span class="nus-liturgy-ticker-copy" data-nus-liturgical-copy aria-hidden="true">ĐANG CẬP NHẬT NGÀY PHỤNG VỤ THEO GIỜ VIỆT NAM</span>
               </span>
             </span>
             <span class="nus-liturgy-ticker-open">XEM LỊCH <b>↗</b></span>
           </a>
         </div>
+
+        <script id="nus-pc-liturgical-date-sync-v1">
+          (() => {
+            const copies = document.querySelectorAll('[data-nus-liturgical-copy]');
+            if (!copies.length) return;
+            const timeZone = 'Asia/Ho_Chi_Minh';
+            const calendar = {
+              '2026-12-24': 'THỨ NĂM TUẦN IV MÙA VỌNG · BAN NGÀY: LỄ THƯỜNG, MÀU TÍM, 2 Sm 7,1-5.8b-12.14a.16; Lc 1,67-79 · CHIỀU: LỄ VỌNG CHÚA GIÁNG SINH, LỄ TRỌNG, MÀU TRẮNG, Is 62,1-5; Cv 13,16-17.22-25; Mt 1,1-25',
+              '2026-12-25': 'ĐẠI LỄ GIÁNG SINH · LỄ TRỌNG · MÀU TRẮNG · LỄ ĐÊM: Is 9,1-6; Tt 2,11-14; Lc 2,1-14 · LỄ RẠNG ĐÔNG: Is 62,11-12; Tt 3,4-7; Lc 2,15-20 · LỄ BAN NGÀY: Is 52,7-10; Hr 1,1-6; Ga 1,1-18',
+              '2026-12-26': 'THÁNH TÊ-PHA-NÔ, PHÓ TẾ, TỬ ĐẠO TIÊN KHỞI · LỄ KÍNH · MÀU ĐỎ · Cv 6,8-10; 7,54-59; Mt 10,17-22',
+              '2026-12-27': 'LỄ THÁNH GIA CHÚA GIÊ-SU, ĐỨC MARIA VÀ THÁNH GIUSE · CHÚA NHẬT · MÀU TRẮNG · St 15,1-6; 21,1-3; Hr 11,8.11-12.17-19; Lc 2,22-40',
+              '2026-12-28': 'CÁC THÁNH ANH HÀI TỬ ĐẠO · LỄ KÍNH · MÀU ĐỎ · 1 Ga 1,5–2,2; Mt 2,13-18',
+              '2026-12-29': 'NGÀY THỨ NĂM TRONG TUẦN BÁT NHẬT GIÁNG SINH · MÀU TRẮNG · 1 Ga 2,3-11; Lc 2,22-35',
+              '2026-12-30': 'NGÀY THỨ SÁU TRONG TUẦN BÁT NHẬT GIÁNG SINH · MÀU TRẮNG · 1 Ga 2,12-17; Lc 2,36-40',
+              '2026-12-31': 'NGÀY THỨ BẢY TRONG TUẦN BÁT NHẬT GIÁNG SINH · THÁNH XIN-VET-TÊ I, GIÁO HOÀNG · MÀU TRẮNG · 1 Ga 2,18-21; Ga 1,1-18'
+            };
+            const partsInVietnam = (date) => new Intl.DateTimeFormat('en-GB', {
+              timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(date).reduce((all, part) => {
+              if (part.type !== 'literal') all[part.type] = part.value;
+              return all;
+            }, {});
+            const weekdayFormat = new Intl.DateTimeFormat('vi-VN', {
+              timeZone, weekday: 'long'
+            });
+            const dateFormat = new Intl.DateTimeFormat('vi-VN', {
+              timeZone, day: '2-digit', month: '2-digit', year: 'numeric'
+            });
+            function updateLiturgicalLine() {
+              const now = new Date();
+              const p = partsInVietnam(now);
+              const key = p.year + '-' + p.month + '-' + p.day;
+              const weekday = weekdayFormat.format(now).toLocaleUpperCase('vi-VN');
+              const date = dateFormat.format(now);
+              const observance = calendar[key] ||
+                'TRA CỨU BẬC LỄ, MÀU PHỤNG VỤ VÀ BÀI ĐỌC TRONG LỊCH CHÍNH THỨC TGP HÀ NỘI';
+              const line = weekday + ' · ' + date + ' ◆ ' + observance;
+              copies.forEach(copy => { copy.textContent = line; });
+            }
+            updateLiturgicalLine();
+            window.setInterval(updateLiturgicalLine, 60 * 1000);
+          })();
+        </script>
         <section class="event-section" aria-label="Sự kiện Nhà Ứng Sinh">
           <iframe
             id="nus-event-frame"
